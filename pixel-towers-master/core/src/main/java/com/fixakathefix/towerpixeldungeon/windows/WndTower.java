@@ -61,7 +61,7 @@ public class WndTower extends WndInfoMob {
                     protected void onClick() {
                         hide();
                         if (gold >= tower.upgrade1Cost) {
-                            gold -= tower.upgrade1Cost;
+                            Dungeon.spendGold(tower.upgrade1Cost);
                             tower.upgrade1();
                         } else {
                             GLog.w("Not enough money!");
@@ -79,7 +79,7 @@ public class WndTower extends WndInfoMob {
                     protected void onClick() {
                         hide();
                         if (gold >= tower.upgrade2Cost) {
-                            gold -= tower.upgrade2Cost;
+                            Dungeon.spendGold(tower.upgrade2Cost);
                             tower.upgrade2();
                         } else {
                             GLog.w("Not enough money!");
@@ -97,7 +97,7 @@ public class WndTower extends WndInfoMob {
                     protected void onClick() {
                         hide();
                         if (gold >= tower.upgrade3Cost) {
-                            gold -= tower.upgrade3Cost;
+                            Dungeon.spendGold(tower.upgrade3Cost);
                             tower.upgrade3();
                         } else {
                             GLog.w("Not enough money!");

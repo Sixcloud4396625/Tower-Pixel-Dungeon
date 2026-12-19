@@ -259,6 +259,7 @@ public enum HeroClass {
 
 		}
 
+		hero.STR += 20;
 
 		if (SPDSettings.quickslotWaterskin()) {
 			for (int s = 0; s < QuickSlot.SIZE; s++) {

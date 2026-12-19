@@ -898,7 +898,7 @@ public abstract class Char extends Actor {
 		//for GoldArmor buff
 		if (buff(GoldArmor.class) != null){
 			if (Dungeon.gold >= (dmg * 1.5f)) {
-				Dungeon.gold -= (dmg * 1.5f);
+				Dungeon.spendGold(dmg * 1.5f);
 				updateQuickslot();
 				sprite.showStatus(CharSprite.WARNING, Integer.toString(dmg));
 				return;

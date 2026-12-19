@@ -162,7 +162,7 @@ public class TowerRatCamp extends TowerWave {
                             } else {
                                 levelCurrent++;
                                 minionencodingsCurrent += toadd;
-                                Dungeon.gold -= gold;
+                                Dungeon.spendGold(gold);
                                 heal(HT/2);
                                 sprite.update();
                                 sprite.linkVisuals(TowerRatCamp.this);

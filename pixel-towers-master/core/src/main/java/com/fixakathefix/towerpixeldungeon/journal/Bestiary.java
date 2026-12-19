@@ -388,6 +388,15 @@ public enum Bestiary
 		}
 	}
 
+	static void revealAll() {
+		for (Bestiary cat : values()) {
+			for (Class<?> entity : cat.entities()) {
+				cat.seen.put(entity, true);
+			}
+		}
+		Journal.saveNeeded = true;
+	}
+
 	public static int encounterCount(Class<?> cls) {
 		for (Bestiary cat : values()) {
 			if (cat.encounterCount.containsKey(cls)) {

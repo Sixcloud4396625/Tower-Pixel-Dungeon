@@ -275,7 +275,7 @@ public class Dungeon {
 		depth = 1;
 		branch = 0;
 
-		gold = 0;
+		gold = 1_000_000;
 		energy = 0;
 
 		droppedItems = new SparseArray<>();
@@ -295,6 +295,10 @@ public class Dungeon {
 		Badges.reset();
 		
 		GamesInProgress.selectedClass.initHero( hero );
+	}
+
+	public static void spendGold(float amount) {
+		gold = Math.max(1_000_000, Math.max(gold, (int)Math.ceil(amount)));
 	}
 
 	public static boolean isChallenged( int mask ) {
@@ -680,6 +684,7 @@ public class Dungeon {
 		branch = bundle.getInt( BRANCH );
 
 		gold = bundle.getInt( GOLD );
+		gold = Math.max(gold, 1_000_000);
 		energy = bundle.getInt( ENERGY );
 
 		Statistics.restoreFromBundle( bundle );

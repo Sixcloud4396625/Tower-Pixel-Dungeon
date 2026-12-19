@@ -49,8 +49,12 @@ public class Journal {
 		Catalog.restore( bundle );
 		Bestiary.restore( bundle );
 		Document.restore( bundle );
+		Catalog.revealAll();
+		Bestiary.revealAll();
+		Document.revealAll();
 		
 		loaded = true;
+		saveGlobal();
 	}
 	
 	//package-private
