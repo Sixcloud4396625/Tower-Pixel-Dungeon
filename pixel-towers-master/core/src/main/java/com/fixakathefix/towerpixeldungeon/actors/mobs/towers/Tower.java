@@ -123,8 +123,7 @@ public class Tower extends Mob {
     };
 
 
-    public void upgrade1() {
-        Tower tower = upgradeTower1();
+    public void upgradeTo(Tower tower) {
         tower.sellable = sellable;
         tower.pos = pos;
         HashSet<ChampionEnemy> champBuffs = buffs(ChampionEnemy.class);
@@ -136,35 +135,16 @@ public class Tower extends Mob {
         die(hero);
         GameScene.add(tower);
         Dungeon.level.occupyCell(tower);
+    }
 
+    public void upgrade1() {
+        upgradeTo(upgradeTower1());
     }
     public void upgrade2() {
-        Tower tower = upgradeTower2();
-        tower.sellable = sellable;
-        tower.pos = pos;
-        HashSet<ChampionEnemy> champBuffs = buffs(ChampionEnemy.class);
-        for (ChampionEnemy champ : champBuffs){
-            Buff.affect(tower, champ.getClass());
-        }
-        if (buff(Animated.class)!=null) Buff.affect(tower, Animated.class);
-        if (tower instanceof SentientTower) ((SentientTower)tower).justSpawnedLogic();
-        die(hero);
-        GameScene.add(tower);
-        Dungeon.level.occupyCell(tower);
+        upgradeTo(upgradeTower2());
     }
     public void upgrade3() {
-        Tower tower = upgradeTower3();
-        tower.sellable = sellable;
-        tower.pos = pos;
-        HashSet<ChampionEnemy> champBuffs = buffs(ChampionEnemy.class);
-        for (ChampionEnemy champ : champBuffs){
-            Buff.affect(tower, champ.getClass());
-        }
-        if (buff(Animated.class)!=null) Buff.affect(tower, Animated.class);
-        if (tower instanceof SentientTower) ((SentientTower)tower).justSpawnedLogic();
-        die(hero);
-        GameScene.add(tower);
-        Dungeon.level.occupyCell(tower);
+        upgradeTo(upgradeTower3());
     }
 
     public void sell() {
