@@ -10,6 +10,7 @@ public class TowerWand3 extends TowerWand2 {
         upgCount = 1;
 
         upgradeLevel = 15;
+        upgrade1Cost = 1200;
 
         cost = 1000;
         damageMin = 21;
