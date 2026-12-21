@@ -12,6 +12,7 @@ on:
       - chatgpt/thorn-wall-debug-navigation
       - chatgpt/obsidian-and-poison-thorn-wall
       - chatgpt/fix-wall-visuals-localization
+      - chatgpt/fix-thorn-flash-and-wall-journal
 
 permissions:
   contents: read
