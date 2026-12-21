@@ -2,6 +2,9 @@ name: Build Tower Pixel Dungeon Mod APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - chatgpt/frost-tower-work
 
 permissions:
   contents: read
