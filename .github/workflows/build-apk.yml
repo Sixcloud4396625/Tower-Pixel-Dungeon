@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - copilot/tower-mod-apk
+      - chatgpt/frost-tower-work
   workflow_dispatch:
 
 permissions:
