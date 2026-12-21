@@ -1,4 +1,4 @@
-name: Build Tower Pixel Dungeon Mod APK
+name: Build Tower Pixel Dungeon Mod APK # Includes Obsidian and poisonous Thorn Wall builds
 
 on:
   workflow_dispatch:
@@ -9,7 +9,7 @@ on:
       - chatgpt/debug-menu-red-skull
       - chatgpt/phisonic-menu-icon-fix
       - chatgpt/magical-builders-hammer
-      - chatgpt/thorn-wall-debug-navigation
+      - chatgpt/thorn-wall-debug-navigation\n      - chatgpt/obsidian-and-poison-thorn-wall
 
 permissions:
   contents: read

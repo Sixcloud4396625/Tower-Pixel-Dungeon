@@ -1,16 +1,14 @@
 package com.fixakathefix.towerpixeldungeon.actors.mobs.towers;
 
 import com.fixakathefix.towerpixeldungeon.actors.DamageSource;
+import com.fixakathefix.towerpixeldungeon.actors.buffs.Buff;
+import com.fixakathefix.towerpixeldungeon.actors.buffs.Poison;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.Mob;
+import com.fixakathefix.towerpixeldungeon.sprites.CharSprite;
 import com.fixakathefix.towerpixeldungeon.sprites.walls.TowerWallSpikeSprite;
+import com.watabou.utils.Random;
 
-/**
- * A defensive wall covered in thorny growth. It returns a portion of nearby
- * physical attackers' damage to them.
- *
- * The current build reuses the spiked-wall animation until dedicated thorn
- * artwork is added.
- */
+/** A defensive wall covered in poisonous thorny growth. */
 public class ThornWall extends TowerCWall {
 
     {
@@ -29,9 +27,12 @@ public class ThornWall extends TowerCWall {
     public void damage(int dmg, Object src) {
         if (src instanceof Mob && distance((Mob) src) <= 1
                 && !DamageSource.MAGICAL.contains(src)) {
-            ((Mob) src).damage(Math.max(1, dmg / 4), this);
+            Mob attacker = (Mob) src;
+            attacker.damage(Math.max(1, dmg / 4), this);
+            if (attacker.isAlive() && Random.Int(3) == 0) {
+                Buff.affect(attacker, Poison.class).set(4f);
+            }
         }
         super.damage(dmg, src);
     }
-
 }
