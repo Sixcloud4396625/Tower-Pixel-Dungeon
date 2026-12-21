@@ -14,12 +14,12 @@ public class TowerWallObsidianSprite extends MobSprite {
     public TowerWallObsidianSprite() {
         super();
 
-        texture(Assets.Sprites.TOWERWALLRUNIC);
+        texture(Assets.Sprites.TOWERWALL);
 
         TextureFilm frames = new TextureFilm(texture, 16, 16);
 
         idle = new Animation(1, true);
-        idle.frames(frames, 0);
+        idle.frames(frames, 32);
 
 
         attack = idle.clone();
@@ -27,14 +27,15 @@ public class TowerWallObsidianSprite extends MobSprite {
         run = idle.clone();
 
         cracked = new Animation(1,true);
-        cracked.frames(frames,1);
+        cracked.frames(frames,33);
 
         broken = new Animation(1,true);
-        broken.frames(frames,2);
+        broken.frames(frames,34);
 
         die = broken.clone();
 
         play(idle);
+        hardlight(0.28f, 0.32f, 0.42f);
     }
 
     public void cracked(){//methods for the new anim
@@ -65,6 +66,7 @@ public class TowerWallObsidianSprite extends MobSprite {
     @Override
     public void linkVisuals(Char ch) {
         super.linkVisuals(ch);
+        hardlight(0.28f, 0.32f, 0.42f);
         if (ch.HP<0.3f*ch.HT) {
             broken();
         } else if (ch.HP<0.6f*ch.HT) {
