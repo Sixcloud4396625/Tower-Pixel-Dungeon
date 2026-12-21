@@ -9,6 +9,7 @@ import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.Tower;
 import com.fixakathefix.towerpixeldungeon.items.Generator;
 import com.fixakathefix.towerpixeldungeon.items.Item;
 import com.fixakathefix.towerpixeldungeon.items.towerspawners.MagicalBuildersHammer;
+import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfPhisonicBlast;
 import com.fixakathefix.towerpixeldungeon.journal.Bestiary;
 import com.fixakathefix.towerpixeldungeon.messages.Messages;
 import com.fixakathefix.towerpixeldungeon.scenes.CellSelector;
@@ -55,6 +56,7 @@ public class DebugMenu extends Item {
                 "Choose what to spawn or add.",
                 "Items",
                 "Builder's Hammer",
+                "Phisonic Blast Scroll",
                 "Regular mobs",
                 "Bosses",
                 "Allies and NPCs",
@@ -71,11 +73,17 @@ public class DebugMenu extends Item {
                         else GLog.w("Not enough inventory space.");
                         showMainMenu();
                         break;
-                    case 2: showMobList("Mobs", categories(Bestiary.NORMAL, Bestiary.ELITE, Bestiary.UNIVERSAL), 0); break;
-                    case 3: showMobList("Bosses", categories(Bestiary.BOSSES), 0); break;
-                    case 4: showMobList("Allies and NPCs", categories(Bestiary.ALLY), 0); break;
-                    case 5: showMobList("Towers", categories(Bestiary.TOWERS), 0); break;
-                    case 6:
+                    case 2:
+                        Item phisonic = new ScrollOfPhisonicBlast();
+                        if (phisonic.collect()) GLog.p("Added: " + Messages.get(phisonic, "name"));
+                        else GLog.w("Not enough inventory space.");
+                        showMainMenu();
+                        break;
+                    case 3: showMobList("Mobs", categories(Bestiary.NORMAL, Bestiary.ELITE, Bestiary.UNIVERSAL), 0); break;
+                    case 4: showMobList("Bosses", categories(Bestiary.BOSSES), 0); break;
+                    case 5: showMobList("Allies and NPCs", categories(Bestiary.ALLY), 0); break;
+                    case 6: showMobList("Towers", categories(Bestiary.TOWERS), 0); break;
+                    case 7:
                         spawnAsAlly = !spawnAsAlly;
                         showMainMenu();
                         break;
