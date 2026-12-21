@@ -53,7 +53,7 @@ public class WndTower extends WndInfoMob {
                     if (tower.sellable) buttons.add(sellbtn);
                 }
                 String name1 = "XXS";
-                if (tower.upgCount>1)  name1 = tower.upgradeTower1().getClass().getSimpleName();else name1 = "upgradebutton";
+                if (tower.upgCount>1 || tower.getClass() == com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWand3.class) name1 = tower.upgradeTower1().getClass().getSimpleName();else name1 = "upgradebutton";
 
 
                 RedButton upgbtn1 = new RedButton(Messages.get(this, name1, tower.upgrade1Cost), 8, Chrome.Type.GREEN_BUTTON) {
