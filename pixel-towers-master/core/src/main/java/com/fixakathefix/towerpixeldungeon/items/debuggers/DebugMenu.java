@@ -34,6 +34,13 @@ public class DebugMenu extends Item {
 	private Class<? extends Mob> selectedMob;
 
 	@Override
+	public ArrayList<String> actions(Hero hero) {
+		ArrayList<String> actions = super.actions(hero);
+		actions.add("open");
+		return actions;
+	}
+
+	@Override
 	public void execute(Hero hero, String action) {
 		super.execute(hero, action);
 		if ("open".equals(action)) {
