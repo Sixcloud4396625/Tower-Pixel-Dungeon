@@ -68,11 +68,6 @@ public class WndWandUpgrade extends WndOptions {
     }
 
     @Override
-    protected boolean enabled(int index) {
-        return index >= 0 && index < costs.length && gold >= costs[index];
-    }
-
-    @Override
     protected void onSelect(int index) {
         if (index < 0 || index >= choices.length) return;
         if (gold < costs[index]) {
