@@ -11,11 +11,11 @@ buildscript {
 allprojects {
 
     ext {
-        appName = 'Pixel Towers'
-        appPackageName = 'com.fixakathefix.towerpixeldungeon'
+        appName = 'Pixel Towers Mod'
+        appPackageName = 'com.fixakathefix.towerpixeldungeon.immortal.strength20.gold'
 
-        appVersionCode = 1006
-        appVersionName = '1.1.2'
+        appVersionCode = 1009
+        appVersionName = '1.1.4'
 
         appJavaCompatibility = JavaVersion.VERSION_11
 

@@ -271,7 +271,7 @@ public class WndTradeItem extends WndInfoItem {
 		if (item == null) return;
 		
 		int price = Shopkeeper.sellPrice( item );
-		Dungeon.gold -= price;
+		Dungeon.spendGold(price);
 		Item.updateQuickslot();
 		if (!(item instanceof EquipableItem))Dungeon.level.drop(item2,heap.pos).type = Heap.Type.FOR_SALE;//
 		if (!item.doPickUp( hero )) {

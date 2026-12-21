@@ -140,6 +140,14 @@ public enum Document {
 		return false;
 	}
 
+	static void revealAll() {
+		for (Document doc : values()) {
+			for (String page : doc.pageNames()) {
+				doc.readPage(page);
+			}
+		}
+	}
+
 	public boolean readPage( int pageIdx ) {
 		return readPage( pagesStates.keySet().toArray(new String[0])[pageIdx] );
 	}

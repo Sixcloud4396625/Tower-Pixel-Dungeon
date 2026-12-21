@@ -73,6 +73,7 @@ import com.fixakathefix.towerpixeldungeon.items.Amulet;
 import com.fixakathefix.towerpixeldungeon.items.Generator;
 import com.fixakathefix.towerpixeldungeon.items.Heap;
 import com.fixakathefix.towerpixeldungeon.items.Item;
+import com.fixakathefix.towerpixeldungeon.items.debuggers.DebugMenu;
 import com.fixakathefix.towerpixeldungeon.items.artifacts.TalismanOfForesight;
 import com.fixakathefix.towerpixeldungeon.items.potions.Potion;
 import com.fixakathefix.towerpixeldungeon.items.rings.Ring;
@@ -275,7 +276,7 @@ public class Dungeon {
 		depth = 1;
 		branch = 0;
 
-		gold = 0;
+		gold = 1_000_000;
 		energy = 0;
 
 		droppedItems = new SparseArray<>();
@@ -295,6 +296,17 @@ public class Dungeon {
 		Badges.reset();
 		
 		GamesInProgress.selectedClass.initHero( hero );
+		ensureDebugMenu();
+	}
+
+	private static void ensureDebugMenu() {
+		if (hero != null && hero.belongings.getItem(DebugMenu.class) == null) {
+			new DebugMenu().collect();
+		}
+	}
+
+	public static void spendGold(float amount) {
+		gold = Math.max(1_000_000, Math.max(gold, (int)Math.ceil(amount)));
 	}
 
 	public static boolean isChallenged( int mask ) {
@@ -675,11 +687,13 @@ public class Dungeon {
 		
 		hero = null;
 		hero = (Hero)bundle.get( HERO );
+		ensureDebugMenu();
 		
 		depth = bundle.getInt( DEPTH );
 		branch = bundle.getInt( BRANCH );
 
 		gold = bundle.getInt( GOLD );
+		gold = Math.max(gold, 1_000_000);
 		energy = bundle.getInt( ENERGY );
 
 		Statistics.restoreFromBundle( bundle );

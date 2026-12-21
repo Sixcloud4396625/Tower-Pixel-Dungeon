@@ -172,6 +172,10 @@ import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWallSpiked;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWand1;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWand2;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWand3;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWandWarding;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWandFireball;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWandLightning;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWandPrismatic;
 import com.fixakathefix.towerpixeldungeon.items.artifacts.DriedRose;
 import com.fixakathefix.towerpixeldungeon.items.wands.WandOfLivingEarth;
 import com.fixakathefix.towerpixeldungeon.items.wands.WandOfRegrowth;
@@ -321,6 +325,8 @@ public enum Bestiary
 		TOWERS.addEntities(
 				TowerCrossbow1.class, TowerCrossbow2.class, TowerCrossbow3.class, TowerCrossbowBallista.class, TowerCrossbowGatling.class,
 				TowerWand1.class, TowerWand2.class, TowerWand3.class,
+				TowerWandWarding.class,
+				TowerWandFireball.class, TowerWandLightning.class, TowerWandPrismatic.class,
 				TowerWall1.class, TowerWall2.class, TowerWall3.class, TowerWallRunic.class, TowerWallSpiked.class,
 				TowerCannon1.class, TowerCannon2.class, TowerCannon3.class, TowerCannonMissileLauncher.class, TowerCannonNuke.class,
 				TowerGuard1.class, TowerGuard2.class, TowerGuard3.class, TowerGuardPaladin.class, TowerGuardSpearman.class,
@@ -386,6 +392,15 @@ public enum Bestiary
 				Journal.saveNeeded = true;
 			}
 		}
+	}
+
+	static void revealAll() {
+		for (Bestiary cat : values()) {
+			for (Class<?> entity : cat.entities()) {
+				cat.seen.put(entity, true);
+			}
+		}
+		Journal.saveNeeded = true;
 	}
 
 	public static int encounterCount(Class<?> cls) {

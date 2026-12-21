@@ -48,7 +48,7 @@ public class BrokenHourglass extends Artifact {
             if (action.equals( AC_FIX)) {
 
                 if (Dungeon.gold>=cost){
-                    Dungeon.gold-=cost;
+                    Dungeon.spendGold(cost);
                     this.detach(Dungeon.hero.belongings.backpack);
                     Sample.INSTANCE.play(Assets.Sounds.LEVELUP);
                     GLog.w(Messages.get(this, "upgraded"));

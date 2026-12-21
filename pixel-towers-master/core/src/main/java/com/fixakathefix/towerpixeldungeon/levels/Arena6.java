@@ -602,7 +602,7 @@ public class Arena6 extends ArenaPrison {
     public void doStuffEndwave(int wave) {
         if (mode == WndModes.Modes.CHALLENGE) {
             int golddeplete = 77;
-            Dungeon.gold -= golddeplete;
+            Dungeon.spendGold(golddeplete);
             Item.updateQuickslot();
             GLog.w(Messages.get(Arena.class, "golddepleteendwave", golddeplete));
         } else {

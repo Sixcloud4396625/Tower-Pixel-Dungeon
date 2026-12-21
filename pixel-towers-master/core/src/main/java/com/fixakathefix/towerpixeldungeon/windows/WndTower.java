@@ -14,6 +14,8 @@ import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerPylon;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerPylonBroken;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerTntLog;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerTotem;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWand1;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWand3;
 import com.fixakathefix.towerpixeldungeon.messages.Messages;
 import com.fixakathefix.towerpixeldungeon.scenes.CellSelector;
 import com.fixakathefix.towerpixeldungeon.scenes.GameScene;
@@ -53,15 +55,19 @@ public class WndTower extends WndInfoMob {
                     if (tower.sellable) buttons.add(sellbtn);
                 }
                 String name1 = "XXS";
-                if (tower.upgCount>1)  name1 = tower.upgradeTower1().getClass().getSimpleName();else name1 = "upgradebutton";
+                if (tower.upgCount>1 || tower.getClass() == com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWand3.class) name1 = tower.upgradeTower1().getClass().getSimpleName();else name1 = "upgradebutton";
 
 
                 RedButton upgbtn1 = new RedButton(Messages.get(this, name1, tower.upgrade1Cost), 8, Chrome.Type.GREEN_BUTTON) {
                     @Override
                     protected void onClick() {
                         hide();
+                        if (tower.getClass() == TowerWand1.class || tower.getClass() == TowerWand3.class) {
+                            GameScene.show(new WndWandUpgrade(tower));
+                            return;
+                        }
                         if (gold >= tower.upgrade1Cost) {
-                            gold -= tower.upgrade1Cost;
+                            Dungeon.spendGold(tower.upgrade1Cost);
                             tower.upgrade1();
                         } else {
                             GLog.w("Not enough money!");
@@ -79,7 +85,7 @@ public class WndTower extends WndInfoMob {
                     protected void onClick() {
                         hide();
                         if (gold >= tower.upgrade2Cost) {
-                            gold -= tower.upgrade2Cost;
+                            Dungeon.spendGold(tower.upgrade2Cost);
                             tower.upgrade2();
                         } else {
                             GLog.w("Not enough money!");
@@ -97,7 +103,7 @@ public class WndTower extends WndInfoMob {
                     protected void onClick() {
                         hide();
                         if (gold >= tower.upgrade3Cost) {
-                            gold -= tower.upgrade3Cost;
+                            Dungeon.spendGold(tower.upgrade3Cost);
                             tower.upgrade3();
                         } else {
                             GLog.w("Not enough money!");

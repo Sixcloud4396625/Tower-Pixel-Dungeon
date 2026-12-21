@@ -1902,6 +1902,10 @@ public class Hero extends Char {
 	
 	@Override
 	public void die( Object cause ) {
+		if (this == Dungeon.hero) {
+			HP = Math.max(1, HP);
+			return;
+		}
 		
 		curAction = null;
 		Actor.fixTime();

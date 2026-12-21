@@ -256,7 +256,7 @@ public class MasterThievesArmband extends Artifact {
 		@Override
 		public boolean act() {
 			if (cursed && Dungeon.gold > 0 && Random.Int(5) == 0){
-				Dungeon.gold--;
+				Dungeon.spendGold(1);
 			}
 
 			spend(TICK);

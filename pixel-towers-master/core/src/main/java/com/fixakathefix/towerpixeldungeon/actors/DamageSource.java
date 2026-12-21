@@ -46,6 +46,7 @@ import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerPylon;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWand1;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWand2;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWand3;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWandWarding;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWandFireball;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWandLightning;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWandPrismatic;
@@ -135,6 +136,7 @@ public class DamageSource {
         MAGICAL.add(TowerWand1.class);
         MAGICAL.add(TowerWand2.class);
         MAGICAL.add(TowerWand3.class);
+        MAGICAL.add(TowerWandWarding.class);
         MAGICAL.add(TowerWandLightning.class);
         MAGICAL.add(TowerWandFireball.class);
         MAGICAL.add(TowerWandPrismatic.class);

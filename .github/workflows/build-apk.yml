@@ -1,0 +1,68 @@
+name: Build Tower Pixel Dungeon Mod APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - chatgpt/frost-tower-work
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Install image tooling
+        run: python -m pip install pillow
+      - name: Install Corrosion Wand sprite frames
+        run: |
+          python - <<'PY'
+          import base64
+          from io import BytesIO
+          from pathlib import Path
+          from PIL import Image
+
+          encoded = Path(".github/assets/corrosion_wand_frames.b64").read_text().strip()
+          frames = Image.open(BytesIO(base64.b64decode(encoded))).convert("RGBA")
+          atlas_path = Path("pixel-towers-master/core/src/main/assets/sprites/towers/towerwand.png")
+          atlas = Image.open(atlas_path).convert("RGBA")
+          if frames.size != (64, 32) or atlas.size != (256, 96):
+              raise SystemExit(f"Unexpected sprite dimensions: frames={frames.size}, atlas={atlas.size}")
+          for index in range(8):
+              source = frames.crop(((index % 4) * 16, (index // 4) * 16,
+                                    (index % 4 + 1) * 16, (index // 4 + 1) * 16))
+              atlas.paste(source, ((88 + index) % 16 * 16, (88 + index) // 16 * 16), source)
+          atlas.save(atlas_path)
+          print("Installed Corrosion Wand frames in atlas slots 88-95.")
+          PY
+      - name: Prepare permanent signing key
+        env:
+          MOD_KEYSTORE_BASE64: ${{ secrets.MOD_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$MOD_KEYSTORE_BASE64"
+          echo "$MOD_KEYSTORE_BASE64" | base64 --decode > pixel-towers-master/android/tower-mod-upload.jks
+      - name: Build signed debug APK
+        working-directory: pixel-towers-master
+        env:
+          MOD_KEYSTORE_FILE: ${{ github.workspace }}/pixel-towers-master/android/tower-mod-upload.jks
+          MOD_KEYSTORE_PASSWORD: ${{ secrets.MOD_KEYSTORE_PASSWORD }}
+          MOD_KEY_ALIAS: ${{ secrets.MOD_KEY_ALIAS }}
+          MOD_KEY_PASSWORD: ${{ secrets.MOD_KEY_PASSWORD }}
+        run: java -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain --no-daemon :android:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tower-pixel-dungeon-mod-apk
+          path: pixel-towers-master/android/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+      - name: Remove signing key
+        if: always()
+        run: rm -f pixel-towers-master/android/tower-mod-upload.jks

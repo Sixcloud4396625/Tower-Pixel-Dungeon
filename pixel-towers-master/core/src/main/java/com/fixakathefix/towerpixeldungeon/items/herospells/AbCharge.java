@@ -76,7 +76,7 @@ public class AbCharge extends HeroSpellTargeted {
                             }
                         });
                     }
-                    Dungeon.gold -= castCooldown();
+                    Dungeon.spendGold(castCooldown());
                     updateQuickslot();
                     Dungeon.hero.spendAndNext(1f);
                 }
