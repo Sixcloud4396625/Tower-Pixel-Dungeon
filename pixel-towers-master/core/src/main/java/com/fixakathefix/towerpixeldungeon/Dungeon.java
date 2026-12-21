@@ -73,6 +73,7 @@ import com.fixakathefix.towerpixeldungeon.items.Amulet;
 import com.fixakathefix.towerpixeldungeon.items.Generator;
 import com.fixakathefix.towerpixeldungeon.items.Heap;
 import com.fixakathefix.towerpixeldungeon.items.Item;
+import com.fixakathefix.towerpixeldungeon.items.debuggers.DebugMenu;
 import com.fixakathefix.towerpixeldungeon.items.artifacts.TalismanOfForesight;
 import com.fixakathefix.towerpixeldungeon.items.potions.Potion;
 import com.fixakathefix.towerpixeldungeon.items.rings.Ring;
@@ -295,6 +296,13 @@ public class Dungeon {
 		Badges.reset();
 		
 		GamesInProgress.selectedClass.initHero( hero );
+		ensureDebugMenu();
+	}
+
+	private static void ensureDebugMenu() {
+		if (hero != null && hero.belongings.getItem(DebugMenu.class) == null) {
+			new DebugMenu().collect();
+		}
 	}
 
 	public static void spendGold(float amount) {
@@ -679,6 +687,7 @@ public class Dungeon {
 		
 		hero = null;
 		hero = (Hero)bundle.get( HERO );
+		ensureDebugMenu();
 		
 		depth = bundle.getInt( DEPTH );
 		branch = bundle.getInt( BRANCH );
