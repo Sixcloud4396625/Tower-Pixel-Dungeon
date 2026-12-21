@@ -21,10 +21,20 @@ android {
 
     }
 
+    signingConfigs {
+        modDebug {
+            storeFile file(System.getenv('MOD_KEYSTORE_FILE'))
+            storePassword System.getenv('MOD_KEYSTORE_PASSWORD')
+            keyAlias System.getenv('MOD_KEY_ALIAS')
+            keyPassword System.getenv('MOD_KEY_PASSWORD')
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix ".indev"
             versionNameSuffix '-INDEV'
+            signingConfig signingConfigs.modDebug
         }
         release {
 
