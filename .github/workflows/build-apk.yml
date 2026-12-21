@@ -46,6 +46,34 @@ jobs:
           atlas.save(atlas_path)
           print("Installed Corrosion Wand frames in atlas slots 88-95.")
           PY
+      - name: Install red Phisonic Blast scroll icon
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+
+          atlas_path = Path("pixel-towers-master/core/src/main/assets/sprites/item_icons.png")
+          atlas = Image.open(atlas_path).convert("RGBA")
+          if atlas.width < 101 or atlas.height < 30:
+              raise SystemExit(f"Unexpected item icon atlas dimensions: {atlas.size}")
+
+          # Copy the existing 5x6 demonic skull icon into the unused Phisonic slot,
+          # then recolor only the copied pixels so the regular scroll stays unchanged.
+          skull = atlas.crop((72, 24, 77, 30))
+          red = Image.new("RGBA", skull.size, (190, 18, 30, 0))
+          src = skull.load()
+          dst = red.load()
+          for y in range(skull.height):
+              for x in range(skull.width):
+                  r, g, b, a = src[x, y]
+                  if a:
+                      light = max(r, g, b)
+                      dst[x, y] = (max(70, int(light * 0.95)), int(light * 0.10), int(light * 0.16), a)
+
+          atlas.paste(red, (96, 24), red)
+          atlas.save(atlas_path)
+          print("Installed red Phisonic Blast skull icon in the reserved icon slot.")
+          PY
       - name: Prepare permanent signing key
         env:
           MOD_KEYSTORE_BASE64: ${{ secrets.MOD_KEYSTORE_BASE64 }}
