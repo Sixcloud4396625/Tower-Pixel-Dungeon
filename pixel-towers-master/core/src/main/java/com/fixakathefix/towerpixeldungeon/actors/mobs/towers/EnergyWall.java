@@ -22,10 +22,7 @@ public class EnergyWall extends TowerCWall {
 
     @Override
     public void damage(int dmg, Object src) {
-        if (dmg > 0) {
-            // The wall stores half of each hit as barrier energy for the next attack.
-            int stored = Math.max(1, dmg / 2);
-        }
+        // First resolve the hit, then convert part of the damage into a shield for later hits.
         super.damage(dmg, src);
         if (dmg > 0 && isAlive()) {
             Barrier shield = buff(Barrier.class);
