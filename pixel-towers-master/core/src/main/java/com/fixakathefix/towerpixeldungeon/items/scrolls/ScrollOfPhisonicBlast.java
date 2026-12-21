@@ -23,7 +23,7 @@ import java.util.ArrayList;
 public class ScrollOfPhisonicBlast extends Scroll {
 
     {
-        icon = ItemSpriteSheet.Icons.SCROLL_DEMSKULL;
+        icon = ItemSpriteSheet.Icons.SCROLL_PHISONIC;
         image = ItemSpriteSheet.EXOTIC_DEMONICSKULLS;
     }
 
