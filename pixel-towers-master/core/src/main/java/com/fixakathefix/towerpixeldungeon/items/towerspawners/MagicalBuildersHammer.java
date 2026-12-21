@@ -193,7 +193,20 @@ public class MagicalBuildersHammer extends Item {
                 return;
             }
             rowStart = cell;
-            GameScene.selectCell(rowEndSelector);
+            // CellSelector.select() calls GameScene.ready() after this callback,
+            // which resets the active selector. Use a confirmation window to
+            // install the endpoint selector after that reset has completed.
+            GameScene.show(new WndOptions(new ItemSprite(MagicalBuildersHammer.this),
+                    Messages.get(MagicalBuildersHammer.class, "title"),
+                    Messages.get(MagicalBuildersHammer.class, "row_end_prompt"),
+                    Messages.get(MagicalBuildersHammer.class, "continue")) {
+                @Override
+                protected void onSelect(int index) {
+                    if (index == 0) {
+                        GameScene.selectCell(rowEndSelector);
+                    }
+                }
+            });
         }
 
         @Override
