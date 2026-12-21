@@ -14,7 +14,7 @@ allprojects {
         appName = 'Pixel Towers Mod'
         appPackageName = 'com.fixakathefix.towerpixeldungeon.immortal.strength20.gold'
 
-        appVersionCode = 1008
+        appVersionCode = 1009
         appVersionName = '1.1.4'
 
         appJavaCompatibility = JavaVersion.VERSION_11
