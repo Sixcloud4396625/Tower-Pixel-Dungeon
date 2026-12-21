@@ -13,6 +13,7 @@ on:
       - chatgpt/obsidian-and-poison-thorn-wall
       - chatgpt/fix-wall-visuals-localization
       - chatgpt/fix-wall-damage-and-journal
+      - chatgpt/demonic-energy-walls-journal
 
 permissions:
   contents: read
