@@ -18,6 +18,7 @@ public class TowerWandFrost extends TowerWand3 {
         baseAttackDelay = 2.0f;
 
         cost = 2200;
+        upgrade1Cost = 1200;
         damageMin = 12;
         damageMax = 18;
     }
