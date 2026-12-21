@@ -27,6 +27,18 @@ public class ScrollOfPhisonicBlast extends Scroll {
         image = ItemSpriteSheet.EXOTIC_DEMONICSKULLS;
     }
 
+    /**
+     * Keep the dedicated Phisonic icon and demonic scroll artwork when the
+     * item is reset or restored, rather than allowing generic scroll art
+     * to replace them.
+     */
+    @Override
+    public void reset() {
+        super.reset();
+        icon = ItemSpriteSheet.Icons.SCROLL_PHISONIC;
+        image = ItemSpriteSheet.EXOTIC_DEMONICSKULLS;
+    }
+
     @Override
     public void doRead() {
         for (int i = 0; i < 3; i++) {
