@@ -5,12 +5,12 @@ import com.fixakathefix.towerpixeldungeon.actors.buffs.Burning;
 import com.fixakathefix.towerpixeldungeon.actors.buffs.Ooze;
 import com.fixakathefix.towerpixeldungeon.actors.buffs.Vulnerable;
 import com.fixakathefix.towerpixeldungeon.sprites.CharSprite;
-import com.fixakathefix.towerpixeldungeon.sprites.walls.TowerWallObsidianSprite;
+import com.fixakathefix.towerpixeldungeon.sprites.walls.TowerWallRunicSprite;
 
 public class TowerWallRunic extends TowerCWall{
 
     {
-        spriteClass = TowerWallObsidianSprite.class;
+        spriteClass = TowerWallRunicSprite.class;
         HP = HT = 1000;
         cost = 1400;
 
@@ -35,20 +35,15 @@ public class TowerWallRunic extends TowerCWall{
     }
 
     @Override
-    public CharSprite sprite() { // changes the icon in the mob info window
-        TowerWallObsidianSprite sprite = (TowerWallObsidianSprite) super.sprite();
-        if (HP>=HT*0.6f) {
+    public CharSprite sprite() {
+        TowerWallRunicSprite sprite = (TowerWallRunicSprite) super.sprite();
+        if (HP >= HT * 0.6f) {
             sprite.idle();
-        }
-        if (HP<HT*0.6f) {
+        } else if (HP < HT * 0.3f) {
+            sprite.broken();
+        } else {
             sprite.cracked();
         }
-
-        if (HP<HT*0.3f) {
-            sprite.broken();
-        }
-
         return sprite;
     }
-
 }
