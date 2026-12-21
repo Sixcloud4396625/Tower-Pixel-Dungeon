@@ -25,10 +25,13 @@ public class EnergyWall extends TowerCWall {
         if (dmg > 0) {
             // The wall stores half of each hit as barrier energy for the next attack.
             int stored = Math.max(1, dmg / 2);
-            Barrier shield = buff(Barrier.class);
-            if (shield == null) shield = Buff.affect(this, Barrier.class);
-            shield.incShield(Math.min(stored, Math.max(0, MAX_ENERGY_SHIELD - shield.shielding())));
         }
         super.damage(dmg, src);
+        if (dmg > 0 && isAlive()) {
+            Barrier shield = buff(Barrier.class);
+            if (shield == null) shield = Buff.affect(this, Barrier.class);
+            shield.incShield(Math.min(Math.max(1, dmg / 2),
+                    Math.max(0, MAX_ENERGY_SHIELD - shield.shielding())));
+        }
     }
 }
