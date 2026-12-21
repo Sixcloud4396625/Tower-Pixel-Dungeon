@@ -331,7 +331,7 @@ public enum Bestiary
 				TowerWand1.class, TowerWand2.class, TowerWand3.class,
 				TowerWandWarding.class,
 				TowerWandFireball.class, TowerWandLightning.class, TowerWandPrismatic.class,
-				TowerWall1.class, TowerWall2.class, TowerWall3.class, TowerWallRunic.class, TowerWallSpiked.class,
+				TowerWall1.class, TowerWall2.class, TowerWall3.class, TowerWallRunic.class, TowerWallSpiked.class, IceWall.class,
                 ThornWall.class, ObsidianWall.class, DemonicWall.class, EnergyWall.class,
 				TowerCannon1.class, TowerCannon2.class, TowerCannon3.class, TowerCannonMissileLauncher.class, TowerCannonNuke.class,
 				TowerGuard1.class, TowerGuard2.class, TowerGuard3.class, TowerGuardPaladin.class, TowerGuardSpearman.class,
