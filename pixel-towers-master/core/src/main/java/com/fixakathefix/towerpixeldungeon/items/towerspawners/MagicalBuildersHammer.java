@@ -76,6 +76,33 @@ public class MagicalBuildersHammer extends Item {
     }
 
     @Override
+    public void execute(Hero hero) {
+        GameScene.cancel();
+        String[] choices = new String[]{
+                Messages.get(this, "ac_build"),
+                Messages.get(this, "ac_build_row"),
+                Messages.get(this, "gate")
+        };
+        GameScene.show(new WndOptions(new ItemSprite(this), Messages.get(this, "title"),
+                Messages.get(this, "prompt"), choices) {
+            @Override
+            protected void onSelect(int index) {
+                if (index == 0) {
+                    execute(hero, "build");
+                } else if (index == 1) {
+                    execute(hero, "build_row");
+                } else if (index == 2) {
+                    rowPlacement = false;
+                    rowStart = -1;
+                    selectedWall = null;
+                    selectedGate = true;
+                    GameScene.selectCell(placeSelector);
+                }
+            }
+        });
+    }
+
+    @Override
     public void execute(Hero hero, String action) {
         if (action.equals("build") || action.equals("build_row")) {
             GameScene.cancel();
