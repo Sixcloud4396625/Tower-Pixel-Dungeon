@@ -1,10 +1,6 @@
 name: Build Tower Pixel Dungeon Mod APK
 
 on:
-  push:
-    branches:
-      - copilot/tower-mod-apk
-      - chatgpt/frost-tower-work
   workflow_dispatch:
 
 permissions:
@@ -22,11 +18,25 @@ jobs:
       - uses: android-actions/setup-android@v4
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - name: Build debug APK
+      - name: Prepare permanent signing key
+        env:
+          MOD_KEYSTORE_BASE64: ${{ secrets.MOD_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$MOD_KEYSTORE_BASE64"
+          echo "$MOD_KEYSTORE_BASE64" | base64 --decode > pixel-towers-master/android/tower-mod-upload.jks
+      - name: Build signed debug APK
         working-directory: pixel-towers-master
+        env:
+          MOD_KEYSTORE_FILE: ${{ github.workspace }}/pixel-towers-master/android/tower-mod-upload.jks
+          MOD_KEYSTORE_PASSWORD: ${{ secrets.MOD_KEYSTORE_PASSWORD }}
+          MOD_KEY_ALIAS: ${{ secrets.MOD_KEY_ALIAS }}
+          MOD_KEY_PASSWORD: ${{ secrets.MOD_KEY_PASSWORD }}
         run: java -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain --no-daemon :android:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: tower-pixel-dungeon-mod-apk
           path: pixel-towers-master/android/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+      - name: Remove signing key
+        if: always()
+        run: rm -f pixel-towers-master/android/tower-mod-upload.jks
