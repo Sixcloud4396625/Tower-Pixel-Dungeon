@@ -14,6 +14,8 @@ import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerPylon;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerPylonBroken;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerTntLog;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerTotem;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWand1;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWand3;
 import com.fixakathefix.towerpixeldungeon.messages.Messages;
 import com.fixakathefix.towerpixeldungeon.scenes.CellSelector;
 import com.fixakathefix.towerpixeldungeon.scenes.GameScene;
@@ -60,6 +62,10 @@ public class WndTower extends WndInfoMob {
                     @Override
                     protected void onClick() {
                         hide();
+                        if (tower.getClass() == TowerWand1.class || tower.getClass() == TowerWand3.class) {
+                            GameScene.show(new WndWandUpgrade(tower));
+                            return;
+                        }
                         if (gold >= tower.upgrade1Cost) {
                             Dungeon.spendGold(tower.upgrade1Cost);
                             tower.upgrade1();
