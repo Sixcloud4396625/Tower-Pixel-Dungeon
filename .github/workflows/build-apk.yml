@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - chatgpt/frost-tower-work
+      - chatgpt/debug-menu-red-skull
 
 permissions:
   contents: read
