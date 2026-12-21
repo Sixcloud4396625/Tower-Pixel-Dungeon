@@ -5,14 +5,14 @@ import com.fixakathefix.towerpixeldungeon.actors.buffs.Buff;
 import com.fixakathefix.towerpixeldungeon.actors.buffs.Poison;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.Mob;
 import com.fixakathefix.towerpixeldungeon.sprites.CharSprite;
-import com.fixakathefix.towerpixeldungeon.sprites.walls.TowerWallSpikeSprite;
+import com.fixakathefix.towerpixeldungeon.sprites.walls.ThornWallSprite;
 import com.watabou.utils.Random;
 
 /** A defensive wall covered in poisonous thorny growth. */
 public class ThornWall extends TowerCWall {
 
     {
-        spriteClass = TowerWallSpikeSprite.class;
+        spriteClass = ThornWallSprite.class;
         HP = HT = 700;
         cost = 1200;
         damageMin = 0;
