@@ -99,6 +99,7 @@ import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfRage;
 import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfRecharging;
 import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfAntiMagic;
 import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfSkulls;
+import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfPhisonicBlast;
 import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfTeleportation;
 import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfTerror;
 import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfTransmutation;
@@ -430,14 +431,15 @@ public class Generator {
 					ScrollOfMysticalEnergy.class,
 					ScrollOfPrismaticImage.class,
 					ScrollOfSirensSong.class,
+					ScrollOfPhisonicBlast.class,
 					//OP SCROLLS!!!
 					ScrollOfDemonicSkull.class,
 					ScrollOfDiscoveries.class,
 					ScrollOfMetamorphosis.class,
 					ScrollOfUnspeakableHorrors.class,
 			};
-			SCROLL2.defaultProbs = new float[]{ 5,5,5,5,3,5,5, 3,3,3,3,3,3,3,3,3,3,3,3,3, 2,2,2,1};
-			SCROLL2.probs = SCROLL.defaultProbs.clone();
+			SCROLL2.defaultProbs = new float[]{ 5,5,5,5,3,5,5, 3,3,3,3,3,3,3,3,3,3,3,3,3, 2,2,2,1,1};
+			SCROLL2.probs = SCROLL2.defaultProbs.clone();
 
 			SCROLLSUMMON.classes = new Class<?>[]{
 					ScrollOfMirrorImage.class,
@@ -447,9 +449,10 @@ public class Generator {
 					ScrollOfRage.class,
 					ScrollOfHolyNova.class,
 					ScrollOfGolems.class,
-					ScrollOfPrismaticImage.class
+					ScrollOfPrismaticImage.class,
+					ScrollOfPhisonicBlast.class
 			};
-			SCROLLSUMMON.defaultProbs = new float[]{3,3,3,1,2,2,2,2};
+			SCROLLSUMMON.defaultProbs = new float[]{3,3,3,1,2,2,2,2,1};
 			
 			STONE.classes = new Class<?>[]{
 					StoneOfEnchantment.class,   //1 is guaranteed to drop on floors 6-19
