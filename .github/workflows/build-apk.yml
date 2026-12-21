@@ -1,4 +1,4 @@
-name: Build Tower Pixel Dungeon Mod APK
+name: Build Tower Pixel Dungeon Mod APK # Includes Obsidian and poisonous Thorn Wall builds
 
 on:
   workflow_dispatch:
