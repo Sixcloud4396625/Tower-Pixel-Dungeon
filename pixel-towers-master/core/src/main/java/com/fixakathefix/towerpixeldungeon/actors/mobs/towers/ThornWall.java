@@ -24,6 +24,13 @@ public class ThornWall extends TowerCWall {
     }
 
     @Override
+    public CharSprite sprite() {
+        CharSprite sprite = super.sprite();
+        sprite.hardlight(0.25f, 1f, 0.25f);
+        return sprite;
+    }
+
+    @Override
     public void damage(int dmg, Object src) {
         if (src instanceof Mob && distance((Mob) src) <= 1
                 && !DamageSource.MAGICAL.contains(src)) {
