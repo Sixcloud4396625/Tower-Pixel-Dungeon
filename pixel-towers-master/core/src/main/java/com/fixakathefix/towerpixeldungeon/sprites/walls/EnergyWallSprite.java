@@ -5,7 +5,7 @@ import com.fixakathefix.towerpixeldungeon.actors.Char;
 import com.fixakathefix.towerpixeldungeon.sprites.MobSprite;
 import com.watabou.noosa.TextureFilm;
 
-/** Blue-cyan energy wall using the standard wall damage frames. */
+/** Energy wall: blue crystalline ice-like panels instead of ordinary masonry. */
 public class EnergyWallSprite extends MobSprite {
 
     private Animation cracked;
@@ -13,33 +13,38 @@ public class EnergyWallSprite extends MobSprite {
 
     public EnergyWallSprite() {
         super();
-        texture(Assets.Sprites.TOWERWALL);
+        texture(Assets.Sprites.ICE_WALL);
         TextureFilm frames = new TextureFilm(texture, 16, 16);
+
         idle = new Animation(1, true);
-        idle.frames(frames, 32);
+        idle.frames(frames, 0);
         attack = idle.clone();
         run = idle.clone();
+
         cracked = new Animation(1, true);
-        cracked.frames(frames, 33);
+        cracked.frames(frames, 1);
         broken = new Animation(1, true);
-        broken.frames(frames, 34);
+        broken.frames(frames, 2);
         die = broken.clone();
+
         play(idle);
         applyTint();
     }
 
-    private void applyTint() { hardlight(0.25f, 0.85f, 1.0f); }
+    private void applyTint() { hardlight(0.20f, 0.62f, 1.0f); }
 
     @Override public void resetColor() { super.resetColor(); applyTint(); }
     public void cracked() { play(cracked); }
     public void broken() { play(broken); }
-    @Override public void idle() { if (ch == null) play(idle); else linkVisuals(ch); }
+
+    @Override public void idle() {
+        if (ch == null) play(idle); else linkVisuals(ch);
+    }
     @Override public void showAlert() {}
     @Override public void showLost() {}
     @Override public void showSleep() {}
 
-    @Override
-    public void linkVisuals(Char ch) {
+    @Override public void linkVisuals(Char ch) {
         super.linkVisuals(ch);
         applyTint();
         if (ch.HP < 0.3f * ch.HT) broken();
