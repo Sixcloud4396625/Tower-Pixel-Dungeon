@@ -24,6 +24,6 @@ public class SpawnerWand extends TowerSpawner {
 
     @Override
     public int value() {
-        return instanceOfTower instanceof TowerWand1 ? 40 : 100;
+        return instanceOfTower.getClass() == TowerWand1.class ? 40 : 100;
     }
 }
