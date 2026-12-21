@@ -4,7 +4,8 @@ import com.fixakathefix.towerpixeldungeon.actors.DamageSource;
 import com.fixakathefix.towerpixeldungeon.actors.buffs.Buff;
 import com.fixakathefix.towerpixeldungeon.actors.buffs.Poison;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.Mob;
-import com.fixakathefix.towerpixeldungeon.sprites.CharSprite;\nimport com.fixakathefix.towerpixeldungeon.sprites.walls.TowerWallSpikeSprite;
+import com.fixakathefix.towerpixeldungeon.sprites.CharSprite;
+import com.fixakathefix.towerpixeldungeon.sprites.walls.TowerWallSpikeSprite;
 import com.watabou.utils.Random;
 
 /** A defensive wall covered in poisonous thorny growth. */
