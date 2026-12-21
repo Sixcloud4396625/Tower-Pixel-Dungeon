@@ -2,7 +2,6 @@ package com.fixakathefix.towerpixeldungeon.actors.mobs.towers;
 
 import com.fixakathefix.towerpixeldungeon.actors.DamageSource;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.Mob;
-import com.fixakathefix.towerpixeldungeon.sprites.CharSprite;
 import com.fixakathefix.towerpixeldungeon.sprites.walls.TowerWallSpikeSprite;
 
 /**
@@ -35,9 +34,4 @@ public class ThornWall extends TowerCWall {
         super.damage(dmg, src);
     }
 
-    @Override
-    public CharSprite sprite() {
-        CharSprite sprite = super.sprite();
-        return sprite;
-    }
 }
