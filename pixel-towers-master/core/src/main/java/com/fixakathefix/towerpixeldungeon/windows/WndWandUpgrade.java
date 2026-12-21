@@ -12,9 +12,9 @@ import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWandFrost;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWandFireball;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWandLightning;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWandPrismatic;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWandCorrosion;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWandWarding;
 import com.fixakathefix.towerpixeldungeon.messages.Messages;
-import com.fixakathefix.towerpixeldungeon.ui.RedButton;
 import com.fixakathefix.towerpixeldungeon.utils.GLog;
 
 public class WndWandUpgrade extends WndOptions {
@@ -36,7 +36,8 @@ public class WndWandUpgrade extends WndOptions {
         }
         if (source.getClass() == TowerWand3.class) {
             return new Tower[]{new TowerWandFrost(), new TowerWandFireball(),
-                    new TowerWandLightning(), new TowerWandPrismatic()};
+                    new TowerWandLightning(), new TowerWandPrismatic(),
+                    new TowerWandCorrosion()};
         }
         return new Tower[0];
     }
@@ -46,7 +47,6 @@ public class WndWandUpgrade extends WndOptions {
         for (int i = 0; i < choices.length; i++) {
             Tower choice = choices[i];
             if (choice instanceof TowerWandWarding) {
-                // Preserve the difference between the base wand and the defensive variant.
                 costs[i] = Math.max(0, choice.cost - source.cost);
             } else if (choice instanceof TowerWandFireball || choice instanceof TowerWandLightning) {
                 costs[i] = choice.upgrade1Cost;
