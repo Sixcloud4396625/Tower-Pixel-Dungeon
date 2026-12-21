@@ -6,6 +6,7 @@ import com.fixakathefix.towerpixeldungeon.actors.Char;
 import com.fixakathefix.towerpixeldungeon.actors.hero.Hero;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.Mob;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.Tower;
+import com.fixakathefix.towerpixeldungeon.items.Generator;
 import com.fixakathefix.towerpixeldungeon.items.Item;
 import com.fixakathefix.towerpixeldungeon.journal.Bestiary;
 import com.fixakathefix.towerpixeldungeon.messages.Messages;
@@ -23,7 +24,7 @@ import java.util.List;
 
 public class DebugMenu extends Item {
 
-	private static final int PAGE_SIZE = 5;
+	private static final int PAGE_SIZE = 8;
 
 	{
 		image = ItemSpriteSheet.STAFF_BEAST;
@@ -32,6 +33,7 @@ public class DebugMenu extends Item {
 
 	private boolean spawnAsAlly;
 	private Class<? extends Mob> selectedMob;
+	private Class<? extends Item> selectedItem;
 
 	@Override
 	public ArrayList<String> actions(Hero hero) {
@@ -43,41 +45,110 @@ public class DebugMenu extends Item {
 	@Override
 	public void execute(Hero hero, String action) {
 		super.execute(hero, action);
-		if ("open".equals(action)) {
-			showMainMenu();
-		}
+		if ("open".equals(action)) showMainMenu();
 	}
 
 	private void showMainMenu() {
 		GameScene.show(new WndOptions(new ItemSprite(this), "Debug Menu",
-				"Choose what to spawn.",
+				"Choose what to spawn or add.",
+				"Items",
 				"Regular mobs",
 				"Bosses",
 				"Allies and NPCs",
 				"Towers",
-				"Spawn as ally: " + (spawnAsAlly ? "On" : "Off"),
+				"Spawn mobs as allies: " + (spawnAsAlly ? "On" : "Off"),
 				"Close") {
 			@Override
 			protected void onSelect(int index) {
 				switch (index) {
-					case 0:
-						showMobList("Mobs", categories(Bestiary.NORMAL, Bestiary.ELITE, Bestiary.UNIVERSAL), 0);
-						break;
-					case 1:
-						showMobList("Bosses", categories(Bestiary.BOSSES), 0);
-						break;
-					case 2:
-						showMobList("Allies and NPCs", categories(Bestiary.ALLY), 0);
-						break;
-					case 3:
-						showMobList("Towers", categories(Bestiary.TOWERS), 0);
-						break;
-					case 4:
+					case 0: showItemCategories(); break;
+					case 1: showMobList("Mobs", categories(Bestiary.NORMAL, Bestiary.ELITE, Bestiary.UNIVERSAL), 0); break;
+					case 2: showMobList("Bosses", categories(Bestiary.BOSSES), 0); break;
+					case 3: showMobList("Allies and NPCs", categories(Bestiary.ALLY), 0); break;
+					case 4: showMobList("Towers", categories(Bestiary.TOWERS), 0); break;
+					case 5:
 						spawnAsAlly = !spawnAsAlly;
 						showMainMenu();
 						break;
-					default:
-						break;
+					default: break;
+				}
+			}
+		});
+	}
+
+	private void showItemCategories() {
+		ArrayList<Generator.Category> available = new ArrayList<>();
+		ArrayList<String> choices = new ArrayList<>();
+		for (Generator.Category category : Generator.Category.values()) {
+			if (category.classes == null || category.classes.length == 0) continue;
+			ArrayList<Class<? extends Item>> valid = itemClasses(category);
+			if (valid.isEmpty()) continue;
+			available.add(category);
+			choices.add(category.name().replace('_', ' '));
+		}
+		choices.add("Back");
+		GameScene.show(new WndOptions(new ItemSprite(this), "Items",
+				"Choose an item category.", choices.toArray(new String[0])) {
+			@Override
+			protected void onSelect(int index) {
+				if (index < available.size()) {
+					Generator.Category category = available.get(index);
+					showItemList(category, itemClasses(category), 0);
+				} else {
+					showMainMenu();
+				}
+			}
+		});
+	}
+
+	private ArrayList<Class<? extends Item>> itemClasses(Generator.Category category) {
+		ArrayList<Class<? extends Item>> items = new ArrayList<>();
+		for (Class<?> candidate : category.classes) {
+			if (candidate != null && Item.class.isAssignableFrom(candidate)
+					&& !Modifier.isAbstract(candidate.getModifiers())) {
+				items.add(candidate.asSubclass(Item.class));
+			}
+		}
+		return items;
+	}
+
+	private void showItemList(Generator.Category category, List<Class<? extends Item>> items, int page) {
+		int start = page * PAGE_SIZE;
+		int end = Math.min(start + PAGE_SIZE, items.size());
+		ArrayList<String> choices = new ArrayList<>();
+		for (int i = start; i < end; i++) {
+			choices.add(Messages.get(items.get(i), "name"));
+		}
+		if (page > 0) choices.add("Previous page");
+		if (end < items.size()) choices.add("Next page");
+		choices.add("Back");
+		GameScene.show(new WndOptions(new ItemSprite(this), category.name().replace('_', ' '),
+				"Choose an item to add to your inventory.", choices.toArray(new String[0])) {
+			@Override
+			protected void onSelect(int index) {
+				if (index < end - start) {
+					selectedItem = items.get(start + index);
+					Item item = Reflection.newInstance(selectedItem);
+					if (item != null) {
+						item.random();
+						if (item.collect()) GLog.p("Added: " + Messages.get(item, "name"));
+						else GLog.w("Not enough inventory space.");
+					}
+					showItemList(category, items, page);
+					return;
+				}
+				int navigation = index - (end - start);
+				if (page > 0) {
+					if (navigation == 0) {
+						showItemList(category, items, page - 1);
+						return;
+					}
+					navigation--;
+				}
+				if (end < items.size() && navigation == 0) {
+					showItemList(category, items, page + 1);
+				} else {
+					showItemCategories();
 				}
 			}
 		});
@@ -100,16 +171,12 @@ public class DebugMenu extends Item {
 		int start = page * PAGE_SIZE;
 		int end = Math.min(start + PAGE_SIZE, mobs.size());
 		ArrayList<String> choices = new ArrayList<>();
-		for (int i = start; i < end; i++) {
-			choices.add(Messages.get(mobs.get(i), "name"));
-		}
+		for (int i = start; i < end; i++) choices.add(Messages.get(mobs.get(i), "name"));
 		if (page > 0) choices.add("Previous page");
 		if (end < mobs.size()) choices.add("Next page");
 		choices.add("Back");
-
 		GameScene.show(new WndOptions(new ItemSprite(this), title,
-				"Choose a creature to place on an empty tile.",
-				choices.toArray(new String[0])) {
+				"Choose a creature to place on an empty tile.", choices.toArray(new String[0])) {
 			@Override
 			protected void onSelect(int index) {
 				if (index < end - start) {
@@ -117,20 +184,13 @@ public class DebugMenu extends Item {
 					GameScene.selectCell(spawnSelector);
 					return;
 				}
-
 				int navigation = index - (end - start);
 				if (page > 0) {
-					if (navigation == 0) {
-						showMobList(title, mobs, page - 1);
-						return;
-					}
+					if (navigation == 0) { showMobList(title, mobs, page - 1); return; }
 					navigation--;
 				}
-				if (end < mobs.size() && navigation == 0) {
-					showMobList(title, mobs, page + 1);
-				} else {
-					showMainMenu();
-				}
+				if (end < mobs.size() && navigation == 0) showMobList(title, mobs, page + 1);
+				else showMainMenu();
 			}
 		});
 	}
@@ -143,7 +203,6 @@ public class DebugMenu extends Item {
 				GLog.w("Choose an empty floor tile.");
 				return;
 			}
-
 			Mob mob = Reflection.newInstance(selectedMob);
 			if (mob == null) {
 				GLog.w("Could not create that creature.");
@@ -157,8 +216,6 @@ public class DebugMenu extends Item {
 		}
 
 		@Override
-		public String prompt() {
-			return "Choose an empty floor tile.";
-		}
+		public String prompt() { return "Choose an empty floor tile."; }
 	};
 }
