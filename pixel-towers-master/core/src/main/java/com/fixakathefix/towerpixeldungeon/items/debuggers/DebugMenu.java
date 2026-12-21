@@ -24,7 +24,7 @@ import java.util.List;
 
 public class DebugMenu extends Item {
 
-	private static final int PAGE_SIZE = 8;
+	private static final int PAGE_SIZE = 10;
 
 	{
 		image = ItemSpriteSheet.STAFF_BEAST;
