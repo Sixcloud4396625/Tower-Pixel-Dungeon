@@ -7,70 +7,71 @@ import com.watabou.noosa.TextureFilm;
 
 public class TowerWallObsidianSprite extends MobSprite {
 
-    private Animation cracked;//new anim
+    private Animation cracked;
     private Animation broken;
 
+    private static final float TINT_R = 0.28f;
+    private static final float TINT_G = 0.32f;
+    private static final float TINT_B = 0.42f;
 
     public TowerWallObsidianSprite() {
         super();
-
-        texture(Assets.Sprites.TOWERWALLRUNIC);
-
+        texture(Assets.Sprites.TOWERWALL);
         TextureFilm frames = new TextureFilm(texture, 16, 16);
 
         idle = new Animation(1, true);
-        idle.frames(frames, 0);
-
-
+        idle.frames(frames, 32);
         attack = idle.clone();
-
         run = idle.clone();
 
-        cracked = new Animation(1,true);
-        cracked.frames(frames,1);
-
-        broken = new Animation(1,true);
-        broken.frames(frames,2);
-
+        cracked = new Animation(1, true);
+        cracked.frames(frames, 33);
+        broken = new Animation(1, true);
+        broken.frames(frames, 34);
         die = broken.clone();
 
         play(idle);
+        applyObsidianTint();
     }
 
-    public void cracked(){//methods for the new anim
+    private void applyObsidianTint() {
+        hardlight(TINT_R, TINT_G, TINT_B);
+    }
+
+    @Override
+    public void resetColor() {
+        super.resetColor();
+        applyObsidianTint();
+    }
+
+    public void cracked() {
         play(cracked);
     }
 
-    public void broken(){
+    public void broken() {
         play(broken);
     }
 
     @Override
     public void idle() {
-        if (ch==null) play (idle); else linkVisuals(ch);
+        if (ch == null) play(idle); else linkVisuals(ch);
     }
 
-    //walls show no emotions
-    @Override
-    public void showAlert() {
-    }
+    @Override public void showAlert() {}
+    @Override public void showLost() {}
+    @Override public void showSleep() {}
 
-    @Override
-    public void showLost() {
-    }
-
-    @Override
-    public void showSleep() {
-    }
     @Override
     public void linkVisuals(Char ch) {
         super.linkVisuals(ch);
-        if (ch.HP<0.3f*ch.HT) {
+        applyObsidianTint();
+        if (ch.HP < 0.3f * ch.HT) {
             broken();
-        } else if (ch.HP<0.6f*ch.HT) {
+        } else if (ch.HP < 0.6f * ch.HT) {
             cracked();
-        } else play(idle);
-
+        } else {
+            play(idle);
+        }
     }
 
     @Override
