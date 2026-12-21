@@ -65,6 +65,10 @@ public class TowerWandLightning extends TowerWand3 {
         Sample.INSTANCE.play( Assets.Sounds.LIGHTNING );
 
         for (Char char2 : affected){
+            // The primary target is handled by super.attack() below.
+            // Skip it here to prevent applying damage twice.
+            if (char2.pos == enemy.pos) continue;
+
             if (char2 == Dungeon.hero) Camera.main.shake( 2, 0.3f );
             char2.sprite.centerEmitter().burst( SparkParticle.FACTORY, 3 );
             char2.sprite.flash();
