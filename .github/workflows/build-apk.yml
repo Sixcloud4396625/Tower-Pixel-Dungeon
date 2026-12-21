@@ -8,6 +8,7 @@ on:
       - chatgpt/frost-tower-work
       - chatgpt/debug-menu-red-skull
       - chatgpt/phisonic-menu-icon-fix
+      - chatgpt/magical-builders-hammer
 
 permissions:
   contents: read
