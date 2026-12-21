@@ -83,6 +83,7 @@ public class Tower extends Mob {
         else if (this.getClass() == TowerCrossbow2.class) return new TowerCrossbow3();
         else if (this.getClass() == TowerWand1.class) return new TowerWand2();
         else if (this.getClass() == TowerWand2.class) return new TowerWand3();
+        else if (this.getClass() == TowerWand3.class) return new TowerWandFrost();
         else if (this.getClass() == TowerGrave1.class) return new TowerGrave2();
         else if (this.getClass() == TowerGrave2.class) return new TowerGrave3();
         else if (this.getClass() == TowerWall1.class) return new TowerWall2();
