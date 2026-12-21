@@ -25,205 +25,238 @@ import java.util.List;
 
 public class DebugMenu extends Item {
 
-	private static final int PAGE_SIZE = 10;
+    // Smaller pages leave room for clear navigation controls on shorter screens.
+    private static final int PAGE_SIZE = 7;
 
-	{
-		image = ItemSpriteSheet.STAFF_BEAST;
-		defaultAction = "open";
-	}
+    {
+        image = ItemSpriteSheet.STAFF_BEAST;
+        defaultAction = "open";
+    }
 
-	private boolean spawnAsAlly;
-	private Class<? extends Mob> selectedMob;
-	private Class<? extends Item> selectedItem;
+    private boolean spawnAsAlly;
+    private Class<? extends Mob> selectedMob;
+    private Class<? extends Item> selectedItem;
 
-	@Override
-	public ArrayList<String> actions(Hero hero) {
-		ArrayList<String> actions = super.actions(hero);
-		actions.add("open");
-		return actions;
-	}
+    @Override
+    public ArrayList<String> actions(Hero hero) {
+        ArrayList<String> actions = super.actions(hero);
+        actions.add("open");
+        return actions;
+    }
 
-	@Override
-	public void execute(Hero hero, String action) {
-		super.execute(hero, action);
-		if ("open".equals(action)) showMainMenu();
-	}
+    @Override
+    public void execute(Hero hero, String action) {
+        super.execute(hero, action);
+        if ("open".equals(action)) showMainMenu();
+    }
 
-	private void showMainMenu() {
-		GameScene.show(new WndOptions(new ItemSprite(this), "Debug Menu",
-				"Choose what to spawn or add.",
-				"Items",
-				"Builder's Hammer",
-				"Regular mobs",
-				"Bosses",
-				"Allies and NPCs",
-				"Towers",
-				"Spawn mobs as allies: " + (spawnAsAlly ? "On" : "Off"),
-				"Close") {
-			@Override
-			protected void onSelect(int index) {
-				switch (index) {
-					case 0: showItemCategories(); break;
-					case 1:
-						Item hammer = new MagicalBuildersHammer();
-						if (hammer.collect()) GLog.p("Added: " + Messages.get(hammer, "name"));
-						else GLog.w("Not enough inventory space.");
-						showMainMenu();
-						break;
-					case 2: showMobList("Mobs", categories(Bestiary.NORMAL, Bestiary.ELITE, Bestiary.UNIVERSAL), 0); break;
-					case 3: showMobList("Bosses", categories(Bestiary.BOSSES), 0); break;
-					case 4: showMobList("Allies and NPCs", categories(Bestiary.ALLY), 0); break;
-					case 5: showMobList("Towers", categories(Bestiary.TOWERS), 0); break;
-					case 6:
-						spawnAsAlly = !spawnAsAlly;
-						showMainMenu();
-						break;
-					default: break;
-				}
-			}
-		});
-	}
+    private void showMainMenu() {
+        GameScene.show(new WndOptions(new ItemSprite(this), "Debug Menu",
+                "Choose what to spawn or add.",
+                "Items",
+                "Builder's Hammer",
+                "Regular mobs",
+                "Bosses",
+                "Allies and NPCs",
+                "Towers",
+                "Spawn mobs as allies: " + (spawnAsAlly ? "On" : "Off"),
+                "Close") {
+            @Override
+            protected void onSelect(int index) {
+                switch (index) {
+                    case 0: showItemCategories(0); break;
+                    case 1:
+                        Item hammer = new MagicalBuildersHammer();
+                        if (hammer.collect()) GLog.p("Added: " + Messages.get(hammer, "name"));
+                        else GLog.w("Not enough inventory space.");
+                        showMainMenu();
+                        break;
+                    case 2: showMobList("Mobs", categories(Bestiary.NORMAL, Bestiary.ELITE, Bestiary.UNIVERSAL), 0); break;
+                    case 3: showMobList("Bosses", categories(Bestiary.BOSSES), 0); break;
+                    case 4: showMobList("Allies and NPCs", categories(Bestiary.ALLY), 0); break;
+                    case 5: showMobList("Towers", categories(Bestiary.TOWERS), 0); break;
+                    case 6:
+                        spawnAsAlly = !spawnAsAlly;
+                        showMainMenu();
+                        break;
+                    default: break;
+                }
+            }
+        });
+    }
 
-	private void showItemCategories() {
-		ArrayList<Generator.Category> available = new ArrayList<>();
-		ArrayList<String> choices = new ArrayList<>();
-		for (Generator.Category category : Generator.Category.values()) {
-			if (category.classes == null || category.classes.length == 0) continue;
-			ArrayList<Class<? extends Item>> valid = itemClasses(category);
-			if (valid.isEmpty()) continue;
-			available.add(category);
-			choices.add(category.name().replace('_', ' '));
-		}
-		choices.add("Back");
-		GameScene.show(new WndOptions(new ItemSprite(this), "Items",
-				"Choose an item category.", choices.toArray(new String[0])) {
-			@Override
-			protected void onSelect(int index) {
-				if (index < available.size()) {
-					Generator.Category category = available.get(index);
-					showItemList(category, itemClasses(category), 0);
-				} else {
-					showMainMenu();
-				}
-			}
-		});
-	}
+    private ArrayList<Generator.Category> availableItemCategories() {
+        ArrayList<Generator.Category> available = new ArrayList<>();
+        for (Generator.Category category : Generator.Category.values()) {
+            if (category.classes == null || category.classes.length == 0) continue;
+            if (!itemClasses(category).isEmpty()) available.add(category);
+        }
+        return available;
+    }
 
-	private ArrayList<Class<? extends Item>> itemClasses(Generator.Category category) {
-		ArrayList<Class<? extends Item>> items = new ArrayList<>();
-		for (Class<?> candidate : category.classes) {
-			if (candidate != null && Item.class.isAssignableFrom(candidate)
-					&& !Modifier.isAbstract(candidate.getModifiers())) {
-				items.add(candidate.asSubclass(Item.class));
-			}
-		}
-		return items;
-	}
+    private void showItemCategories(int page) {
+        ArrayList<Generator.Category> available = availableItemCategories();
+        int totalPages = Math.max(1, (available.size() + PAGE_SIZE - 1) / PAGE_SIZE);
+        page = Math.max(0, Math.min(page, totalPages - 1));
+        int start = page * PAGE_SIZE;
+        int end = Math.min(start + PAGE_SIZE, available.size());
+        ArrayList<String> choices = new ArrayList<>();
+        for (int i = start; i < end; i++) {
+            choices.add(available.get(i).name().replace('_', ' '));
+        }
+        addPageControls(choices, page, totalPages);
+        choices.add("Back");
+        final int itemCount = end - start;
+        final int currentPage = page;
+        GameScene.show(new WndOptions(new ItemSprite(this), "Item Categories - Page "
+                + (page + 1) + "/" + totalPages,
+                "Choose an item category.", choices.toArray(new String[0])) {
+            @Override
+            protected void onSelect(int index) {
+                if (index < itemCount) {
+                    Generator.Category category = available.get(start + index);
+                    showItemList(category, itemClasses(category), 0);
+                } else {
+                    int targetPage = pageFromControl(index - itemCount, currentPage, totalPages);
+                    if (targetPage >= 0) showItemCategories(targetPage);
+                    else showMainMenu();
+                }
+            }
+        });
+    }
 
-	private void showItemList(Generator.Category category, List<Class<? extends Item>> items, int page) {
-		int start = page * PAGE_SIZE;
-		int end = Math.min(start + PAGE_SIZE, items.size());
-		ArrayList<String> choices = new ArrayList<>();
-		for (int i = start; i < end; i++) {
-			choices.add(Messages.get(items.get(i), "name"));
-		}
-		if (page > 0) choices.add("Previous page");
-		if (end < items.size()) choices.add("Next page");
-		choices.add("Back");
-		GameScene.show(new WndOptions(new ItemSprite(this), category.name().replace('_', ' '),
-				"Choose an item to add to your inventory.", choices.toArray(new String[0])) {
-			@Override
-			protected void onSelect(int index) {
-				if (index < end - start) {
-					selectedItem = items.get(start + index);
-					Item item = Reflection.newInstance(selectedItem);
-					if (item != null) {
-						item.random();
-						if (item.collect()) GLog.p("Added: " + Messages.get(item, "name"));
-						else GLog.w("Not enough inventory space.");
-					}
-					showItemList(category, items, page);
-					return;
-				}
-				int navigation = index - (end - start);
-				if (page > 0) {
-					if (navigation == 0) {
-						showItemList(category, items, page - 1);
-						return;
-					}
-					navigation--;
-				}
-				if (end < items.size() && navigation == 0) {
-					showItemList(category, items, page + 1);
-				} else {
-					showItemCategories();
-				}
-			}
-		});
-	}
+    private ArrayList<Class<? extends Item>> itemClasses(Generator.Category category) {
+        ArrayList<Class<? extends Item>> items = new ArrayList<>();
+        for (Class<?> candidate : category.classes) {
+            if (candidate != null && Item.class.isAssignableFrom(candidate)
+                    && !Modifier.isAbstract(candidate.getModifiers())) {
+                items.add(candidate.asSubclass(Item.class));
+            }
+        }
+        return items;
+    }
 
-	@SafeVarargs
-	private final List<Class<? extends Mob>> categories(Bestiary... categories) {
-		ArrayList<Class<? extends Mob>> mobs = new ArrayList<>();
-		for (Bestiary category : categories) {
-			for (Class<?> entity : category.entities()) {
-				if (Mob.class.isAssignableFrom(entity) && !Modifier.isAbstract(entity.getModifiers())) {
-					mobs.add(entity.asSubclass(Mob.class));
-				}
-			}
-		}
-		return mobs;
-	}
+    private void showItemList(Generator.Category category, List<Class<? extends Item>> items, int page) {
+        int totalPages = Math.max(1, (items.size() + PAGE_SIZE - 1) / PAGE_SIZE);
+        page = Math.max(0, Math.min(page, totalPages - 1));
+        int start = page * PAGE_SIZE;
+        int end = Math.min(start + PAGE_SIZE, items.size());
+        ArrayList<String> choices = new ArrayList<>();
+        for (int i = start; i < end; i++) choices.add(Messages.get(items.get(i), "name"));
+        addPageControls(choices, page, totalPages);
+        choices.add("Back to categories");
+        final int itemCount = end - start;
+        final int currentPage = page;
+        GameScene.show(new WndOptions(new ItemSprite(this),
+                category.name().replace('_', ' ') + " - Page " + (page + 1) + "/" + totalPages,
+                "Choose an item to add to your inventory.", choices.toArray(new String[0])) {
+            @Override
+            protected void onSelect(int index) {
+                if (index < itemCount) {
+                    selectedItem = items.get(start + index);
+                    Item item = Reflection.newInstance(selectedItem);
+                    if (item != null) {
+                        item.random();
+                        if (item.collect()) GLog.p("Added: " + Messages.get(item, "name"));
+                        else GLog.w("Not enough inventory space.");
+                    }
+                    showItemList(category, items, currentPage);
+                } else {
+                    int targetPage = pageFromControl(index - itemCount, currentPage, totalPages);
+                    if (targetPage >= 0) showItemList(category, items, targetPage);
+                    else showItemCategories(0);
+                }
+            }
+        });
+    }
 
-	private void showMobList(String title, List<Class<? extends Mob>> mobs, int page) {
-		int start = page * PAGE_SIZE;
-		int end = Math.min(start + PAGE_SIZE, mobs.size());
-		ArrayList<String> choices = new ArrayList<>();
-		for (int i = start; i < end; i++) choices.add(Messages.get(mobs.get(i), "name"));
-		if (page > 0) choices.add("Previous page");
-		if (end < mobs.size()) choices.add("Next page");
-		choices.add("Back");
-		GameScene.show(new WndOptions(new ItemSprite(this), title,
-				"Choose a creature to place on an empty tile.", choices.toArray(new String[0])) {
-			@Override
-			protected void onSelect(int index) {
-				if (index < end - start) {
-					selectedMob = mobs.get(start + index);
-					GameScene.selectCell(spawnSelector);
-					return;
-				}
-				int navigation = index - (end - start);
-				if (page > 0) {
-					if (navigation == 0) { showMobList(title, mobs, page - 1); return; }
-					navigation--;
-				}
-				if (end < mobs.size() && navigation == 0) showMobList(title, mobs, page + 1);
-				else showMainMenu();
-			}
-		});
-	}
+    private void addPageControls(ArrayList<String> choices, int page, int totalPages) {
+        if (page > 1) choices.add("First page");
+        if (page > 0) choices.add("Previous page");
+        if (page < totalPages - 1) choices.add("Next page");
+        if (page < totalPages - 2) choices.add("Last page");
+    }
 
-	private final CellSelector.Listener spawnSelector = new CellSelector.Listener() {
-		@Override
-		public void onSelect(Integer cell) {
-			if (cell == null || !Dungeon.level.insideMap(cell)
-					|| !Dungeon.level.passable[cell] || Actor.findChar(cell) != null) {
-				GLog.w("Choose an empty floor tile.");
-				return;
-			}
-			Mob mob = Reflection.newInstance(selectedMob);
-			if (mob == null) {
-				GLog.w("Could not create that creature.");
-				return;
-			}
-			mob.pos = cell;
-			mob.alignment = mob instanceof Tower ? Char.Alignment.ALLY
-					: spawnAsAlly ? Char.Alignment.ALLY : Char.Alignment.ENEMY;
-			GameScene.add(mob);
-			Dungeon.level.occupyCell(mob);
-		}
+    // Returns a destination page, or -1 when the final Back option was selected.
+    private int pageFromControl(int controlIndex, int page, int totalPages) {
+        int index = controlIndex;
+        if (page > 1) {
+            if (index-- == 0) return 0;
+        }
+        if (page > 0) {
+            if (index-- == 0) return page - 1;
+        }
+        if (page < totalPages - 1) {
+            if (index-- == 0) return page + 1;
+        }
+        if (page < totalPages - 2) {
+            if (index-- == 0) return totalPages - 1;
+        }
+        return -1;
+    }
 
-		@Override
-		public String prompt() { return "Choose an empty floor tile."; }
-	};
+    @SafeVarargs
+    private final List<Class<? extends Mob>> categories(Bestiary... categories) {
+        ArrayList<Class<? extends Mob>> mobs = new ArrayList<>();
+        for (Bestiary category : categories) {
+            for (Class<?> entity : category.entities()) {
+                if (Mob.class.isAssignableFrom(entity) && !Modifier.isAbstract(entity.getModifiers())) {
+                    mobs.add(entity.asSubclass(Mob.class));
+                }
+            }
+        }
+        return mobs;
+    }
+
+    private void showMobList(String title, List<Class<? extends Mob>> mobs, int page) {
+        int totalPages = Math.max(1, (mobs.size() + PAGE_SIZE - 1) / PAGE_SIZE);
+        page = Math.max(0, Math.min(page, totalPages - 1));
+        int start = page * PAGE_SIZE;
+        int end = Math.min(start + PAGE_SIZE, mobs.size());
+        ArrayList<String> choices = new ArrayList<>();
+        for (int i = start; i < end; i++) choices.add(Messages.get(mobs.get(i), "name"));
+        addPageControls(choices, page, totalPages);
+        choices.add("Back");
+        final int mobCount = end - start;
+        final int currentPage = page;
+        GameScene.show(new WndOptions(new ItemSprite(this), title + " - Page "
+                + (page + 1) + "/" + totalPages,
+                "Choose a creature to place on an empty tile.", choices.toArray(new String[0])) {
+            @Override
+            protected void onSelect(int index) {
+                if (index < mobCount) {
+                    selectedMob = mobs.get(start + index);
+                    GameScene.selectCell(spawnSelector);
+                    return;
+                }
+                int targetPage = pageFromControl(index - mobCount, currentPage, totalPages);
+                if (targetPage >= 0) showMobList(title, mobs, targetPage);
+                else showMainMenu();
+            }
+        });
+    }
+
+    private final CellSelector.Listener spawnSelector = new CellSelector.Listener() {
+        @Override
+        public void onSelect(Integer cell) {
+            if (cell == null || !Dungeon.level.insideMap(cell)
+                    || !Dungeon.level.passable[cell] || Actor.findChar(cell) != null) {
+                GLog.w("Choose an empty floor tile.");
+                return;
+            }
+            Mob mob = Reflection.newInstance(selectedMob);
+            if (mob == null) {
+                GLog.w("Could not create that creature.");
+                return;
+            }
+            mob.pos = cell;
+            mob.alignment = mob instanceof Tower ? Char.Alignment.ALLY
+                    : spawnAsAlly ? Char.Alignment.ALLY : Char.Alignment.ENEMY;
+            GameScene.add(mob);
+            Dungeon.level.occupyCell(mob);
+        }
+
+        @Override
+        public String prompt() { return "Choose an empty floor tile."; }
+    };
 }
