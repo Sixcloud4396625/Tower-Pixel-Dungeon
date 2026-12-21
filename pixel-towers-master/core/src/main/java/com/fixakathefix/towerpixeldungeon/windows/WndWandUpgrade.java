@@ -34,6 +34,9 @@ public class WndWandUpgrade extends WndOptions {
         if (source.getClass() == TowerWand1.class) {
             return new Tower[]{new TowerWand2(), new TowerWandWarding()};
         }
+        if (source.getClass() == TowerWand2.class) {
+            return new Tower[]{new TowerWand3(), new TowerWandWarding()};
+        }
         if (source.getClass() == TowerWand3.class) {
             return new Tower[]{new TowerWandFrost(), new TowerWandFireball(),
                     new TowerWandLightning(), new TowerWandPrismatic(),
