@@ -14,6 +14,8 @@ import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWallRunic;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWallSpiked;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ThornWall;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObsidianWall;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.DemonicWall;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.EnergyWall;
 import com.fixakathefix.towerpixeldungeon.actors.hero.Hero;
 import com.fixakathefix.towerpixeldungeon.items.Item;
 import com.fixakathefix.towerpixeldungeon.messages.Messages;
@@ -31,7 +33,8 @@ public class MagicalBuildersHammer extends Item {
 
     private static final Class<? extends TowerCWall>[] WALL_TYPES = new Class[]{
             TowerWall1.class, TowerWall2.class, TowerWall3.class,
-            TowerWallRunic.class, TowerWallSpiked.class, IceWall.class, ThornWall.class, ObsidianWall.class
+            TowerWallRunic.class, TowerWallSpiked.class, IceWall.class, ThornWall.class, ObsidianWall.class,
+            DemonicWall.class, EnergyWall.class
     };
 
     private Class<? extends TowerCWall> selectedWall;
