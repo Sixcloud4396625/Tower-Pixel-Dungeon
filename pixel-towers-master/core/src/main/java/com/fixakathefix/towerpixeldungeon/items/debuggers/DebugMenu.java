@@ -163,6 +163,13 @@ public class DebugMenu extends Item {
                 category.name().replace('_', ' ') + " - Page " + (page + 1) + "/" + totalPages,
                 "Choose an item to add to your inventory.", choices.toArray(new String[0])) {
             @Override
+            protected boolean hasIcon(int index) { return index < itemCount; }
+            @Override
+            protected Image getIcon(int index) {
+                Item preview = Reflection.newInstance(items.get(start + index));
+                return preview == null ? null : new ItemSprite(preview);
+            }
+            @Override
             protected void onSelect(int index) {
                 if (index < itemCount) {
                     selectedItem = items.get(start + index);
@@ -183,7 +190,6 @@ public class DebugMenu extends Item {
     }
 
     private void showSpecialItems() {
-        final Class<? extends Item>[] specials = new Class[]{CeremonialCandle.class};
         GameScene.show(new WndOptions(new ItemSprite(this), "Quest and Special Items",
                 "Special items that are not part of the regular generator categories.",
                 Messages.get(CeremonialCandle.class, "name")) {
