@@ -41,6 +41,7 @@ public enum Document {
 	
 	ADVENTURERS_GUIDE(ItemSpriteSheet.GUIDE_PAGE, false),
 	ALCHEMY_GUIDE(ItemSpriteSheet.ALCH_PAGE, false),
+	SUMMONING_GUIDE(ItemSpriteSheet.SCROLL_SKULLS, false),
 
 	INTROS(Icons.STAIRS, true),
 	RK_LOG(ItemSpriteSheet.SEWER_PAGE, true),
@@ -291,6 +292,12 @@ public enum Document {
 		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_POSITIONING,       READ);
 		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_BOSSES,            READ);
 		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_STRENGTH,          READ);
+
+		// Summoning reference: directly available to the player
+		SUMMONING_GUIDE.pagesStates.put("Skulls", READ);
+		SUMMONING_GUIDE.pagesStates.put("Phisonic", READ);
+		SUMMONING_GUIDE.pagesStates.put("Elemental", READ);
+		SUMMONING_GUIDE.pagesStates.put("Living_Earth", READ);
 
 
 		//given in sewers
