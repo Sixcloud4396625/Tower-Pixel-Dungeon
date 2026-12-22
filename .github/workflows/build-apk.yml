@@ -14,6 +14,7 @@ on:
       - chatgpt/fix-wall-visuals-localization
       - chatgpt/fix-wall-damage-and-journal
       - chatgpt/demonic-energy-walls-journal
+      - chatgpt/other-summoning-items-journal
 
 permissions:
   contents: read

@@ -24,7 +24,11 @@
 
 package com.fixakathefix.towerpixeldungeon.items.quest;
 
+import com.fixakathefix.towerpixeldungeon.actors.mobs.ArmoredBrute;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.Brute;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.GnollGuard;
 import com.fixakathefix.towerpixeldungeon.items.Item;
+import com.watabou.utils.Random;
 import com.fixakathefix.towerpixeldungeon.sprites.ItemSpriteSheet;
 
 public class DarkGold extends Item {
@@ -36,6 +40,15 @@ public class DarkGold extends Item {
 		unique = true;
 	}
 	
+	@Override
+	protected void onThrow(int cell) {
+		int roll = Random.Int(100);
+		com.fixakathefix.towerpixeldungeon.actors.mobs.Mob summon = roll < 95 ? new GnollGuard()
+				: roll < 99 ? new Brute() : new ArmoredBrute();
+		if (RitualSummoning.summon(cell, summon)) return;
+		super.onThrow(cell);
+	}
+
 	@Override
 	public boolean isUpgradable() {
 		return false;

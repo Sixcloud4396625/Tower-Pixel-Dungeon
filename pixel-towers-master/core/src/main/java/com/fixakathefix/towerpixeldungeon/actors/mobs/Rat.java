@@ -29,6 +29,7 @@ import com.fixakathefix.towerpixeldungeon.actors.Char;
 import com.fixakathefix.towerpixeldungeon.actors.blobs.StenchGas;
 import com.fixakathefix.towerpixeldungeon.actors.buffs.Paralysis;
 import com.fixakathefix.towerpixeldungeon.actors.hero.abilities.Ratmogrify;
+import com.fixakathefix.towerpixeldungeon.items.quest.RatSkull;
 import com.fixakathefix.towerpixeldungeon.sprites.RatSprite;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
@@ -43,6 +44,9 @@ public class Rat extends Mob {
 
 		maxLvl = 5;
 
+		loot = new RatSkull();
+		lootChance = 0.05f;
+
 		immunities.add(Paralysis.class);
 		immunities.add(StenchGas.class);
 
@@ -55,6 +59,11 @@ public class Rat extends Mob {
 			if (state == SLEEPING) state = WANDERING;
 		}
 		return super.act();
+	}
+
+	@Override
+	public float lootChance() {
+		return Dungeon.depth <= 5 ? super.lootChance() : 0f;
 	}
 
 	@Override

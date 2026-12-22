@@ -24,7 +24,9 @@
 
 package com.fixakathefix.towerpixeldungeon.items.quest;
 
+import com.fixakathefix.towerpixeldungeon.actors.mobs.Elemental;
 import com.fixakathefix.towerpixeldungeon.items.Item;
+import com.watabou.utils.Random;
 import com.fixakathefix.towerpixeldungeon.sprites.ItemSprite;
 import com.fixakathefix.towerpixeldungeon.sprites.ItemSpriteSheet;
 
@@ -34,6 +36,17 @@ public class Embers extends Item {
 		image = ItemSpriteSheet.EMBER;
 
 		unique = true;
+	}
+
+	@Override
+	protected void onThrow(int cell) {
+		int roll = Random.Int(100);
+		Elemental elemental = roll < 50 ? new Elemental.FireElemental()
+				: roll < 75 ? new Elemental.FrostElemental()
+				: roll < 90 ? new Elemental.ShockElemental()
+				: new Elemental.ChaosElemental();
+		if (RitualSummoning.summon(cell, elemental)) return;
+		super.onThrow(cell);
 	}
 
 	@Override

@@ -48,6 +48,7 @@ import com.fixakathefix.towerpixeldungeon.items.bags.VelvetPouch;
 import com.fixakathefix.towerpixeldungeon.items.bombs.Bomb;
 import com.fixakathefix.towerpixeldungeon.items.food.SmallRation;
 import com.fixakathefix.towerpixeldungeon.items.potions.PotionOfHealing;
+import com.fixakathefix.towerpixeldungeon.items.quest.RatSkull;
 import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfAnimation;
 import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfMagicMapping;
 import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfAntiMagic;
@@ -249,6 +250,10 @@ public class ShopRoom extends SpecialRoom {
 				itemsToSpawn.add( new TimekeepersHourglass.sandBag());
 				hourglass.sandBags ++;
 			}
+		}
+
+		if (Dungeon.depth > 5) {
+			itemsToSpawn.add(new RatSkull());
 		}
 
 		Item rare;
