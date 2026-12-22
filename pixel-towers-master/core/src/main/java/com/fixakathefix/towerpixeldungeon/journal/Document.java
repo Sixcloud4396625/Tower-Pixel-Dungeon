@@ -300,6 +300,9 @@ public enum Document {
 		SUMMONING_GUIDE.pagesStates.put("Living_Earth", READ);
 		SUMMONING_GUIDE.pagesStates.put("Candle_Ritual", READ);
 		SUMMONING_GUIDE.pagesStates.put("Summoning_Trap", READ);
+		SUMMONING_GUIDE.pagesStates.put("Rat_Legion", READ);
+		SUMMONING_GUIDE.pagesStates.put("Demonic_Skull", READ);
+		SUMMONING_GUIDE.pagesStates.put("Food_Offerings", READ);
 
 
 		//given in sewers
