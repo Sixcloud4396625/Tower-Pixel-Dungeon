@@ -8,6 +8,7 @@ import com.fixakathefix.towerpixeldungeon.actors.mobs.Mob;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.Tower;
 import com.fixakathefix.towerpixeldungeon.items.Generator;
 import com.fixakathefix.towerpixeldungeon.items.Item;
+import com.fixakathefix.towerpixeldungeon.items.quest.CeremonialCandle;
 import com.fixakathefix.towerpixeldungeon.items.towerspawners.MagicalBuildersHammer;
 import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfPhisonicBlast;
 import com.fixakathefix.towerpixeldungeon.journal.Bestiary;
@@ -19,6 +20,7 @@ import com.fixakathefix.towerpixeldungeon.sprites.ItemSpriteSheet;
 import com.fixakathefix.towerpixeldungeon.utils.GLog;
 import com.fixakathefix.towerpixeldungeon.windows.WndOptions;
 import com.watabou.utils.Reflection;
+import com.watabou.noosa.Image;
 
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
@@ -61,6 +63,7 @@ public class DebugMenu extends Item {
                 "Bosses",
                 "Allies and NPCs",
                 "Towers",
+                "Quest and special items",
                 "Spawn mobs as allies: " + (spawnAsAlly ? "On" : "Off"),
                 "Close") {
             @Override
@@ -83,7 +86,8 @@ public class DebugMenu extends Item {
                     case 4: showMobList("Bosses", categories(Bestiary.BOSSES), 0); break;
                     case 5: showMobList("Allies and NPCs", categories(Bestiary.ALLY), 0); break;
                     case 6: showMobList("Towers", categories(Bestiary.TOWERS), 0); break;
-                    case 7:
+                    case 7: showSpecialItems(); break;
+                    case 8:
                         spawnAsAlly = !spawnAsAlly;
                         showMainMenu();
                         break;
@@ -173,6 +177,29 @@ public class DebugMenu extends Item {
                     int targetPage = pageFromControl(index - itemCount, currentPage, totalPages);
                     if (targetPage >= 0) showItemList(category, items, targetPage);
                     else showItemCategories(0);
+                }
+            }
+        });
+    }
+
+    private void showSpecialItems() {
+        final Class<? extends Item>[] specials = new Class[]{CeremonialCandle.class};
+        GameScene.show(new WndOptions(new ItemSprite(this), "Quest and Special Items",
+                "Special items that are not part of the regular generator categories.",
+                Messages.get(CeremonialCandle.class, "name")) {
+            @Override
+            protected boolean hasIcon(int index) { return index == 0; }
+            @Override
+            protected Image getIcon(int index) {
+                return new ItemSprite(new CeremonialCandle());
+            }
+            @Override
+            protected void onSelect(int index) {
+                if (index == 0) {
+                    Item item = new CeremonialCandle();
+                    if (item.collect()) GLog.p("Added: " + item.name());
+                    else GLog.w("Not enough inventory space.");
+                    showSpecialItems();
                 }
             }
         });
