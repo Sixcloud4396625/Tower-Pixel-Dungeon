@@ -50,6 +50,42 @@ public class MagicalBuildersHammer extends Item {
         unique = true;
     }
 
+    private static String hammerText(String key) {
+        switch (key) {
+            case "name": return "Magical Builder's Hammer";
+            case "desc": return "An enchanted construction tool that lets you choose and place defensive walls on empty floor tiles.";
+            case "ac_build": return "BUILD WALL";
+            case "ac_build_row": return "BUILD WALL IN ROW";
+            case "title": return "Wall Construction";
+            case "prompt": return "Choose a wall design to construct.";
+            case "cancel": return "Cancel";
+            case "gate": return "Fortress Gate";
+            case "place_prompt": return "Choose an empty floor tile for the wall.";
+            case "gate_prompt": return "Choose an empty floor tile for the gate.";
+            case "row_start_prompt": return "Choose the first tile of the wall row.";
+            case "row_end_prompt": return "Choose the last tile of the wall row.";
+            case "row_straight": return "The wall row must be horizontal or vertical.";
+            case "row_blocked": return "The row contains a blocked or occupied tile; nothing was built.";
+            case "row_built": return "Wall row constructed.";
+            case "gate_built": return "Fortress gate constructed.";
+            case "invalid_tile": return "Choose an empty floor tile.";
+            case "failed": return "The wall could not be constructed.";
+            case "built": return "Wall constructed.";
+            case "continue": return "Continue";
+            default: return key;
+        }
+    }
+
+    @Override
+    public String name() {
+        return hammerText("name");
+    }
+
+    @Override
+    public String desc() {
+        return hammerText("desc");
+    }
+
     @Override
     public boolean isUpgradable() {
         return false;
@@ -70,8 +106,8 @@ public class MagicalBuildersHammer extends Item {
 
     @Override
     public String actionName(String action, Hero hero) {
-        if (action.equals("build")) return Messages.get(this, "ac_build");
-        if (action.equals("build_row")) return Messages.get(this, "ac_build_row");
+        if (action.equals("build")) return hammerText("ac_build");
+        if (action.equals("build_row")) return hammerText("ac_build_row");
         return super.actionName(action, hero);
     }
 
@@ -79,12 +115,12 @@ public class MagicalBuildersHammer extends Item {
     public void execute(Hero hero) {
         GameScene.cancel();
         String[] choices = new String[]{
-                Messages.get(this, "ac_build"),
-                Messages.get(this, "ac_build_row"),
-                Messages.get(this, "gate")
+                hammerText("ac_build"),
+                hammerText("ac_build_row"),
+                hammerText("gate")
         };
-        GameScene.show(new WndOptions(new ItemSprite(this), Messages.get(this, "title"),
-                Messages.get(this, "prompt"), choices) {
+        GameScene.show(new WndOptions(new ItemSprite(this), hammerText("title"),
+                hammerText("prompt"), choices) {
             @Override
             protected void onSelect(int index) {
                 if (index == 0) {
@@ -120,7 +156,7 @@ public class MagicalBuildersHammer extends Item {
             choices[i] = Messages.get(WALL_TYPES[i], "name");
         }
         choices[WALL_TYPES.length] = Messages.get(this, "gate");
-        choices[WALL_TYPES.length + 1] = Messages.get(this, "cancel");
+        choices[WALL_TYPES.length + 1] = hammerText("cancel");
         GameScene.show(new WndOptions(new ItemSprite(this), Messages.get(this, "title"),
                 Messages.get(this, "prompt"), choices) {
             @Override
@@ -160,27 +196,25 @@ public class MagicalBuildersHammer extends Item {
         public void onSelect(Integer cell) {
             if (cell == null) return;
             if (!validBuildTile(cell)) {
-                GLog.w(Messages.get(MagicalBuildersHammer.class, "invalid_tile"));
+                GLog.w(hammerText("invalid_tile"));
                 return;
             }
             if (selectedGate) {
                 Level.set(cell, Terrain.DOOR);
                 GameScene.updateMap(cell);
-                GLog.p(Messages.get(MagicalBuildersHammer.class, "gate_built"));
+                GLog.p(hammerText("gate_built"));
                 return;
             }
             if (!buildWallAt(cell)) {
-                GLog.w(Messages.get(MagicalBuildersHammer.class, "failed"));
+                GLog.w(hammerText("failed"));
                 return;
             }
-            GLog.p(Messages.get(MagicalBuildersHammer.class, "built",
-                    Messages.get(selectedWall, "name")));
+            GLog.p(hammerText("built"));
         }
 
         @Override
         public String prompt() {
-            return Messages.get(MagicalBuildersHammer.class,
-                    selectedGate ? "gate_prompt" : "place_prompt");
+            return hammerText(selectedGate ? "gate_prompt" : "place_prompt");
         }
     };
 
@@ -198,8 +232,8 @@ public class MagicalBuildersHammer extends Item {
             // install the endpoint selector after that reset has completed.
             GameScene.show(new WndOptions(new ItemSprite(MagicalBuildersHammer.this),
                     Messages.get(MagicalBuildersHammer.class, "title"),
-                    Messages.get(MagicalBuildersHammer.class, "row_end_prompt"),
-                    Messages.get(MagicalBuildersHammer.class, "continue")) {
+                    hammerText("row_end_prompt"),
+                    hammerText("continue")) {
                 @Override
                 protected void onSelect(int index) {
                     if (index == 0) {
@@ -214,7 +248,7 @@ public class MagicalBuildersHammer extends Item {
 
         @Override
         public String prompt() {
-            return Messages.get(MagicalBuildersHammer.class, "row_start_prompt");
+            return hammerText("row_start_prompt");
         }
     };
 
@@ -230,7 +264,7 @@ public class MagicalBuildersHammer extends Item {
             int dx = cell % width - rowStart % width;
             int dy = cell / width - rowStart / width;
             if (dx != 0 && dy != 0) {
-                GLog.w(Messages.get(MagicalBuildersHammer.class, "row_straight"));
+                GLog.w(hammerText("row_straight"));
                 return;
             }
             int step = dx == 0 ? (dy >= 0 ? width : -width) : (dx >= 0 ? 1 : -1);
@@ -238,7 +272,7 @@ public class MagicalBuildersHammer extends Item {
             for (int i = 0; i <= distance; i++) {
                 int target = rowStart + i * step;
                 if (!validBuildTile(target)) {
-                    GLog.w(Messages.get(MagicalBuildersHammer.class, "row_blocked"));
+                    GLog.w(hammerText("row_blocked"));
                     return;
                 }
             }
@@ -246,8 +280,7 @@ public class MagicalBuildersHammer extends Item {
             for (int i = 0; i <= distance; i++) {
                 if (buildWallAt(rowStart + i * step)) built++;
             }
-            GLog.p(Messages.get(MagicalBuildersHammer.class, "row_built", built,
-                    Messages.get(selectedWall, "name")));
+            GLog.p(hammerText("row_built"));
         }
 
         @Override
