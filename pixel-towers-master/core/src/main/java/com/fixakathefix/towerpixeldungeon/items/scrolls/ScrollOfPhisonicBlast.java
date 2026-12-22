@@ -40,6 +40,16 @@ public class ScrollOfPhisonicBlast extends Scroll {
     }
 
     @Override
+    public String name() {
+        return "Scroll of Phisonic Blast";
+    }
+
+    @Override
+    public String desc() {
+        return "Reading this scroll summons up to three crimson explosive skulls around you, on nearby empty floor tiles. The skulls become your allies and hunt enemies. When a skull reaches a target, it explodes, damaging and knocking back nearby foes. The scroll is consumed when read.";
+    }
+
+    @Override
     public void doRead() {
         for (int i = 0; i < 3; i++) {
             ArrayList<Integer> respawnPoints = new ArrayList<>();
