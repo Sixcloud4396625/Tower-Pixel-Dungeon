@@ -24,7 +24,9 @@
 
 package com.fixakathefix.towerpixeldungeon.items.quest;
 
+import com.fixakathefix.towerpixeldungeon.actors.mobs.DM200;
 import com.fixakathefix.towerpixeldungeon.items.Item;
+import com.watabou.utils.Random;
 import com.fixakathefix.towerpixeldungeon.sprites.ItemSpriteSheet;
 
 public class MetalShard extends Item {
@@ -34,6 +36,12 @@ public class MetalShard extends Item {
 		stackable = true;
 	}
 	
+	@Override
+	protected void onThrow(int cell) {
+		if (RitualSummoning.summon(cell, new DM200())) return;
+		super.onThrow(cell);
+	}
+
 	@Override
 	public boolean isUpgradable() {
 		return false;
