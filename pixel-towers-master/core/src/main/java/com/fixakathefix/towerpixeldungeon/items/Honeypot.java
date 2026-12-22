@@ -30,6 +30,7 @@ import com.fixakathefix.towerpixeldungeon.actors.Actor;
 import com.fixakathefix.towerpixeldungeon.actors.Char;
 import com.fixakathefix.towerpixeldungeon.actors.hero.Hero;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.Bee;
+import com.fixakathefix.towerpixeldungeon.items.quest.RitualSummoning;
 import com.fixakathefix.towerpixeldungeon.effects.Pushing;
 import com.fixakathefix.towerpixeldungeon.effects.Splash;
 import com.fixakathefix.towerpixeldungeon.scenes.GameScene;
@@ -176,6 +177,7 @@ public class Honeypot extends Item {
 
 		@Override
 		protected void onThrow(int cell) {
+			if (RitualSummoning.summonBee(cell)) return;
 			super.onThrow(cell);
 			dropPot(curUser, cell);
 		}
