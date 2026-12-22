@@ -298,6 +298,8 @@ public enum Document {
 		SUMMONING_GUIDE.pagesStates.put("Phisonic", READ);
 		SUMMONING_GUIDE.pagesStates.put("Elemental", READ);
 		SUMMONING_GUIDE.pagesStates.put("Living_Earth", READ);
+		SUMMONING_GUIDE.pagesStates.put("Candle_Ritual", READ);
+		SUMMONING_GUIDE.pagesStates.put("Summoning_Trap", READ);
 
 
 		//given in sewers
