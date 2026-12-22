@@ -32,7 +32,6 @@ import com.fixakathefix.towerpixeldungeon.actors.mobs.Rat;
 import com.fixakathefix.towerpixeldungeon.effects.CellEmitter;
 import com.fixakathefix.towerpixeldungeon.effects.particles.ElmoParticle;
 import com.fixakathefix.towerpixeldungeon.effects.particles.FlameParticle;
-import com.fixakathefix.towerpixeldungeon.levels.Arena;
 import com.fixakathefix.towerpixeldungeon.scenes.GameScene;
 import com.fixakathefix.towerpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.noosa.audio.Sample;
@@ -57,11 +56,13 @@ public class ScrollOfRatLegion extends ExoticScroll {
 			if (Char.findChar(cell)==null && Dungeon.level.passableChecked(cell)) candidates.add(cell);
 		}
 		int power = Dungeon.depth*15 + Dungeon.level.wave*3;
-		if (!candidates.isEmpty()) while (power >=0){
+		while (power >= 0 && !candidates.isEmpty()){
+			int spawnCell = Random.element(candidates);
+			candidates.remove(Integer.valueOf(spawnCell));
 			if (power > 100) {
 				power-=55;
 				ChiefRat chief = new ChiefRat();
-				chief.pos = Random.element(candidates);
+				chief.pos = spawnCell;
 				chief.alignment = Char.Alignment.ALLY;
 				chief.state = chief.HUNTING;
 				CellEmitter.get(chief.pos).burst(ElmoParticle.FACTORY, 12);
@@ -69,7 +70,7 @@ public class ScrollOfRatLegion extends ExoticScroll {
 			} else {
 				power -=8;
 				Rat remi = new Rat();
-				remi.pos = Random.element(candidates);
+				remi.pos = spawnCell;
 				remi.alignment = Char.Alignment.ALLY;
 				remi.state = remi.HUNTING;
 				CellEmitter.get(remi.pos).burst(FlameParticle.FACTORY, 7);
