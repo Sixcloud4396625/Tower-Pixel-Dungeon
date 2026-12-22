@@ -183,6 +183,19 @@ public enum Document {
 	}
 
 	public Image pageSprite(String page){
+		if (this == SUMMONING_GUIDE && !page.isEmpty() && isPageFound(page)) {
+			switch (page) {
+				case "Food_Berry": return new ItemSprite(ItemSpriteSheet.BERRY);
+				case "Food_Mystery": return new ItemSprite(ItemSpriteSheet.MEAT);
+				case "Food_Stewed": return new ItemSprite(ItemSpriteSheet.STEWED);
+				case "Food_Steak": return new ItemSprite(ItemSpriteSheet.STEAK);
+				case "Food_Frozen": return new ItemSprite(ItemSpriteSheet.CARPACCIO);
+				case "Food_Ration": return new ItemSprite(ItemSpriteSheet.OVERPRICED);
+				case "Food_Blandfruit": return new ItemSprite(ItemSpriteSheet.BLANDFRUIT);
+				case "Food_Pasty": return new ItemSprite(ItemSpriteSheet.PASTY);
+				case "Food_Meat_Pie": return new ItemSprite(ItemSpriteSheet.MEAT_PIE);
+			}
+		}
 		if (page.isEmpty() || !isPageFound(page) || this != ADVENTURERS_GUIDE){
 			if (pageIcon != null){
 				return Icons.get(pageIcon);
@@ -303,6 +316,15 @@ public enum Document {
 		SUMMONING_GUIDE.pagesStates.put("Rat_Legion", READ);
 		SUMMONING_GUIDE.pagesStates.put("Demonic_Skull", READ);
 		SUMMONING_GUIDE.pagesStates.put("Food_Offerings", READ);
+		SUMMONING_GUIDE.pagesStates.put("Food_Berry", READ);
+		SUMMONING_GUIDE.pagesStates.put("Food_Mystery", READ);
+		SUMMONING_GUIDE.pagesStates.put("Food_Stewed", READ);
+		SUMMONING_GUIDE.pagesStates.put("Food_Steak", READ);
+		SUMMONING_GUIDE.pagesStates.put("Food_Frozen", READ);
+		SUMMONING_GUIDE.pagesStates.put("Food_Ration", READ);
+		SUMMONING_GUIDE.pagesStates.put("Food_Blandfruit", READ);
+		SUMMONING_GUIDE.pagesStates.put("Food_Pasty", READ);
+		SUMMONING_GUIDE.pagesStates.put("Food_Meat_Pie", READ);
 
 
 		//given in sewers
