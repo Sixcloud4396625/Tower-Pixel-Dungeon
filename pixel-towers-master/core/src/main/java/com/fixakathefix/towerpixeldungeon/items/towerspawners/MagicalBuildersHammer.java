@@ -203,6 +203,9 @@ public class MagicalBuildersHammer extends Item {
                 @Override
                 protected void onSelect(int index) {
                     if (index == 0) {
+                        // Keep the endpoint instruction visible in the message log as well
+                        // as in the cell-selector prompt, which can be easy to miss on mobile.
+                        GLog.p(Messages.get(MagicalBuildersHammer.class, "row_end_prompt"));
                         GameScene.selectCell(rowEndSelector);
                     }
                 }
