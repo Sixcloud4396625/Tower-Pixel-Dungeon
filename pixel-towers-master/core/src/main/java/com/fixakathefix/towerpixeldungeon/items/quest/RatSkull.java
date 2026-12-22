@@ -24,6 +24,7 @@
 
 package com.fixakathefix.towerpixeldungeon.items.quest;
 
+import com.fixakathefix.towerpixeldungeon.actors.mobs.Rat;
 import com.fixakathefix.towerpixeldungeon.items.Item;
 import com.fixakathefix.towerpixeldungeon.sprites.ItemSpriteSheet;
 
@@ -37,6 +38,16 @@ public class RatSkull extends Item {
 		unique = true;
 	}
 	
+	@Override
+	protected void onThrow(int cell) {
+		boolean summoned = false;
+		for (int i = 0; i < 3; i++) {
+			if (RitualSummoning.summon(cell, new Rat())) summoned = true;
+			else break;
+		}
+		if (!summoned) super.onThrow(cell);
+	}
+
 	@Override
 	public boolean isUpgradable() {
 		return false;
