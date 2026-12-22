@@ -194,6 +194,15 @@ public enum Document {
 				case "Food_Blandfruit": return new ItemSprite(ItemSpriteSheet.BLANDFRUIT);
 				case "Food_Pasty": return new ItemSprite(ItemSpriteSheet.PASTY);
 				case "Food_Meat_Pie": return new ItemSprite(ItemSpriteSheet.MEAT_PIE);
+				case "Weapon_Offering": return new ItemSprite(ItemSpriteSheet.SWORD);
+				case "Armor_Offering": return new ItemSprite(ItemSpriteSheet.ARMOR_PLATE);
+				case "Dwarf_Token": return new ItemSprite(ItemSpriteSheet.TOKEN);
+				case "Pickaxe": return new ItemSprite(ItemSpriteSheet.PICKAXE);
+				case "Elemental_Ambers": return new ItemSprite(ItemSpriteSheet.SHARD);
+				case "Shard": return new ItemSprite(ItemSpriteSheet.SHARD);
+				case "Gold_Ore": return new ItemSprite(ItemSpriteSheet.ORE);
+				case "Skull": return new ItemSprite(ItemSpriteSheet.SKULL);
+				case "Shattered_Pot": return new ItemSprite(ItemSpriteSheet.SHATTPOT);
 			}
 		}
 		if (page.isEmpty() || !isPageFound(page) || this != ADVENTURERS_GUIDE){
@@ -325,6 +334,15 @@ public enum Document {
 		SUMMONING_GUIDE.pagesStates.put("Food_Blandfruit", READ);
 		SUMMONING_GUIDE.pagesStates.put("Food_Pasty", READ);
 		SUMMONING_GUIDE.pagesStates.put("Food_Meat_Pie", READ);
+		SUMMONING_GUIDE.pagesStates.put("Weapon_Offering", READ);
+		SUMMONING_GUIDE.pagesStates.put("Armor_Offering", READ);
+		SUMMONING_GUIDE.pagesStates.put("Dwarf_Token", READ);
+		SUMMONING_GUIDE.pagesStates.put("Pickaxe", READ);
+		SUMMONING_GUIDE.pagesStates.put("Elemental_Ambers", READ);
+		SUMMONING_GUIDE.pagesStates.put("Shard", READ);
+		SUMMONING_GUIDE.pagesStates.put("Gold_Ore", READ);
+		SUMMONING_GUIDE.pagesStates.put("Skull", READ);
+		SUMMONING_GUIDE.pagesStates.put("Shattered_Pot", READ);
 
 
 		//given in sewers
