@@ -189,23 +189,101 @@ public class DebugMenu extends Item {
         });
     }
 
+    private ArrayList<Class<? extends Item>> specialItemClasses() {
+        ArrayList<Class<? extends Item>> items = new ArrayList<>();
+        Class<?>[] candidates = new Class<?>[]{
+                com.fixakathefix.towerpixeldungeon.items.Amulet.class,
+                com.fixakathefix.towerpixeldungeon.items.Ankh.class,
+                com.fixakathefix.towerpixeldungeon.items.ArcaneResin.class,
+                com.fixakathefix.towerpixeldungeon.items.BrokenSeal.class,
+                com.fixakathefix.towerpixeldungeon.items.Dewdrop.class,
+                com.fixakathefix.towerpixeldungeon.items.EnergyCrystal.class,
+                com.fixakathefix.towerpixeldungeon.items.Honeypot.class,
+                com.fixakathefix.towerpixeldungeon.items.KingsCrown.class,
+                com.fixakathefix.towerpixeldungeon.items.LiquidMetal.class,
+                com.fixakathefix.towerpixeldungeon.items.LostBackpack.class,
+                com.fixakathefix.towerpixeldungeon.items.Stylus.class,
+                com.fixakathefix.towerpixeldungeon.items.TengusMask.class,
+                com.fixakathefix.towerpixeldungeon.items.Torch.class,
+                com.fixakathefix.towerpixeldungeon.items.Waterskin.class,
+                com.fixakathefix.towerpixeldungeon.items.quest.CeremonialCandle.class,
+                com.fixakathefix.towerpixeldungeon.items.quest.CorpseDust.class,
+                com.fixakathefix.towerpixeldungeon.items.quest.CorruptedOoze.class,
+                com.fixakathefix.towerpixeldungeon.items.quest.DarkGold.class,
+                com.fixakathefix.towerpixeldungeon.items.quest.DwarfToken.class,
+                com.fixakathefix.towerpixeldungeon.items.quest.Embers.class,
+                com.fixakathefix.towerpixeldungeon.items.quest.GooBlob.class,
+                com.fixakathefix.towerpixeldungeon.items.quest.MetalShard.class,
+                com.fixakathefix.towerpixeldungeon.items.quest.Pickaxe.class,
+                com.fixakathefix.towerpixeldungeon.items.quest.RatSkull.class,
+                com.fixakathefix.towerpixeldungeon.items.quest.Vilebloom.class,
+                com.fixakathefix.towerpixeldungeon.items.stuff.BloodCrystal.class,
+                com.fixakathefix.towerpixeldungeon.items.stuff.ColorfulNull.class,
+                com.fixakathefix.towerpixeldungeon.items.debuggers.StableTeleportScroll.class,
+                com.fixakathefix.towerpixeldungeon.items.debuggers.StaffOfBeasts.class,
+                com.fixakathefix.towerpixeldungeon.items.debuggers.WandOfDebug.class,
+                com.fixakathefix.towerpixeldungeon.items.towerspawners.MagicalBuildersHammer.class,
+                com.fixakathefix.towerpixeldungeon.items.towerspawners.SpawnerCamp.class,
+                com.fixakathefix.towerpixeldungeon.items.towerspawners.SpawnerCannon.class,
+                com.fixakathefix.towerpixeldungeon.items.towerspawners.SpawnerCrossbow.class,
+                com.fixakathefix.towerpixeldungeon.items.towerspawners.SpawnerDartgun.class,
+                com.fixakathefix.towerpixeldungeon.items.towerspawners.SpawnerDisintegration.class,
+                com.fixakathefix.towerpixeldungeon.items.towerspawners.SpawnerGrave.class,
+                com.fixakathefix.towerpixeldungeon.items.towerspawners.SpawnerGuard.class,
+                com.fixakathefix.towerpixeldungeon.items.towerspawners.SpawnerLightning.class,
+                com.fixakathefix.towerpixeldungeon.items.towerspawners.SpawnerTntlog.class,
+                com.fixakathefix.towerpixeldungeon.items.towerspawners.SpawnerTotemAttack.class,
+                com.fixakathefix.towerpixeldungeon.items.towerspawners.SpawnerTotemHealing.class,
+                com.fixakathefix.towerpixeldungeon.items.towerspawners.SpawnerTotemNecrotic.class,
+                com.fixakathefix.towerpixeldungeon.items.towerspawners.SpawnerTotemShield.class,
+                com.fixakathefix.towerpixeldungeon.items.towerspawners.SpawnerWall.class,
+                com.fixakathefix.towerpixeldungeon.items.towerspawners.SpawnerWand.class
+        };
+        for (Class<?> candidate : candidates) {
+            if (candidate != null && Item.class.isAssignableFrom(candidate)
+                    && !Modifier.isAbstract(candidate.getModifiers())) {
+                items.add(candidate.asSubclass(Item.class));
+            }
+        }
+        return items;
+    }
+
     private void showSpecialItems() {
-        GameScene.show(new WndOptions(new ItemSprite(this), "Quest and Special Items",
-                "Special items that are not part of the regular generator categories.",
-                Messages.get(CeremonialCandle.class, "name")) {
+        ArrayList<Class<? extends Item>> items = specialItemClasses();
+        int totalPages = Math.max(1, (items.size() + PAGE_SIZE - 1) / PAGE_SIZE);
+        showSpecialItemPage(items, 0, totalPages);
+    }
+
+    private void showSpecialItemPage(List<Class<? extends Item>> items, int page, int totalPages) {
+        int start = page * PAGE_SIZE;
+        int end = Math.min(start + PAGE_SIZE, items.size());
+        ArrayList<String> choices = new ArrayList<>();
+        for (int i = start; i < end; i++) choices.add(Messages.get(items.get(i), "name"));
+        addPageControls(choices, page, totalPages);
+        choices.add("Back");
+        final int itemCount = end - start;
+        final int currentPage = page;
+        GameScene.show(new WndOptions(new ItemSprite(this),
+                "Quest and Special Items - Page " + (page + 1) + "/" + totalPages,
+                "Special, quest, debug and tower items.", choices.toArray(new String[0])) {
             @Override
-            protected boolean hasIcon(int index) { return index == 0; }
+            protected boolean hasIcon(int index) { return index < itemCount; }
             @Override
             protected Image getIcon(int index) {
-                return new ItemSprite(new CeremonialCandle());
+                Item preview = Reflection.newInstance(items.get(start + index));
+                return preview == null ? null : new ItemSprite(preview);
             }
             @Override
             protected void onSelect(int index) {
-                if (index == 0) {
-                    Item item = new CeremonialCandle();
-                    if (item.collect()) GLog.p("Added: " + item.name());
-                    else GLog.w("Not enough inventory space.");
-                    showSpecialItems();
+                if (index < itemCount) {
+                    Item item = Reflection.newInstance(items.get(start + index));
+                    if (item != null && item.collect()) GLog.p("Added: " + item.name());
+                    else GLog.w("Not enough inventory space or item unavailable.");
+                    showSpecialItemPage(items, currentPage, totalPages);
+                } else {
+                    int targetPage = pageFromControl(index - itemCount, currentPage, totalPages);
+                    if (targetPage >= 0) showSpecialItemPage(items, targetPage, totalPages);
+                    else showMainMenu();
                 }
             }
         });
