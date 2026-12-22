@@ -155,10 +155,10 @@ public class MagicalBuildersHammer extends Item {
         for (int i = 0; i < WALL_TYPES.length; i++) {
             choices[i] = Messages.get(WALL_TYPES[i], "name");
         }
-        choices[WALL_TYPES.length] = Messages.get(this, "gate");
+        choices[WALL_TYPES.length] = hammerText("gate");
         choices[WALL_TYPES.length + 1] = hammerText("cancel");
-        GameScene.show(new WndOptions(new ItemSprite(this), Messages.get(this, "title"),
-                Messages.get(this, "prompt"), choices) {
+        GameScene.show(new WndOptions(new ItemSprite(this), hammerText("title"),
+                hammerText("prompt"), choices) {
             @Override
             protected void onSelect(int index) {
                 if (index >= 0 && index < WALL_TYPES.length) {
@@ -223,7 +223,7 @@ public class MagicalBuildersHammer extends Item {
         public void onSelect(Integer cell) {
             if (cell == null) return;
             if (!validBuildTile(cell)) {
-                GLog.w(Messages.get(MagicalBuildersHammer.class, "invalid_tile"));
+                GLog.w(hammerText("invalid_tile"));
                 return;
             }
             rowStart = cell;
@@ -231,7 +231,7 @@ public class MagicalBuildersHammer extends Item {
             // which resets the active selector. Use a confirmation window to
             // install the endpoint selector after that reset has completed.
             GameScene.show(new WndOptions(new ItemSprite(MagicalBuildersHammer.this),
-                    Messages.get(MagicalBuildersHammer.class, "title"),
+                    hammerText("title"),
                     hammerText("row_end_prompt"),
                     hammerText("continue")) {
                 @Override
@@ -239,7 +239,7 @@ public class MagicalBuildersHammer extends Item {
                     if (index == 0) {
                         // Keep the endpoint instruction visible in the message log as well
                         // as in the cell-selector prompt, which can be easy to miss on mobile.
-                        GLog.p(Messages.get(MagicalBuildersHammer.class, "row_end_prompt"));
+                        GLog.p(hammerText("row_end_prompt"));
                         GameScene.selectCell(rowEndSelector);
                     }
                 }
@@ -257,7 +257,7 @@ public class MagicalBuildersHammer extends Item {
         public void onSelect(Integer cell) {
             if (cell == null) return;
             if (!validBuildTile(cell)) {
-                GLog.w(Messages.get(MagicalBuildersHammer.class, "invalid_tile"));
+                GLog.w(hammerText("invalid_tile"));
                 return;
             }
             int width = Dungeon.level.width();
@@ -285,7 +285,7 @@ public class MagicalBuildersHammer extends Item {
 
         @Override
         public String prompt() {
-            return Messages.get(MagicalBuildersHammer.class, "row_end_prompt");
+            return hammerText("row_end_prompt");
         }
     };
 
