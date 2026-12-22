@@ -198,7 +198,7 @@ public enum Document {
 				case "Armor_Offering": return new ItemSprite(ItemSpriteSheet.ARMOR_PLATE);
 				case "Dwarf_Token": return new ItemSprite(ItemSpriteSheet.TOKEN);
 				case "Pickaxe": return new ItemSprite(ItemSpriteSheet.PICKAXE);
-				case "Elemental_Ambers": return new ItemSprite(ItemSpriteSheet.SHARD);
+				case "Elemental_Ambers": return new ItemSprite(ItemSpriteSheet.EMBER);
 				case "Shard": return new ItemSprite(ItemSpriteSheet.SHARD);
 				case "Gold_Ore": return new ItemSprite(ItemSpriteSheet.ORE);
 				case "Skull": return new ItemSprite(ItemSpriteSheet.SKULL);
