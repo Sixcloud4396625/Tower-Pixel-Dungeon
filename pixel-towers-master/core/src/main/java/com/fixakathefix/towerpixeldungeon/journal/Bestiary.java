@@ -122,6 +122,10 @@ import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.CampRatMage;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.CampRatShield;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.EnemyPortal;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.IceWall;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ThornWall;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObsidianWall;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.DemonicWall;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.EnergyWall;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskBloodstone;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskNecrotic;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskPermafrost;
@@ -327,7 +331,8 @@ public enum Bestiary
 				TowerWand1.class, TowerWand2.class, TowerWand3.class,
 				TowerWandWarding.class,
 				TowerWandFireball.class, TowerWandLightning.class, TowerWandPrismatic.class,
-				TowerWall1.class, TowerWall2.class, TowerWall3.class, TowerWallRunic.class, TowerWallSpiked.class,
+				TowerWall1.class, TowerWall2.class, TowerWall3.class, TowerWallRunic.class, TowerWallSpiked.class, IceWall.class,
+                ThornWall.class, ObsidianWall.class, DemonicWall.class, EnergyWall.class,
 				TowerCannon1.class, TowerCannon2.class, TowerCannon3.class, TowerCannonMissileLauncher.class, TowerCannonNuke.class,
 				TowerGuard1.class, TowerGuard2.class, TowerGuard3.class, TowerGuardPaladin.class, TowerGuardSpearman.class,
 				TowerLightning1.class, TowerLightning2.class, TowerLightning3.class,

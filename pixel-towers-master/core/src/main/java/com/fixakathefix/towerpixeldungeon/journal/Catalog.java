@@ -90,6 +90,7 @@ import com.fixakathefix.towerpixeldungeon.items.quest.Embers;
 import com.fixakathefix.towerpixeldungeon.items.quest.GooBlob;
 import com.fixakathefix.towerpixeldungeon.items.quest.MetalShard;
 import com.fixakathefix.towerpixeldungeon.items.scrolls.exotic.ExoticScroll;
+import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfPhisonicBlast;
 import com.fixakathefix.towerpixeldungeon.items.spells.Alchemize;
 import com.fixakathefix.towerpixeldungeon.items.spells.BeaconOfReturning;
 import com.fixakathefix.towerpixeldungeon.items.spells.CurseInfusion;
@@ -204,6 +205,7 @@ public enum Catalog {
 		ARTIFACTS.addItems(Generator.Category.ARTIFACT.classes);
 
 		MISC_EQUIPMENT.addItems(BrokenSeal.class, SpiritBow.class, Waterskin.class, Amulet.class);
+        MISC_EQUIPMENT.addItems(com.fixakathefix.towerpixeldungeon.items.towerspawners.MagicalBuildersHammer.class);
 
 
 
@@ -211,6 +213,7 @@ public enum Catalog {
 
 		SCROLLS.addItems(Generator.Category.SCROLL.classes);
 		SCROLLS.addItems(ExoticScroll.exoToReg.keySet().toArray(new Class[0]));
+        SCROLLS.addItems(ScrollOfPhisonicBlast.class);
 
 		SEEDS.addItems(Generator.Category.SEED.classes);
 

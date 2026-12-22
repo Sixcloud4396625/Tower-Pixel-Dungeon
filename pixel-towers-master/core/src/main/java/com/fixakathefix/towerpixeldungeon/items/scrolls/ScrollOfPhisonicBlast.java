@@ -23,8 +23,30 @@ import java.util.ArrayList;
 public class ScrollOfPhisonicBlast extends Scroll {
 
     {
-        icon = ItemSpriteSheet.Icons.SCROLL_DEMSKULL;
+        icon = ItemSpriteSheet.Icons.SCROLL_PHISONIC;
         image = ItemSpriteSheet.EXOTIC_DEMONICSKULLS;
+    }
+
+    /**
+     * Keep the dedicated Phisonic icon and demonic scroll artwork when the
+     * item is reset or restored, rather than allowing generic scroll art
+     * to replace them.
+     */
+    @Override
+    public void reset() {
+        super.reset();
+        icon = ItemSpriteSheet.Icons.SCROLL_PHISONIC;
+        image = ItemSpriteSheet.EXOTIC_DEMONICSKULLS;
+    }
+
+    @Override
+    public String name() {
+        return "Scroll of Phisonic Blast";
+    }
+
+    @Override
+    public String desc() {
+        return "Reading this scroll summons up to three crimson explosive skulls around you, on nearby empty floor tiles. The skulls become your allies and hunt enemies. When a skull reaches a target, it explodes, damaging and knocking back nearby foes. The scroll is consumed when read.";
     }
 
     @Override

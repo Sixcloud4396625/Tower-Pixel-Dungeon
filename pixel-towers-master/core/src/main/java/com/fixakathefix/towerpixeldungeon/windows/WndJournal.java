@@ -247,6 +247,36 @@ public class WndJournal extends WndTabbed {
 				list.addItem(item);
 			}
 
+			// Summoning reference pages are part of the Journal guide tab too.
+			list.addTitle(Document.SUMMONING_GUIDE.title());
+
+			for (String page : Document.SUMMONING_GUIDE.pageNames()){
+				boolean found = Document.SUMMONING_GUIDE.isPageFound(page);
+				ScrollingListPane.ListItem item = new ScrollingListPane.ListItem(
+						Document.SUMMONING_GUIDE.pageSprite(page),
+						null,
+						found ? Messages.titleCase(Document.SUMMONING_GUIDE.pageTitle(page)) : Messages.titleCase(Messages.get( this, "missing" ))
+				){
+					@Override
+					public boolean onClick(float x, float y) {
+						if (inside( x, y ) && found) {
+							ShatteredPixelDungeon.scene().addToFront( new WndStory( Document.SUMMONING_GUIDE.pageSprite(page),
+									Document.SUMMONING_GUIDE.pageTitle(page),
+									Document.SUMMONING_GUIDE.pageBody(page) ));
+							Document.SUMMONING_GUIDE.readPage(page);
+							return true;
+						} else {
+							return false;
+						}
+					}
+				};
+				if (!found){
+					item.hardlight(0x999999);
+					item.hardlightIcon(0x999999);
+				}
+				list.addItem(item);
+			}
+
 			list.setRect(x, y, width, height);
 		}
 

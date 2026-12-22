@@ -981,6 +981,7 @@ public class ItemSpriteSheet {
 		public static final int SCROLL_DEMSKULL = EXOTIC_SCROLLS+9;
 		public static final int SCROLL_DREAD    = EXOTIC_SCROLLS+10;
 		public static final int SCROLL_METAMORPH= EXOTIC_SCROLLS+11;
+		public static final int SCROLL_PHISONIC = EXOTIC_SCROLLS+12;
 		static {
 			assignIconRect( SCROLL_ENCHANT,     7, 7 );
 			assignIconRect(SCROLL_GOLEM,    8, 8 );
@@ -994,6 +995,7 @@ public class ItemSpriteSheet {
 			assignIconRect(SCROLL_DEMSKULL,    5, 6 );
 			assignIconRect( SCROLL_DREAD,       5, 7 );
 			assignIconRect( SCROLL_METAMORPH,   7, 7 );
+			assignIconRect( SCROLL_PHISONIC,    5, 6 );
 		}
 
 		                                                                                //16 free slots
