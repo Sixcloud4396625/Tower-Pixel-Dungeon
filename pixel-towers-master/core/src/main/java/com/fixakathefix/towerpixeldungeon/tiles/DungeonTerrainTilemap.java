@@ -83,7 +83,11 @@ public class DungeonTerrainTilemap extends DungeonTilemap {
 
 	@Override
 	protected int getTileVisual(int pos, int tile, boolean flat) {
-		if (tile == Terrain.FORTRESS_GATE || tile == Terrain.OPEN_FORTRESS_GATE) return -1;
+		if (tile == Terrain.FORTRESS_GATE || tile == Terrain.OPEN_FORTRESS_GATE) {
+            // The custom gate is drawn as an overlay sprite. Keep a valid flat
+            // tile index for inspection/preview helpers, which call this with flat=true.
+            return flat ? DungeonTileSheet.FLOOR : DungeonTileSheet.NULL_TILE;
+        }
 		int visual = DungeonTileSheet.directVisuals.get(tile, -1);
 		if (visual != -1) return DungeonTileSheet.getVisualWithAlts(visual, pos);
 
