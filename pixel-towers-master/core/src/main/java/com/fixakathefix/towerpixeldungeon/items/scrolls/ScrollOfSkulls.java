@@ -59,7 +59,7 @@ public class ScrollOfSkulls extends Scroll {
 	
 	@Override
 	protected void onThrow(int cell) {
-		if (RitualSummoning.summon(cell, new ExplosiveSkull())) return;
+		if (com.fixakathefix.towerpixeldungeon.items.quest.RitualSummoning.summon(cell, new ExplosiveSkull())) return;
 		super.onThrow(cell);
 	}
 
