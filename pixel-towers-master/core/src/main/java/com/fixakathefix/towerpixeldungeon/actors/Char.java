@@ -1233,7 +1233,8 @@ public abstract class Char extends Actor {
 			}
 		}
 
-		if (Dungeon.level.map[pos] == Terrain.OPEN_DOOR) {
+		if (Dungeon.level.map[pos] == Terrain.OPEN_DOOR
+				|| Dungeon.level.map[pos] == Terrain.OPEN_FORTRESS_GATE) {
 			Door.leave( pos );
 		}
 
