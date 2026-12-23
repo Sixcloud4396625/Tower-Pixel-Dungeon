@@ -16,6 +16,7 @@ on:
       - chatgpt/demonic-energy-walls-journal
       - chatgpt/other-summoning-items-journal
       - chatgpt/map-builder-wave-control
+      - chatgpt/ceremonial-summon-expansion
 
 permissions:
   contents: read
