@@ -29,7 +29,7 @@ public final class RitualSummoning {
         ArrayList<Integer> candidates = new ArrayList<>();
         for (int offset : PathFinder.NEIGHBOURS25) {
             int candidate = cell + offset;
-            if (Dungeon.level.passable[candidate] && Char.findChar(candidate) == null) {
+            if (Dungeon.level.insideMap(candidate) && Dungeon.level.passable[candidate] && Char.findChar(candidate) == null) {
                 candidates.add(candidate);
             }
         }
