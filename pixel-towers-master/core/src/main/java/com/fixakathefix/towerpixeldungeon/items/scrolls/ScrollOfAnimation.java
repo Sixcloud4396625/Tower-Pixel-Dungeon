@@ -52,6 +52,12 @@ public class ScrollOfAnimation extends Scroll {
 	}
 
 	@Override
+	protected void onThrow(int cell) {
+		if (com.fixakathefix.towerpixeldungeon.items.quest.RitualSummoning.summonRandomAnimatedTower(cell)) return;
+		super.onThrow(cell);
+	}
+
+	@Override
 	public void doRead() {
 		if (!anonymous) curItem.collect(); //we detach it later
 		GameScene.selectCell(targeter);
