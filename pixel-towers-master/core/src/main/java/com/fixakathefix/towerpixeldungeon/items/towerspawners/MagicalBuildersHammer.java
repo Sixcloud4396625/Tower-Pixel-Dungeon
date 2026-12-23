@@ -221,7 +221,8 @@ public class MagicalBuildersHammer extends Item {
                 || Dungeon.level.traps.get(cell) != null) return false;
         int terrain = Dungeon.level.map[cell];
         return terrain == Terrain.EMPTY || terrain == Terrain.EMPTY_DECO
-                || terrain == Terrain.EMPTY_SP || terrain == Terrain.GRASS;
+                || terrain == Terrain.EMPTY_SP || terrain == Terrain.GRASS
+                || terrain == Terrain.WATER;
     }
 
     private void toggleWaves() {
