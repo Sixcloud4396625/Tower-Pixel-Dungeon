@@ -61,6 +61,8 @@ public class Terrain {
 	public static final int FURROWED_GRASS	= 30;
 
 	public static final int ADDITIONALBARRIER = 32;
+	public static final int FORTRESS_GATE = 33;
+	public static final int OPEN_FORTRESS_GATE = 34;
 	
 	public static final int PASSABLE		= 0x01;
 	public static final int LOS_BLOCKING	= 0x02;
@@ -94,6 +96,8 @@ public class Terrain {
 		flags[HIGH_GRASS]	= PASSABLE | LOS_BLOCKING | FLAMABLE;
 		flags[FURROWED_GRASS]= flags[HIGH_GRASS];
 		flags[ADDITIONALBARRIER]  = LOS_BLOCKING | SOLID | HEROUNPASSABLE;
+		flags[FORTRESS_GATE] = PASSABLE | LOS_BLOCKING | FLAMABLE | SOLID;
+		flags[OPEN_FORTRESS_GATE] = PASSABLE | FLAMABLE;
 
 		flags[SECRET_DOOR]  = flags[WALL]  | SECRET | HEROUNPASSABLE;
 		flags[SECRET_TRAP]  = flags[EMPTY] | SECRET ;
