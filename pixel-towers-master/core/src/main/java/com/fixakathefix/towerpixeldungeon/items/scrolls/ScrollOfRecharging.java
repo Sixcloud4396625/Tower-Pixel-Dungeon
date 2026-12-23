@@ -67,6 +67,12 @@ public class ScrollOfRecharging extends Scroll {
 	}
 	
 	@Override
+	protected void onThrow(int cell) {
+		if (com.fixakathefix.towerpixeldungeon.items.quest.RitualSummoning.summonWisp(cell)) return;
+		super.onThrow(cell);
+	}
+
+	@Override
 	public int value() {
 		return 30 * quantity;
 	}
