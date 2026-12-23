@@ -50,6 +50,12 @@ public class ScrollOfPhisonicBlast extends Scroll {
     }
 
     @Override
+    protected void onThrow(int cell) {
+        if (com.fixakathefix.towerpixeldungeon.items.quest.RitualSummoning.summon(cell, new RedSkull())) return;
+        super.onThrow(cell);
+    }
+
+    @Override
     public void doRead() {
         for (int i = 0; i < 3; i++) {
             ArrayList<Integer> respawnPoints = new ArrayList<>();

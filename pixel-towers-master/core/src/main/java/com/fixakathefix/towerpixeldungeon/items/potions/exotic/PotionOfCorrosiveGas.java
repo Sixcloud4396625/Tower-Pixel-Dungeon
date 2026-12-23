@@ -32,6 +32,8 @@ import com.fixakathefix.towerpixeldungeon.actors.buffs.Buff;
 import com.fixakathefix.towerpixeldungeon.actors.buffs.Infested;
 import com.fixakathefix.towerpixeldungeon.actors.buffs.Poison;
 import com.fixakathefix.towerpixeldungeon.actors.hero.Hero;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.DM201;
+import com.fixakathefix.towerpixeldungeon.items.quest.RitualSummoning;
 import com.fixakathefix.towerpixeldungeon.messages.Messages;
 import com.fixakathefix.towerpixeldungeon.scenes.GameScene;
 import com.fixakathefix.towerpixeldungeon.sprites.CharSprite;
@@ -49,6 +51,7 @@ public class PotionOfCorrosiveGas extends ExoticPotion {
 	
 	@Override
 	public void shatter( int cell ) {
+		if (RitualSummoning.summon(cell, new DM201())) return;
 		
 		if (Dungeon.level.heroFOV[cell]) {
 			identify();

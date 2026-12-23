@@ -203,6 +203,14 @@ public enum Document {
 				case "Gold_Ore": return new ItemSprite(ItemSpriteSheet.ORE);
 				case "Skull": return new ItemSprite(ItemSpriteSheet.SKULL);
 				case "Shattered_Pot": return new ItemSprite(ItemSpriteSheet.SHATTPOT);
+				case "Wisp_of_Light": return new ItemSprite(ItemSpriteSheet.SCROLL_RECHARGE);
+				case "Golem_Offering": return new ItemSprite(ItemSpriteSheet.EXOTIC_GOLEMS);
+				case "Mirror_Image": return new ItemSprite(ItemSpriteSheet.SCROLL_MIRRORIMAGE);
+				case "Demonic_Skull": return new ItemSprite(ItemSpriteSheet.EXOTIC_DEMONICSKULLS);
+				case "Crimson_Skull": return new ItemSprite(ItemSpriteSheet.EXOTIC_DEMONICSKULLS);
+				case "Animation_Tower": return new ItemSprite(ItemSpriteSheet.SCROLL_ANIMATION);
+				case "Gnoll_Trickster": return new ItemSprite(ItemSpriteSheet.MISSILE_HOLDER);
+				case "DM201": return new ItemSprite(ItemSpriteSheet.EXOTIC_TOXIGGAS);
 			}
 		}
 		if (page.isEmpty() || !isPageFound(page) || this != ADVENTURERS_GUIDE){
@@ -343,6 +351,14 @@ public enum Document {
 		SUMMONING_GUIDE.pagesStates.put("Gold_Ore", READ);
 		SUMMONING_GUIDE.pagesStates.put("Skull", READ);
 		SUMMONING_GUIDE.pagesStates.put("Shattered_Pot", READ);
+		SUMMONING_GUIDE.pagesStates.put("Wisp_of_Light", READ);
+		SUMMONING_GUIDE.pagesStates.put("Golem_Offering", READ);
+		SUMMONING_GUIDE.pagesStates.put("Mirror_Image", READ);
+		SUMMONING_GUIDE.pagesStates.put("Demonic_Skull", READ);
+		SUMMONING_GUIDE.pagesStates.put("Crimson_Skull", READ);
+		SUMMONING_GUIDE.pagesStates.put("Animation_Tower", READ);
+		SUMMONING_GUIDE.pagesStates.put("Gnoll_Trickster", READ);
+		SUMMONING_GUIDE.pagesStates.put("DM201", READ);
 
 
 		//given in sewers
