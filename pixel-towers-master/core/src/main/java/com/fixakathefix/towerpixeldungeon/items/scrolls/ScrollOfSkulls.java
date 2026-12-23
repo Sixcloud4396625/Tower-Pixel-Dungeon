@@ -41,6 +41,7 @@ import com.fixakathefix.towerpixeldungeon.effects.particles.BlastParticle;
 import com.fixakathefix.towerpixeldungeon.effects.particles.FlameParticle;
 import com.fixakathefix.towerpixeldungeon.mechanics.Ballistica;
 import com.fixakathefix.towerpixeldungeon.scenes.GameScene;
+import com.fixakathefix.towerpixeldungeon.items.quest.RitualSummoning;
 import com.fixakathefix.towerpixeldungeon.sprites.ItemSpriteSheet;
 import com.fixakathefix.towerpixeldungeon.sprites.SkullSprite;
 import com.watabou.noosa.audio.Sample;
