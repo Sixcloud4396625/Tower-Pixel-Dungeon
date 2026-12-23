@@ -74,8 +74,12 @@ public class MagicalBuildersHammer extends Item {
             case "built": return "Wall constructed.";
             case "continue": return "Continue";
             case "map_wall": return "Build Map Wall";
+            case "barricade": return "Build Barricade";
+            case "remove_barricade": return "Destroy Barricade";
             case "remove_map_wall": return "Destroy Map Wall";
             case "waves": return "Toggle Waves";
+            case "barricade_prompt": return "Choose an empty floor tile for a destructible barricade.";
+            case "remove_barricade_prompt": return "Choose a barricade to remove.";
             case "map_wall_prompt": return "Choose an empty floor tile for a permanent map wall.";
             case "remove_map_wall_prompt": return "Choose a wall tile to remove.";
             case "map_wall_built": return "Map wall placed. It is part of the level, not a tower.";
@@ -132,7 +136,9 @@ public class MagicalBuildersHammer extends Item {
                 hammerText("gate"),
                 hammerText("map_wall"),
                 hammerText("remove_map_wall"),
-                hammerText("waves")
+                hammerText("waves"),
+                hammerText("barricade"),
+                hammerText("remove_barricade")
         };
         GameScene.show(new WndOptions(new ItemSprite(this), hammerText("title"),
                 hammerText("prompt"), choices) {
@@ -154,6 +160,10 @@ public class MagicalBuildersHammer extends Item {
                     GameScene.selectCell(removeMapWallSelector);
                 } else if (index == 5) {
                     toggleWaves();
+                } else if (index == 6) {
+                    GameScene.selectCell(barricadeSelector);
+                } else if (index == 7) {
+                    GameScene.selectCell(removeBarricadeSelector);
                 }
             }
         });
@@ -267,6 +277,40 @@ public class MagicalBuildersHammer extends Item {
         }
     };
 
+
+    private final CellSelector.Listener barricadeSelector = new CellSelector.Listener() {
+        @Override
+        public void onSelect(Integer cell) {
+            if (cell == null) return;
+            if (!validMapWallTile(cell)) {
+                GLog.w(hammerText("invalid_tile"));
+                return;
+            }
+            Level.set(cell, Terrain.BARRICADE);
+            GameScene.updateMap(cell);
+            GLog.p("Destructible barricade built.");
+        }
+        @Override
+        public String prompt() { return hammerText("barricade_prompt"); }
+    };
+
+    private final CellSelector.Listener removeBarricadeSelector = new CellSelector.Listener() {
+        @Override
+        public void onSelect(Integer cell) {
+            if (cell == null) return;
+            if (!Dungeon.level.insideMap(cell) || Actor.findChar(cell) != null
+                    || Dungeon.level.map[cell] != Terrain.BARRICADE) {
+                GLog.w("Choose an unoccupied barricade.");
+                return;
+            }
+            Level.set(cell, Terrain.EMPTY);
+            GameScene.updateMap(cell);
+            GLog.p("Barricade removed.");
+        }
+        @Override
+        public String prompt() { return hammerText("remove_barricade_prompt"); }
+    };
+
     private boolean validBuildTile(int cell) {
         return Dungeon.level.insideMap(cell) && Dungeon.level.passable[cell]
                 && Actor.findChar(cell) == null;
@@ -293,7 +337,7 @@ public class MagicalBuildersHammer extends Item {
                 return;
             }
             if (selectedGate) {
-                Level.set(cell, Terrain.DOOR);
+                Level.set(cell, Terrain.FORTRESS_GATE);
                 GameScene.updateMap(cell);
                 GLog.p(hammerText("gate_built"));
                 return;
