@@ -81,6 +81,12 @@ public class ScrollOfGolems extends ExoticInventoryScroll {
 	}
 
 	@Override
+	protected void onThrow(int cell) {
+		if (com.fixakathefix.towerpixeldungeon.items.quest.RitualSummoning.summon(cell, new com.fixakathefix.towerpixeldungeon.actors.mobs.Golem())) return;
+		super.onThrow(cell);
+	}
+
+	@Override
 	protected boolean usableOnItem(Item item) {
 		return (item instanceof MeleeWeapon  ||
 				item instanceof Armor) && !item.isEquipped(hero);
