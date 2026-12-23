@@ -32,6 +32,12 @@ public class ScrollOfDemonicSkull extends ExoticScroll {
     }
 
     @Override
+    protected void onThrow(int cell) {
+        if (com.fixakathefix.towerpixeldungeon.items.quest.RitualSummoning.summon(cell, new ExplosiveDemonicSkull())) return;
+        super.onThrow(cell);
+    }
+
+    @Override
     public void doRead() {
 
 
