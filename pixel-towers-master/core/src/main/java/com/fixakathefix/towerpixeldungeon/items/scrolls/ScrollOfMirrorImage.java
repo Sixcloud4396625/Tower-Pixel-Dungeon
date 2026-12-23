@@ -92,6 +92,12 @@ public class ScrollOfMirrorImage extends Scroll {
 	}
 
 	@Override
+	protected void onThrow(int cell) {
+		if (com.fixakathefix.towerpixeldungeon.items.quest.RitualSummoning.summonMirrorImages(cell, com.fixakathefix.towerpixeldungeon.Dungeon.hero, 2)) return;
+		super.onThrow(cell);
+	}
+
+	@Override
 	public int value() {
 		return 30 * quantity;
 	}
