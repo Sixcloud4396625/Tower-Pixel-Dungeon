@@ -207,6 +207,7 @@ abstract public class MissileWeapon extends Weapon {
 
 	@Override
 	protected void onThrow( int cell ) {
+		if (com.fixakathefix.towerpixeldungeon.items.quest.RitualSummoning.summonGnollTrickster(cell)) return;
 		Char enemy = Actor.findChar( cell );
 		if (enemy == null || enemy == curUser) {
 			parent = null;
