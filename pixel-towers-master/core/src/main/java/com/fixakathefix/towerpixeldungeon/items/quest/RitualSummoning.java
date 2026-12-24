@@ -144,7 +144,7 @@ public final class RitualSummoning {
                 new TowerGrave2(), new TowerGrave3(), new TowerGraveCrypt(), new TowerGraveElite(),
                 new TowerGuard2(), new TowerGuard3(), new TowerGuardPaladin(),
                 new TowerGuardSpearman(), new TowerLightning2(), new TowerLightning3(),
-                new ObeliskBloodstone(), new ObeliskPermafrost(), new ObeliskNecrotic()
+                new ObeliskBloodstone(), new ObeliskPermafrost(), new ObeliskNecrotic(), new ObeliskHealing()
         };
         Tower tower = Random.element(towers);
         tower.pos = Random.element(spots);
