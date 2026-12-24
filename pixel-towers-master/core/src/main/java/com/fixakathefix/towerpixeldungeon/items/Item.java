@@ -229,7 +229,6 @@ public class Item implements Bundlable {
 	}
 	
 	protected void onThrow( int cell ) {
-		if (RitualSummoning.summonGnollTrickster(cell)) return;
 		Heap heap = Dungeon.level.drop( this, cell );
 		if (!heap.isEmpty()) {
 			heap.sprite.drop( cell );
