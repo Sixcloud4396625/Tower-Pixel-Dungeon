@@ -38,7 +38,7 @@ public class ObeliskHealing extends Obelisk {
     @Override
     protected boolean act() {
         super.act();
-        if (++supportCooldown >= 5) {
+        if (++supportCooldown >= 3) {
             supportCooldown = 0;
             for (int offset : PathFinder.NEIGHBOURS25) {
                 Char ally = Char.findChar(pos + offset);
@@ -48,7 +48,7 @@ public class ObeliskHealing extends Obelisk {
                 if (!friendly) continue;
 
                 if (ally.HP < ally.HT) {
-                    ally.HP = Math.min(ally.HT, ally.HP + 1);
+                    ally.heal(2);
                     CellEmitter.get(ally.pos).start(CPHeal.UP, 0.01f, 8);
                 }
 
