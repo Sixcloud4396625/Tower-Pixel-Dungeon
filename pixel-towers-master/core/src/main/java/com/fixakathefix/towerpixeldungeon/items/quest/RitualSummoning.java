@@ -114,8 +114,9 @@ public final class RitualSummoning {
             return summonRandomAnimatedTower(cell);
         }
 
-        // Every other scroll is still a valid throwable offering.
-        return summonGnollTrickster(cell);
+        // Unlisted scrolls keep their normal drop behavior; only missile weapons
+        // summon a Gnoll Trickster through MissileWeapon.onThrow().
+        return false;
     }
 
     private static boolean summonRandomAnimatedTower(int cell) {
