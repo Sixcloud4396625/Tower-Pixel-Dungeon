@@ -144,7 +144,7 @@ public final class RitualSummoning {
                 new TowerGrave2(), new TowerGrave3(), new TowerGraveCrypt(), new TowerGraveElite(),
                 new TowerGuard2(), new TowerGuard3(), new TowerGuardPaladin(),
                 new TowerGuardSpearman(), new TowerLightning2(), new TowerLightning3(),
-                new ObeliskBloodstone(), new ObeliskPermafrost(), new ObeliskNecrotic(), new ObeliskHealing()
+                new ObeliskBloodstone(), new ObeliskPermafrost(), new ObeliskNecrotic(), new ObeliskHealing(), new ObeliskGuardian()
         };
         Tower tower = Random.element(towers);
         tower.pos = Random.element(spots);
@@ -166,6 +166,24 @@ public final class RitualSummoning {
         if (spots.isEmpty()) return false;
 
         ObeliskHealing obelisk = new ObeliskHealing();
+        obelisk.pos = Random.element(spots);
+        obelisk.alignment = Char.Alignment.ALLY;
+        obelisk.state = obelisk.HUNTING;
+        obelisk.sellable = false;
+        CellEmitter.get(obelisk.pos).burst(FlameParticle.FACTORY, 7);
+        GameScene.add(obelisk);
+        Dungeon.level.occupyCell(obelisk);
+        CellEmitter.get(cell).start(FlameParticle.FACTORY, 0.02f, 50);
+        return true;
+    }
+
+    /** Potion of Shielding offered to four lit candles creates a Guardian Obelisk. */
+    public static boolean summonGuardianObelisk(int cell) {
+        if (!CeremonialCandle.checkCellForSurroundingLitCandles(cell)) return false;
+        ArrayList<Integer> spots = candidates(cell);
+        if (spots.isEmpty()) return false;
+
+        ObeliskGuardian obelisk = new ObeliskGuardian();
         obelisk.pos = Random.element(spots);
         obelisk.alignment = Char.Alignment.ALLY;
         obelisk.state = obelisk.HUNTING;
