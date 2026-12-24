@@ -6,6 +6,10 @@ import com.fixakathefix.towerpixeldungeon.actors.Actor;
 import com.fixakathefix.towerpixeldungeon.actors.Char;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.IceWall;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.Tower;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.Obelisk;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskBloodstone;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskPermafrost;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskNecrotic;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerCWall;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWall1;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWall2;
@@ -42,6 +46,7 @@ public class MagicalBuildersHammer extends Item {
 
     private Class<? extends TowerCWall> selectedWall;
     private boolean selectedGate;
+    private Class<? extends Obelisk> selectedObelisk;
     private boolean rowPlacement;
     private int rowStart = -1;
 
@@ -88,6 +93,11 @@ public class MagicalBuildersHammer extends Item {
             case "waves_arena_only": return "Wave control is available only in Arena maps.";
             case "waves_disabled": return "Automatic waves are now disabled on this map.";
             case "waves_enabled": return "Automatic waves are now enabled on this map.";
+            case "obelisk_bloodstone": return "Summon Bloodstone Obelisk";
+            case "obelisk_permafrost": return "Summon Permafrost Obelisk";
+            case "obelisk_necrotic": return "Summon Necrotic Obelisk";
+            case "obelisk_prompt": return "Choose an empty floor tile for the obelisk.";
+            case "obelisk_built": return "Obelisk summoned.";
             default: return key;
         }
     }
@@ -138,7 +148,10 @@ public class MagicalBuildersHammer extends Item {
                 hammerText("remove_map_wall"),
                 hammerText("waves"),
                 hammerText("barricade"),
-                hammerText("remove_barricade")
+                hammerText("remove_barricade"),
+                hammerText("obelisk_bloodstone"),
+                hammerText("obelisk_permafrost"),
+                hammerText("obelisk_necrotic")
         };
         GameScene.show(new WndOptions(new ItemSprite(this), hammerText("title"),
                 hammerText("prompt"), choices) {
@@ -164,6 +177,15 @@ public class MagicalBuildersHammer extends Item {
                     GameScene.selectCell(barricadeSelector);
                 } else if (index == 7) {
                     GameScene.selectCell(removeBarricadeSelector);
+                } else if (index == 8) {
+                    selectedObelisk = ObeliskBloodstone.class;
+                    GameScene.selectCell(obeliskSelector);
+                } else if (index == 9) {
+                    selectedObelisk = ObeliskPermafrost.class;
+                    GameScene.selectCell(obeliskSelector);
+                } else if (index == 10) {
+                    selectedObelisk = ObeliskNecrotic.class;
+                    GameScene.selectCell(obeliskSelector);
                 }
             }
         });
@@ -431,4 +453,33 @@ public class MagicalBuildersHammer extends Item {
     public int value() {
         return 200;
     }
+
+    private final CellSelector.Listener obeliskSelector = new CellSelector.Listener() {
+        @Override
+        public void onSelect(Integer cell) {
+            if (cell == null) return;
+            if (!validMapWallTile(cell)) {
+                GLog.w(hammerText("invalid_tile"));
+                return;
+            }
+            Obelisk obelisk = Reflection.newInstance(selectedObelisk);
+            if (obelisk == null) {
+                GLog.w(hammerText("failed"));
+                return;
+            }
+            obelisk.pos = cell;
+            obelisk.alignment = Char.Alignment.ALLY;
+            GameScene.add(obelisk);
+            Dungeon.level.occupyCell(obelisk);
+            CellEmitter.get(cell).burst(FlameParticle.FACTORY, 10);
+            GLog.p(hammerText("obelisk_built"));
+        }
+
+        @Override
+        public String prompt() {
+            return hammerText("obelisk_prompt");
+        }
+    };
+
+
 }
