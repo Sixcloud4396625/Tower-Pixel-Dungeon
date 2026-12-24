@@ -345,6 +345,7 @@ public enum Document {
 		SUMMONING_GUIDE.pagesStates.put("Skull", READ);
 		SUMMONING_GUIDE.pagesStates.put("Shattered_Pot", READ);
 		SUMMONING_GUIDE.pagesStates.put("Scroll_Offerings", READ);
+		SUMMONING_GUIDE.pagesStates.put("Obelisks", READ);
 
 
 		//given in sewers
