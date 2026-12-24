@@ -2,17 +2,19 @@ package com.fixakathefix.towerpixeldungeon.actors.mobs.towers;
 
 import com.fixakathefix.towerpixeldungeon.Dungeon;
 import com.fixakathefix.towerpixeldungeon.actors.Char;
+import com.fixakathefix.towerpixeldungeon.actors.buffs.Barrier;
+import com.fixakathefix.towerpixeldungeon.actors.buffs.Buff;
 import com.fixakathefix.towerpixeldungeon.effects.CellEmitter;
 import com.fixakathefix.towerpixeldungeon.effects.particles.custom.CPHeal;
-import com.fixakathefix.towerpixeldungeon.levels.Arena;
+import com.fixakathefix.towerpixeldungeon.sprites.ObeliskHealingSprite;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 
-/** A stationary obelisk that periodically restores nearby allies. */
+/** A stationary support obelisk that periodically heals and shields nearby allies. */
 public class ObeliskHealing extends Obelisk {
 
-    private int healCooldown = 0;
-    private static final String HEAL_COOLDOWN = "heal_cooldown";
+    private int supportCooldown = 0;
+    private static final String SUPPORT_COOLDOWN = "support_cooldown";
 
     {
         HP = HT = 15;
@@ -36,15 +38,22 @@ public class ObeliskHealing extends Obelisk {
     @Override
     protected boolean act() {
         super.act();
-        if (++healCooldown >= 1) {
-            healCooldown = 0;
+        if (++supportCooldown >= 5) {
+            supportCooldown = 0;
             for (int offset : PathFinder.NEIGHBOURS25) {
                 Char ally = Char.findChar(pos + offset);
-                if (ally != null && ally != this && ally.alignment == alignment
-                        && ally.HP < ally.HT && !(ally instanceof Arena.AmuletTower)) {
+                if (ally == null || ally == this) continue;
+
+                boolean friendly = ally == Dungeon.hero || ally.alignment == alignment;
+                if (!friendly) continue;
+
+                if (ally.HP < ally.HT) {
                     ally.HP = Math.min(ally.HT, ally.HP + 1);
-                    CellEmitter.floor(ally.pos).start(CPHeal.UP, 0.005f, 10);
+                    CellEmitter.get(ally.pos).start(CPHeal.UP, 0.01f, 8);
                 }
+
+                // A small refreshable barrier; it cannot grow without limit.
+                Buff.affect(ally, Barrier.class).setShield(3);
             }
         }
         return true;
@@ -53,12 +62,12 @@ public class ObeliskHealing extends Obelisk {
     @Override
     public void storeInBundle(Bundle bundle) {
         super.storeInBundle(bundle);
-        bundle.put(HEAL_COOLDOWN, healCooldown);
+        bundle.put(SUPPORT_COOLDOWN, supportCooldown);
     }
 
     @Override
     public void restoreFromBundle(Bundle bundle) {
         super.restoreFromBundle(bundle);
-        healCooldown = bundle.getInt(HEAL_COOLDOWN);
+        supportCooldown = bundle.getInt(SUPPORT_COOLDOWN);
     }
 }
