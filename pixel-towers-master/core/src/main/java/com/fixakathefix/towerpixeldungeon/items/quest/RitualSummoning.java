@@ -130,7 +130,20 @@ public final class RitualSummoning {
                 new TowerGuard1(), new TowerLightning1(), new TowerTntLog(),
                 new TowerTotem.TotemAttack(), new TowerTotem.TotemHealing(),
                 new TowerTotem.TotemNecrotic(), new TowerTotem.TotemShield(),
-                new TowerWall1(), new TowerWand1()
+                new TowerWall1(), new TowerWall2(), new TowerWall3(),
+                new TowerWallRunic(), new TowerWallSpiked(),
+                new TowerWand1(), new TowerWand2(), new TowerWand3(), new TowerWandFrost(),
+                new TowerCrossbow2(), new TowerCrossbow3(), new TowerCrossbowBallista(),
+                new TowerCrossbowGatling(),
+                new TowerCannon2(), new TowerCannon3(), new TowerCannonNuke(),
+                new TowerCannonMissileLauncher(),
+                new TowerDartgun2(), new TowerDartgun3(), new TowerDartgunSniper(),
+                new TowerDartgunSpitter(),
+                new TowerDisintegration2(), new TowerDisintegration3(),
+                new TowerGrave2(), new TowerGrave3(), new TowerGraveCrypt(), new TowerGraveElite(),
+                new TowerGuard2(), new TowerGuard3(), new TowerGuardPaladin(),
+                new TowerGuardSpearman(), new TowerLightning2(), new TowerLightning3(),
+                new ObeliskBloodstone(), new ObeliskPermafrost(), new ObeliskNecrotic()
         };
         Tower tower = Random.element(towers);
         tower.pos = Random.element(spots);
