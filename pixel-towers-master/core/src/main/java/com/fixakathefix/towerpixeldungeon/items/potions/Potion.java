@@ -46,6 +46,7 @@ import com.fixakathefix.towerpixeldungeon.items.potions.exotic.ExoticPotion;
 import com.fixakathefix.towerpixeldungeon.items.potions.exotic.PotionOfCleansing;
 import com.fixakathefix.towerpixeldungeon.items.potions.exotic.PotionOfCorrosiveGas;
 import com.fixakathefix.towerpixeldungeon.items.potions.exotic.PotionOfShroudingFog;
+import com.fixakathefix.towerpixeldungeon.items.potions.exotic.PotionOfShielding;
 import com.fixakathefix.towerpixeldungeon.items.potions.exotic.PotionOfSnapFreeze;
 import com.fixakathefix.towerpixeldungeon.items.potions.exotic.PotionOfStormClouds;
 import com.fixakathefix.towerpixeldungeon.journal.Catalog;
@@ -297,6 +298,10 @@ public class Potion extends Item {
 
 	@Override
 	protected void onThrow( int cell ) {
+		// Shielding Potion offered to the ceremonial candle cross creates a Guardian Obelisk.
+		if (this instanceof PotionOfShielding && RitualSummoning.summonGuardianObelisk(cell)) {
+			return;
+		}
 		// A Healing Potion offered to the ceremonial candle cross creates the support obelisk.
 		if (this instanceof PotionOfHealing && RitualSummoning.summonHealingObelisk(cell)) {
 			return;
