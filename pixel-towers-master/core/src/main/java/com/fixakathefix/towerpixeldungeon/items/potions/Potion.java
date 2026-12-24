@@ -297,6 +297,10 @@ public class Potion extends Item {
 
 	@Override
 	protected void onThrow( int cell ) {
+		// A Healing Potion offered to the ceremonial candle cross creates the support obelisk.
+		if (this instanceof PotionOfHealing && RitualSummoning.summonHealingObelisk(cell)) {
+			return;
+		}
 		if (Dungeon.level.map[cell] == Terrain.WELL || Dungeon.level.pit[cell]) {
 
 			super.onThrow( cell );
