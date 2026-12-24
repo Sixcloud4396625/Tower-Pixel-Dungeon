@@ -526,6 +526,9 @@ public class Assets {
 		public static final String OBELISK_BLOODSTONE    = "sprites/obeliskbloodstone.png";
 		public static final String OBELISK_NECROTIC    = "sprites/obelisknecrotic.png";
 		public static final String OBELISK_PERMAFROST    = "sprites/obeliskpermafrost.png";
+		public static final String OBELISK_HEALING    = "sprites/obelisk_healing.png";
+		public static final String OBELISK_GUARDIAN   = "sprites/obelisk_guardian.png";
+		public static final String OBELISK_STORM      = "sprites/obelisk_storm.png";
 		public static final String ICE_WALL    = "sprites/icewall.png";
 		public static final String UNSPEAKABLEHORROR   = "sprites/unspeakablehorror.png";
 
