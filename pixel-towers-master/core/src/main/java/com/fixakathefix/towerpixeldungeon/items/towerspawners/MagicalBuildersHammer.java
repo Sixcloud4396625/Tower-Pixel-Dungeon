@@ -12,6 +12,7 @@ import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.Obelisk;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskBloodstone;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskPermafrost;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskNecrotic;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskHealing;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerCWall;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWall1;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWall2;
@@ -98,6 +99,7 @@ public class MagicalBuildersHammer extends Item {
             case "obelisk_bloodstone": return "Summon Bloodstone Obelisk";
             case "obelisk_permafrost": return "Summon Permafrost Obelisk";
             case "obelisk_necrotic": return "Summon Necrotic Obelisk";
+            case "obelisk_healing": return "Summon Healing Obelisk";
             case "obelisk_prompt": return "Choose an empty floor tile for the obelisk.";
             case "obelisk_built": return "Obelisk summoned.";
             default: return key;
@@ -153,7 +155,8 @@ public class MagicalBuildersHammer extends Item {
                 hammerText("remove_barricade"),
                 hammerText("obelisk_bloodstone"),
                 hammerText("obelisk_permafrost"),
-                hammerText("obelisk_necrotic")
+                hammerText("obelisk_necrotic"),
+                hammerText("obelisk_healing")
         };
         GameScene.show(new WndOptions(new ItemSprite(this), hammerText("title"),
                 hammerText("prompt"), choices) {
@@ -187,6 +190,9 @@ public class MagicalBuildersHammer extends Item {
                     GameScene.selectCell(obeliskSelector);
                 } else if (index == 10) {
                     selectedObelisk = ObeliskNecrotic.class;
+                    GameScene.selectCell(obeliskSelector);
+                } else if (index == 11) {
+                    selectedObelisk = ObeliskHealing.class;
                     GameScene.selectCell(obeliskSelector);
                 }
             }
