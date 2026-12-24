@@ -18,7 +18,7 @@ import com.watabou.utils.PathFinder;
 
 import java.util.ArrayList;
 
-public class TowerLightning1 extends TowerCShooting {
+public class TowerLightning1 extends Obelisk {
     {
         HP = HT = 50;
         spriteClass = TowerLightning1Sprite.class;
