@@ -159,6 +159,24 @@ public final class RitualSummoning {
         return true;
     }
 
+    /** Potion of Healing offered to four lit candles creates a Healing Obelisk. */
+    public static boolean summonHealingObelisk(int cell) {
+        if (!CeremonialCandle.checkCellForSurroundingLitCandles(cell)) return false;
+        ArrayList<Integer> spots = candidates(cell);
+        if (spots.isEmpty()) return false;
+
+        ObeliskHealing obelisk = new ObeliskHealing();
+        obelisk.pos = Random.element(spots);
+        obelisk.alignment = Char.Alignment.ALLY;
+        obelisk.state = obelisk.HUNTING;
+        obelisk.sellable = false;
+        CellEmitter.get(obelisk.pos).burst(FlameParticle.FACTORY, 7);
+        GameScene.add(obelisk);
+        Dungeon.level.occupyCell(obelisk);
+        CellEmitter.get(cell).start(FlameParticle.FACTORY, 0.02f, 50);
+        return true;
+    }
+
     public static boolean summonBee(int cell) {
         return summon(cell, new Bee());
     }
