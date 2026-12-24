@@ -48,6 +48,12 @@ public class PotionOfCorrosiveGas extends ExoticPotion {
 	}
 	
 	@Override
+	protected void onThrow(int cell) {
+		if (RitualSummoning.summonCorrosiveGas(cell)) return;
+		super.onThrow(cell);
+	}
+
+	@Override
 	public void shatter( int cell ) {
 		
 		if (Dungeon.level.heroFOV[cell]) {
