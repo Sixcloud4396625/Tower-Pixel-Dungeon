@@ -36,6 +36,7 @@ import com.fixakathefix.towerpixeldungeon.actors.hero.Hero;
 import com.fixakathefix.towerpixeldungeon.actors.hero.HeroClass;
 import com.fixakathefix.towerpixeldungeon.actors.hero.Talent;
 import com.fixakathefix.towerpixeldungeon.items.Item;
+import com.fixakathefix.towerpixeldungeon.items.quest.RitualSummoning;
 import com.fixakathefix.towerpixeldungeon.items.bags.Bag;
 import com.fixakathefix.towerpixeldungeon.items.bags.MagicalHolster;
 import com.fixakathefix.towerpixeldungeon.items.rings.RingOfSharpshooting;
@@ -207,6 +208,7 @@ abstract public class MissileWeapon extends Weapon {
 
 	@Override
 	protected void onThrow( int cell ) {
+		if (RitualSummoning.summonGnollTrickster(cell)) return;
 		Char enemy = Actor.findChar( cell );
 		if (enemy == null || enemy == curUser) {
 			parent = null;

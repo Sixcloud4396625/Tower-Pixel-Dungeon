@@ -35,6 +35,9 @@ import com.fixakathefix.towerpixeldungeon.actors.hero.Hero;
 import com.fixakathefix.towerpixeldungeon.actors.hero.Talent;
 import com.fixakathefix.towerpixeldungeon.items.Generator;
 import com.fixakathefix.towerpixeldungeon.items.Item;
+import com.fixakathefix.towerpixeldungeon.items.quest.RitualSummoning;
+import com.fixakathefix.towerpixeldungeon.items.scrolls.exotic.ScrollOfDemonicSkull;
+import com.fixakathefix.towerpixeldungeon.items.scrolls.exotic.ScrollOfGolems;
 import com.fixakathefix.towerpixeldungeon.items.ItemStatusHandler;
 import com.fixakathefix.towerpixeldungeon.items.Recipe;
 import com.fixakathefix.towerpixeldungeon.items.artifacts.UnstableSpellbook;
@@ -185,6 +188,12 @@ public abstract class Scroll extends Item {
 		}
 	}
 	
+	@Override
+	protected void onThrow(int cell) {
+		if (RitualSummoning.summonScrollOffering(cell, this)) return;
+		super.onThrow(cell);
+	}
+
 	public abstract void doRead();
 
 	protected void readAnimation() {

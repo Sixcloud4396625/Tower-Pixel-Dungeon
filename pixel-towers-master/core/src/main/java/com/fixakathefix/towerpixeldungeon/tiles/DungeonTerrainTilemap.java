@@ -24,14 +24,20 @@
 
 package com.fixakathefix.towerpixeldungeon.tiles;
 
+import com.fixakathefix.towerpixeldungeon.Assets;
 import com.fixakathefix.towerpixeldungeon.Dungeon;
 import com.fixakathefix.towerpixeldungeon.levels.Terrain;
 import com.watabou.noosa.Image;
 import com.watabou.utils.PathFinder;
 
+import java.util.HashMap;
+
 public class DungeonTerrainTilemap extends DungeonTilemap {
 
 	static DungeonTerrainTilemap instance;
+
+	private final HashMap<Integer, Image> fortressGateSprites = new HashMap<>();
+	private boolean fortressGateSpritesInitialized = false;
 
 	public DungeonTerrainTilemap(){
 		super(Dungeon.level.tilesTex());
@@ -42,7 +48,46 @@ public class DungeonTerrainTilemap extends DungeonTilemap {
 	}
 
 	@Override
+	public synchronized void updateMap() {
+		super.updateMap();
+		refreshFortressGateSprites();
+	}
+
+	@Override
+	public synchronized void updateMapCell(int cell) {
+		super.updateMapCell(cell);
+		refreshFortressGateSprites();
+	}
+
+	@Override
+	public void draw() {
+		if (!fortressGateSpritesInitialized && parent != null) refreshFortressGateSprites();
+		super.draw();
+	}
+
+	private void refreshFortressGateSprites() {
+		if (parent == null || map == null) return;
+		for (Image sprite : fortressGateSprites.values()) sprite.killAndErase();
+		fortressGateSprites.clear();
+		for (int pos = 0; pos < map.length; pos++) {
+			if (map[pos] == Terrain.FORTRESS_GATE || map[pos] == Terrain.OPEN_FORTRESS_GATE) {
+				int frameX = map[pos] == Terrain.FORTRESS_GATE ? 0 : 16;
+				Image sprite = new Image(Assets.Environment.FORTRESS_GATE, frameX, 0, 16, 16);
+				sprite.point(tileToWorld(pos));
+				parent.add(sprite);
+				fortressGateSprites.put(pos, sprite);
+			}
+		}
+		fortressGateSpritesInitialized = true;
+	}
+
+	@Override
 	protected int getTileVisual(int pos, int tile, boolean flat) {
+		if (tile == Terrain.FORTRESS_GATE || tile == Terrain.OPEN_FORTRESS_GATE) {
+            // The custom gate is drawn as an overlay sprite. Keep a valid flat
+            // tile index for inspection/preview helpers, which call this with flat=true.
+            return flat ? DungeonTileSheet.FLOOR : DungeonTileSheet.NULL_TILE;
+        }
 		int visual = DungeonTileSheet.directVisuals.get(tile, -1);
 		if (visual != -1) return DungeonTileSheet.getVisualWithAlts(visual, pos);
 

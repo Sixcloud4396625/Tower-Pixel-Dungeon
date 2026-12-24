@@ -36,6 +36,8 @@ import com.fixakathefix.towerpixeldungeon.actors.hero.Hero;
 import com.fixakathefix.towerpixeldungeon.actors.hero.Talent;
 import com.fixakathefix.towerpixeldungeon.effects.Speck;
 import com.fixakathefix.towerpixeldungeon.items.bags.Bag;
+import com.fixakathefix.towerpixeldungeon.items.quest.RitualSummoning;
+import com.fixakathefix.towerpixeldungeon.items.wands.WandOfLightning;
 import com.fixakathefix.towerpixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.fixakathefix.towerpixeldungeon.items.weapon.missiles.darts.Dart;
 import com.fixakathefix.towerpixeldungeon.items.weapon.missiles.darts.TippedDart;
@@ -228,6 +230,8 @@ public class Item implements Bundlable {
 	}
 	
 	protected void onThrow( int cell ) {
+		// Wand of Lightning offered to the ceremonial candle cross creates a Storm Obelisk.
+		if (this instanceof WandOfLightning && RitualSummoning.summonStormObelisk(cell)) return;
 		Heap heap = Dungeon.level.drop( this, cell );
 		if (!heap.isEmpty()) {
 			heap.sprite.drop( cell );

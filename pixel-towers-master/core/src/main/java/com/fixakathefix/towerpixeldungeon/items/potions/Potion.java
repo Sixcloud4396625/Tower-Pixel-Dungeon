@@ -38,6 +38,7 @@ import com.fixakathefix.towerpixeldungeon.actors.hero.Hero;
 import com.fixakathefix.towerpixeldungeon.effects.Splash;
 import com.fixakathefix.towerpixeldungeon.items.Generator;
 import com.fixakathefix.towerpixeldungeon.items.Item;
+import com.fixakathefix.towerpixeldungeon.items.quest.RitualSummoning;
 import com.fixakathefix.towerpixeldungeon.items.ItemStatusHandler;
 import com.fixakathefix.towerpixeldungeon.items.Recipe;
 import com.fixakathefix.towerpixeldungeon.items.potions.elixirs.ElixirOfHoneyedHealing;
@@ -45,6 +46,8 @@ import com.fixakathefix.towerpixeldungeon.items.potions.exotic.ExoticPotion;
 import com.fixakathefix.towerpixeldungeon.items.potions.exotic.PotionOfCleansing;
 import com.fixakathefix.towerpixeldungeon.items.potions.exotic.PotionOfCorrosiveGas;
 import com.fixakathefix.towerpixeldungeon.items.potions.exotic.PotionOfShroudingFog;
+import com.fixakathefix.towerpixeldungeon.items.potions.exotic.PotionOfShielding;
+import com.fixakathefix.towerpixeldungeon.items.potions.brews.ShockingBrew;
 import com.fixakathefix.towerpixeldungeon.items.potions.exotic.PotionOfSnapFreeze;
 import com.fixakathefix.towerpixeldungeon.items.potions.exotic.PotionOfStormClouds;
 import com.fixakathefix.towerpixeldungeon.journal.Catalog;
@@ -296,6 +299,16 @@ public class Potion extends Item {
 
 	@Override
 	protected void onThrow( int cell ) {
+		// Shocking Brew offered to the ceremonial candle cross creates a Storm Obelisk.
+		if (this instanceof ShockingBrew && RitualSummoning.summonStormObelisk(cell)) return;
+		// Shielding Potion offered to the ceremonial candle cross creates a Guardian Obelisk.
+		if (this instanceof PotionOfShielding && RitualSummoning.summonGuardianObelisk(cell)) {
+			return;
+		}
+		// A Healing Potion offered to the ceremonial candle cross creates the support obelisk.
+		if (this instanceof PotionOfHealing && RitualSummoning.summonHealingObelisk(cell)) {
+			return;
+		}
 		if (Dungeon.level.map[cell] == Terrain.WELL || Dungeon.level.pit[cell]) {
 
 			super.onThrow( cell );

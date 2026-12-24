@@ -26,6 +26,7 @@ package com.fixakathefix.towerpixeldungeon.items.potions.exotic;
 
 import com.fixakathefix.towerpixeldungeon.Assets;
 import com.fixakathefix.towerpixeldungeon.Dungeon;
+import com.fixakathefix.towerpixeldungeon.items.quest.RitualSummoning;
 import com.fixakathefix.towerpixeldungeon.actors.blobs.Blob;
 import com.fixakathefix.towerpixeldungeon.actors.blobs.CorrosiveGas;
 import com.fixakathefix.towerpixeldungeon.actors.buffs.Buff;
@@ -47,6 +48,12 @@ public class PotionOfCorrosiveGas extends ExoticPotion {
 		image = ItemSpriteSheet.EXOTIC_TOXIGGAS;
 	}
 	
+	@Override
+	protected void onThrow(int cell) {
+		if (RitualSummoning.summonCorrosiveGas(cell)) return;
+		super.onThrow(cell);
+	}
+
 	@Override
 	public void shatter( int cell ) {
 		

@@ -1140,6 +1140,8 @@ public abstract class Level implements Bundlable {
 		} else {
 			if (map[ch.pos] == Terrain.DOOR){
 				Door.enter( ch.pos );
+			} else if (map[ch.pos] == Terrain.FORTRESS_GATE) {
+				Door.enterFortressGate(ch.pos);
 			}
 		}
 
@@ -1183,6 +1185,9 @@ public abstract class Level implements Bundlable {
 			
 		case Terrain.DOOR:
 			Door.enter( cell );
+			break;
+		case Terrain.FORTRESS_GATE:
+			Door.enterFortressGate(cell);
 			break;
 		}
 

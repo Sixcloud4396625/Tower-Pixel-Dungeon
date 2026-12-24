@@ -15,6 +15,7 @@ on:
       - chatgpt/fix-wall-damage-and-journal
       - chatgpt/demonic-energy-walls-journal
       - chatgpt/other-summoning-items-journal
+      - chatgpt/map-builder-wave-control
 
 permissions:
   contents: read

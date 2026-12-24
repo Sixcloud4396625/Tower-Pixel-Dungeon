@@ -1,11 +1,20 @@
 package com.fixakathefix.towerpixeldungeon.items.towerspawners;
 
 import com.fixakathefix.towerpixeldungeon.Dungeon;
+import com.fixakathefix.towerpixeldungeon.effects.CellEmitter;
+import com.fixakathefix.towerpixeldungeon.effects.particles.FlameParticle;
 import com.fixakathefix.towerpixeldungeon.Statistics;
 import com.fixakathefix.towerpixeldungeon.actors.Actor;
 import com.fixakathefix.towerpixeldungeon.actors.Char;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.IceWall;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.Tower;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.Obelisk;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskBloodstone;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskPermafrost;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskNecrotic;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskHealing;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskGuardian;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskStorm;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerCWall;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWall1;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWall2;
@@ -19,6 +28,7 @@ import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.EnergyWall;
 import com.fixakathefix.towerpixeldungeon.actors.hero.Hero;
 import com.fixakathefix.towerpixeldungeon.items.Item;
 import com.fixakathefix.towerpixeldungeon.levels.Level;
+import com.fixakathefix.towerpixeldungeon.levels.Arena;
 import com.fixakathefix.towerpixeldungeon.levels.Terrain;
 import com.fixakathefix.towerpixeldungeon.messages.Messages;
 import com.fixakathefix.towerpixeldungeon.scenes.CellSelector;
@@ -41,6 +51,7 @@ public class MagicalBuildersHammer extends Item {
 
     private Class<? extends TowerCWall> selectedWall;
     private boolean selectedGate;
+    private Class<? extends Obelisk> selectedObelisk;
     private boolean rowPlacement;
     private int rowStart = -1;
 
@@ -72,6 +83,29 @@ public class MagicalBuildersHammer extends Item {
             case "failed": return "The wall could not be constructed.";
             case "built": return "Wall constructed.";
             case "continue": return "Continue";
+            case "map_wall": return "Build Map Wall";
+            case "barricade": return "Build Barricade";
+            case "remove_barricade": return "Destroy Barricade";
+            case "remove_map_wall": return "Destroy Map Wall";
+            case "waves": return "Toggle Waves";
+            case "barricade_prompt": return "Choose an empty floor tile for a destructible barricade.";
+            case "remove_barricade_prompt": return "Choose a barricade to remove.";
+            case "map_wall_prompt": return "Choose an empty floor tile for a permanent map wall.";
+            case "remove_map_wall_prompt": return "Choose a wall tile to remove.";
+            case "map_wall_built": return "Map wall placed. It is part of the level, not a tower.";
+            case "map_wall_removed": return "Map wall removed.";
+            case "not_map_wall": return "Choose a normal wall tile inside the map.";
+            case "waves_arena_only": return "Wave control is available only in Arena maps.";
+            case "waves_disabled": return "Automatic waves are now disabled on this map.";
+            case "waves_enabled": return "Automatic waves are now enabled on this map.";
+            case "obelisk_bloodstone": return "Summon Bloodstone Obelisk";
+            case "obelisk_permafrost": return "Summon Permafrost Obelisk";
+            case "obelisk_necrotic": return "Summon Necrotic Obelisk";
+            case "obelisk_healing": return "Summon Healing Obelisk";
+            case "obelisk_guardian": return "Summon Guardian Obelisk";
+            case "obelisk_storm": return "Summon Storm Obelisk";
+            case "obelisk_prompt": return "Choose an empty floor tile for the obelisk.";
+            case "obelisk_built": return "Obelisk summoned.";
             default: return key;
         }
     }
@@ -117,7 +151,18 @@ public class MagicalBuildersHammer extends Item {
         String[] choices = new String[]{
                 hammerText("ac_build"),
                 hammerText("ac_build_row"),
-                hammerText("gate")
+                hammerText("gate"),
+                hammerText("map_wall"),
+                hammerText("remove_map_wall"),
+                hammerText("waves"),
+                hammerText("barricade"),
+                hammerText("remove_barricade"),
+                hammerText("obelisk_bloodstone"),
+                hammerText("obelisk_permafrost"),
+                hammerText("obelisk_necrotic"),
+                hammerText("obelisk_healing"),
+                hammerText("obelisk_guardian"),
+                hammerText("obelisk_storm")
         };
         GameScene.show(new WndOptions(new ItemSprite(this), hammerText("title"),
                 hammerText("prompt"), choices) {
@@ -133,6 +178,34 @@ public class MagicalBuildersHammer extends Item {
                     selectedWall = null;
                     selectedGate = true;
                     GameScene.selectCell(placeSelector);
+                } else if (index == 3) {
+                    GameScene.selectCell(mapWallSelector);
+                } else if (index == 4) {
+                    GameScene.selectCell(removeMapWallSelector);
+                } else if (index == 5) {
+                    toggleWaves();
+                } else if (index == 6) {
+                    GameScene.selectCell(barricadeSelector);
+                } else if (index == 7) {
+                    GameScene.selectCell(removeBarricadeSelector);
+                } else if (index == 8) {
+                    selectedObelisk = ObeliskBloodstone.class;
+                    GameScene.selectCell(obeliskSelector);
+                } else if (index == 9) {
+                    selectedObelisk = ObeliskPermafrost.class;
+                    GameScene.selectCell(obeliskSelector);
+                } else if (index == 10) {
+                    selectedObelisk = ObeliskNecrotic.class;
+                    GameScene.selectCell(obeliskSelector);
+                } else if (index == 11) {
+                    selectedObelisk = ObeliskHealing.class;
+                    GameScene.selectCell(obeliskSelector);
+                } else if (index == 12) {
+                    selectedObelisk = ObeliskGuardian.class;
+                    GameScene.selectCell(obeliskSelector);
+                } else if (index == 13) {
+                    selectedObelisk = ObeliskStorm.class;
+                    GameScene.selectCell(obeliskSelector);
                 }
             }
         });
@@ -174,6 +247,113 @@ public class MagicalBuildersHammer extends Item {
         });
     }
 
+
+    private boolean isTransitionCell(int cell) {
+        for (com.fixakathefix.towerpixeldungeon.levels.features.LevelTransition transition : Dungeon.level.transitions) {
+            if (transition.cell() == cell) return true;
+        }
+        return false;
+    }
+
+    private boolean validMapWallTile(int cell) {
+        if (!Dungeon.level.insideMap(cell) || !Dungeon.level.passable[cell]
+                || Actor.findChar(cell) != null || isTransitionCell(cell)
+                || Dungeon.level.heaps.get(cell) != null
+                || Dungeon.level.plants.get(cell) != null
+                || Dungeon.level.traps.get(cell) != null) return false;
+        int terrain = Dungeon.level.map[cell];
+        return terrain == Terrain.EMPTY || terrain == Terrain.EMPTY_DECO
+                || terrain == Terrain.EMPTY_SP || terrain == Terrain.GRASS
+                || terrain == Terrain.WATER;
+    }
+
+    private void toggleWaves() {
+        if (!(Dungeon.level instanceof Arena)) {
+            GLog.w(hammerText("waves_arena_only"));
+            return;
+        }
+        Arena arena = (Arena) Dungeon.level;
+        arena.setWavesDisabled(!arena.wavesDisabled);
+        GLog.p(hammerText(arena.wavesDisabled ? "waves_disabled" : "waves_enabled"));
+    }
+
+    private final CellSelector.Listener mapWallSelector = new CellSelector.Listener() {
+        @Override
+        public void onSelect(Integer cell) {
+            if (cell == null) return;
+            if (!validMapWallTile(cell)) {
+                GLog.w(hammerText("invalid_tile"));
+                return;
+            }
+            Level.set(cell, Terrain.WALL);
+            Dungeon.level.cleanWalls();
+            GameScene.updateMap(cell);
+            GLog.p(hammerText("map_wall_built"));
+        }
+
+        @Override
+        public String prompt() {
+            return hammerText("map_wall_prompt");
+        }
+    };
+
+    private final CellSelector.Listener removeMapWallSelector = new CellSelector.Listener() {
+        @Override
+        public void onSelect(Integer cell) {
+            if (cell == null) return;
+            if (!Dungeon.level.insideMap(cell) || Actor.findChar(cell) != null
+                    || isTransitionCell(cell)
+                    || (Dungeon.level.map[cell] != Terrain.WALL
+                    && Dungeon.level.map[cell] != Terrain.WALL_DECO)) {
+                GLog.w(hammerText("not_map_wall"));
+                return;
+            }
+            Level.set(cell, Terrain.EMPTY);
+            Dungeon.level.cleanWalls();
+            GameScene.updateMap(cell);
+            GLog.p(hammerText("map_wall_removed"));
+        }
+
+        @Override
+        public String prompt() {
+            return hammerText("remove_map_wall_prompt");
+        }
+    };
+
+
+    private final CellSelector.Listener barricadeSelector = new CellSelector.Listener() {
+        @Override
+        public void onSelect(Integer cell) {
+            if (cell == null) return;
+            if (!validMapWallTile(cell)) {
+                GLog.w(hammerText("invalid_tile"));
+                return;
+            }
+            Level.set(cell, Terrain.BARRICADE);
+            GameScene.updateMap(cell);
+            GLog.p("Destructible barricade built.");
+        }
+        @Override
+        public String prompt() { return hammerText("barricade_prompt"); }
+    };
+
+    private final CellSelector.Listener removeBarricadeSelector = new CellSelector.Listener() {
+        @Override
+        public void onSelect(Integer cell) {
+            if (cell == null) return;
+            if (!Dungeon.level.insideMap(cell) || Actor.findChar(cell) != null
+                    || Dungeon.level.map[cell] != Terrain.BARRICADE) {
+                GLog.w("Choose an unoccupied barricade.");
+                return;
+            }
+            Level.set(cell, Terrain.EMPTY);
+            GameScene.updateMap(cell);
+            GLog.p("Barricade removed.");
+        }
+        @Override
+        public String prompt() { return hammerText("remove_barricade_prompt"); }
+    };
+
     private boolean validBuildTile(int cell) {
         return Dungeon.level.insideMap(cell) && Dungeon.level.passable[cell]
                 && Actor.findChar(cell) == null;
@@ -200,7 +380,7 @@ public class MagicalBuildersHammer extends Item {
                 return;
             }
             if (selectedGate) {
-                Level.set(cell, Terrain.DOOR);
+                Level.set(cell, Terrain.FORTRESS_GATE);
                 GameScene.updateMap(cell);
                 GLog.p(hammerText("gate_built"));
                 return;
@@ -293,4 +473,33 @@ public class MagicalBuildersHammer extends Item {
     public int value() {
         return 200;
     }
+
+    private final CellSelector.Listener obeliskSelector = new CellSelector.Listener() {
+        @Override
+        public void onSelect(Integer cell) {
+            if (cell == null) return;
+            if (!validMapWallTile(cell)) {
+                GLog.w(hammerText("invalid_tile"));
+                return;
+            }
+            Obelisk obelisk = Reflection.newInstance(selectedObelisk);
+            if (obelisk == null) {
+                GLog.w(hammerText("failed"));
+                return;
+            }
+            obelisk.pos = cell;
+            obelisk.alignment = Char.Alignment.ALLY;
+            GameScene.add(obelisk);
+            Dungeon.level.occupyCell(obelisk);
+            CellEmitter.get(cell).burst(FlameParticle.FACTORY, 10);
+            GLog.p(hammerText("obelisk_built"));
+        }
+
+        @Override
+        public String prompt() {
+            return hammerText("obelisk_prompt");
+        }
+    };
+
+
 }

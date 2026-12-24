@@ -155,6 +155,18 @@ public class Arena extends Level {
 
     public int maxWaves = 15;
 
+    // Saved with this Arena level; affects only automatic arena waves.
+    public boolean wavesDisabled = false;
+
+    public void setWavesDisabled(boolean disabled) {
+        wavesDisabled = disabled;
+        if (disabled) {
+            Buff.detach(hero, WaveBuff.class);
+            Buff.detach(hero, WaveCooldownBuff.class);
+            amuletTower.itWasAWave = false;
+        }
+    }
+
     public boolean waterIsToxic = false;
 
 
@@ -487,6 +499,7 @@ public class Arena extends Level {
 
 
     public void startWave() {
+        if (wavesDisabled) return;
         wave++;
         Buff.detach(hero, WaveCooldownBuff.class);
         int coldow = ((Arena)Dungeon.level).width() + ((Arena)Dungeon.level).height();
@@ -838,7 +851,7 @@ public class Arena extends Level {
             if (Dungeon.depth==11 && Math.random()*1000+level.wave>999){
                 if (mobs!=null && hero.buff(WaveCooldownBuff.class)==null) Arena11.dropRock(Random.element(mobs));
             }
-            if (Dungeon.depth!=18 && !(depth==20 && level.wave == 25) && !stalled){
+            if (!((Arena)level).wavesDisabled && Dungeon.depth!=18 && !(depth==20 && level.wave == 25) && !stalled){
                 if (hero.buff(WaveBuff.class) != null && !enemyspotted) {
                     ((Arena) level).endWave();
                     itWasAWave = false;
@@ -911,7 +924,7 @@ public class Arena extends Level {
         @Override
         public boolean interact(Char c) {
             if (c == Dungeon.hero && Dungeon.depth!=18) {
-                if (level.wave==0){
+                if (level.wave==0 && !((Arena) level).wavesDisabled){
                     ((Arena) level).startWave();
                 }
                 return true;
@@ -943,6 +956,7 @@ public class Arena extends Level {
     }
 
     private String WAVE = "wave";
+    private String WAVES_DISABLED = "wavesDisabled";
 
     private String SHOPKEEPER = "shopkeeper";
     private String TOWERSHOPKEEPER = "towershopkeeper";
@@ -953,6 +967,7 @@ public class Arena extends Level {
     public void storeInBundle(Bundle bundle) {
         super.storeInBundle(bundle);
         bundle.put(WAVE, wave);
+        bundle.put(WAVES_DISABLED, wavesDisabled);
         bundle.put(SHOPKEEPER,normalShopKeeper);
         bundle.put(TOWERSHOPKEEPER,towerShopKeeper);
         bundle.put(PORTAL, amuletTower.id());
@@ -962,6 +977,7 @@ public class Arena extends Level {
     public void restoreFromBundle(Bundle bundle) {
         super.restoreFromBundle(bundle);
         wave = bundle.getInt(WAVE);
+        wavesDisabled = bundle.getBoolean(WAVES_DISABLED);
         normalShopKeeper = (NormalShopKeeper) bundle.get(SHOPKEEPER);
         towerShopKeeper = (TowerShopKeeper) bundle.get(TOWERSHOPKEEPER);
         for (Mob mob : mobs){

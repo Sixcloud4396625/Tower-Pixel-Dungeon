@@ -45,6 +45,15 @@ public class Door {
 		}
 	}
 
+	public static void enterFortressGate(int pos) {
+		Level.set(pos, Terrain.OPEN_FORTRESS_GATE);
+		GameScene.updateMap(pos);
+		if (Dungeon.level.heroFOV[pos]) {
+			Dungeon.observe();
+			Sample.INSTANCE.play(Assets.Sounds.OPEN);
+		}
+	}
+
 	public static void leave( int pos ) {
 		int chars = 0;
 		
@@ -54,7 +63,8 @@ public class Door {
 		
 		//door does not shut if anything else is also on it
 		if (Dungeon.level.heaps.get( pos ) == null && chars <= 1) {
-			Level.set( pos, Terrain.DOOR );
+			Level.set( pos, Dungeon.level.map[pos] == Terrain.OPEN_FORTRESS_GATE
+                    ? Terrain.FORTRESS_GATE : Terrain.DOOR );
 			GameScene.updateMap( pos );
 			if (Dungeon.level.heroFOV[pos])
 				Dungeon.observe();

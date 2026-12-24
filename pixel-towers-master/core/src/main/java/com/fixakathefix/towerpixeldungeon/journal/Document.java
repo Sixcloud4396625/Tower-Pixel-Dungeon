@@ -203,6 +203,7 @@ public enum Document {
 				case "Gold_Ore": return new ItemSprite(ItemSpriteSheet.ORE);
 				case "Skull": return new ItemSprite(ItemSpriteSheet.SKULL);
 				case "Shattered_Pot": return new ItemSprite(ItemSpriteSheet.SHATTPOT);
+				case "Scroll_Offerings": return new ItemSprite(ItemSpriteSheet.SCROLL_RECHARGE);
 			}
 		}
 		if (page.isEmpty() || !isPageFound(page) || this != ADVENTURERS_GUIDE){
@@ -343,6 +344,8 @@ public enum Document {
 		SUMMONING_GUIDE.pagesStates.put("Gold_Ore", READ);
 		SUMMONING_GUIDE.pagesStates.put("Skull", READ);
 		SUMMONING_GUIDE.pagesStates.put("Shattered_Pot", READ);
+		SUMMONING_GUIDE.pagesStates.put("Scroll_Offerings", READ);
+		SUMMONING_GUIDE.pagesStates.put("Obelisks", READ);
 
 
 		//given in sewers
