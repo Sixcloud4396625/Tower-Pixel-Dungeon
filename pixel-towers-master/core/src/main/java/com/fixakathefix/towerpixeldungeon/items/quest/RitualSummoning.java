@@ -91,7 +91,7 @@ public final class RitualSummoning {
             return summon(cell, new Golem());
         } else if (scroll instanceof ScrollOfMirrorImage) {
             ArrayList<Integer> spots = candidates(cell);
-            if (spots.size() < 2) return false;
+            if (spots.size() < 2) return true;
             for (int i = 0; i < 2; i++) {
                 MirrorImage image = new MirrorImage();
                 image.duplicate(Dungeon.hero);
