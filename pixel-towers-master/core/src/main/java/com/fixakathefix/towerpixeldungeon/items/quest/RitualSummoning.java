@@ -15,6 +15,7 @@ import com.fixakathefix.towerpixeldungeon.actors.mobs.npcs.MirrorImage;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.*;
 import com.fixakathefix.towerpixeldungeon.effects.CellEmitter;
 import com.fixakathefix.towerpixeldungeon.effects.particles.FlameParticle;
+import com.fixakathefix.towerpixeldungeon.items.potions.PotionOfFrost;
 import com.fixakathefix.towerpixeldungeon.items.scrolls.Scroll;
 import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfAnimation;
 import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfMirrorImage;
@@ -202,6 +203,24 @@ public final class RitualSummoning {
         if (spots.isEmpty()) return false;
 
         ObeliskStorm obelisk = new ObeliskStorm();
+        obelisk.pos = Random.element(spots);
+        obelisk.alignment = Char.Alignment.ALLY;
+        obelisk.state = obelisk.HUNTING;
+        obelisk.sellable = false;
+        CellEmitter.get(obelisk.pos).burst(FlameParticle.FACTORY, 7);
+        GameScene.add(obelisk);
+        Dungeon.level.occupyCell(obelisk);
+        CellEmitter.get(cell).start(FlameParticle.FACTORY, 0.02f, 50);
+        return true;
+    }
+
+    /** Potion of Frost offered to four lit candles creates a Frost Obelisk. */
+    public static boolean summonFrostObelisk(int cell) {
+        if (!CeremonialCandle.checkCellForSurroundingLitCandles(cell)) return false;
+        ArrayList<Integer> spots = candidates(cell);
+        if (spots.isEmpty()) return false;
+
+        ObeliskFrost obelisk = new ObeliskFrost();
         obelisk.pos = Random.element(spots);
         obelisk.alignment = Char.Alignment.ALLY;
         obelisk.state = obelisk.HUNTING;
