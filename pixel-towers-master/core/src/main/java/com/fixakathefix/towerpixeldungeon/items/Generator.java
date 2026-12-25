@@ -93,6 +93,15 @@ import com.fixakathefix.towerpixeldungeon.items.scrolls.Scroll;
 import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfFrost;
 import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfFire;
 import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfCorrosion;
+import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfMagic;
+import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfThunderbolt;
+import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfDisintegration;
+import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfBlast;
+import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfEarth;
+import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfLight;
+import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfTransfusion;
+import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfCorruption;
+import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfRegrowth;
 import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfWarding;
 import com.fixakathefix.towerpixeldungeon.items.spellbooks.SpellBook;
 
@@ -464,9 +473,18 @@ public class Generator {
 					BookOfFrost.class,
 					BookOfFire.class,
 					BookOfCorrosion.class,
+					BookOfMagic.class,
+					BookOfThunderbolt.class,
+					BookOfDisintegration.class,
+					BookOfBlast.class,
+					BookOfEarth.class,
+					BookOfLight.class,
+					BookOfTransfusion.class,
+					BookOfCorruption.class,
+					BookOfRegrowth.class,
 					BookOfWarding.class
 			};
-			BOOK.probs = new float[]{ 1, 1, 1, 1 };
+			BOOK.probs = new float[]{ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
 
 			STONE.classes = new Class<?>[]{
 					StoneOfEnchantment.class,   //1 is guaranteed to drop on floors 6-19
