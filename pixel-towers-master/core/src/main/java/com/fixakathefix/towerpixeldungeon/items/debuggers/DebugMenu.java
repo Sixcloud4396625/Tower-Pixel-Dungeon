@@ -106,6 +106,11 @@ public class DebugMenu extends Item {
         return available;
     }
 
+    private String categoryDisplayName(Generator.Category category) {
+        if (category == Generator.Category.BOOK) return "Spellbooks";
+        return category.name().replace('_', ' ');
+    }
+
     private void showItemCategories(int page) {
         ArrayList<Generator.Category> available = availableItemCategories();
         int totalPages = Math.max(1, (available.size() + PAGE_SIZE - 1) / PAGE_SIZE);
@@ -114,7 +119,7 @@ public class DebugMenu extends Item {
         int end = Math.min(start + PAGE_SIZE, available.size());
         ArrayList<String> choices = new ArrayList<>();
         for (int i = start; i < end; i++) {
-            choices.add(available.get(i).name().replace('_', ' '));
+            choices.add(categoryDisplayName(available.get(i)));
         }
         addPageControls(choices, page, totalPages);
         choices.add("Back");
@@ -160,7 +165,7 @@ public class DebugMenu extends Item {
         final int itemCount = end - start;
         final int currentPage = page;
         GameScene.show(new WndOptions(new ItemSprite(this),
-                category.name().replace('_', ' ') + " - Page " + (page + 1) + "/" + totalPages,
+                categoryDisplayName(category) + " - Page " + (page + 1) + "/" + totalPages,
                 "Choose an item to add to your inventory.", choices.toArray(new String[0])) {
             @Override
             protected boolean hasIcon(int index) { return index < itemCount; }
