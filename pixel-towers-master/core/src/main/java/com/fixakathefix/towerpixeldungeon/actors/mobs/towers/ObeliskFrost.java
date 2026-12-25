@@ -80,22 +80,33 @@ public class ObeliskFrost extends Obelisk {
     }
 
     private void summonIceWall() {
-        for (int offset : PathFinder.NEIGHBOURS25) {
-            int cell = pos + offset;
-            if (cell == pos || Dungeon.level.distance(pos, cell) > 2) continue;
-            if (!Dungeon.level.insideMap(cell) || !Dungeon.level.passable[cell]
-                    || Actor.findChar(cell) != null
-                    || Dungeon.level.heaps.get(cell) != null
-                    || Dungeon.level.plants.get(cell) != null
-                    || Dungeon.level.traps.get(cell) != null) continue;
+        // Prefer the tiles directly in front of/behind the obelisk (same column).
+        // Side positions are only used when the preferred axis has no valid space.
+        int width = Dungeon.level.width();
+        int obeliskColumn = pos % width;
 
-            IceWall wall = new IceWall();
-            wall.pos = cell;
-            wall.alignment = Char.Alignment.ALLY;
-            GameScene.add(wall);
-            Dungeon.level.occupyCell(wall);
-            Buff.affect(wall, FrostWallBond.class).ownerId = id();
-            return;
+        for (int pass = 0; pass < 2; pass++) {
+            for (int offset : PathFinder.NEIGHBOURS25) {
+                int cell = pos + offset;
+                if (cell == pos || Dungeon.level.distance(pos, cell) > 2) continue;
+
+                boolean sameColumn = cell % width == obeliskColumn;
+                if ((pass == 0) != sameColumn) continue;
+
+                if (!Dungeon.level.insideMap(cell) || !Dungeon.level.passable[cell]
+                        || Actor.findChar(cell) != null
+                        || Dungeon.level.heaps.get(cell) != null
+                        || Dungeon.level.plants.get(cell) != null
+                        || Dungeon.level.traps.get(cell) != null) continue;
+
+                IceWall wall = new IceWall();
+                wall.pos = cell;
+                wall.alignment = Char.Alignment.ALLY;
+                GameScene.add(wall);
+                Dungeon.level.occupyCell(wall);
+                Buff.affect(wall, FrostWallBond.class).ownerId = id();
+                return;
+            }
         }
     }
 
