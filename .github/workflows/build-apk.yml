@@ -18,6 +18,7 @@ on:
       - chatgpt/map-builder-wave-control
       - chatgpt/obelisk-custom-skins
       - chatgpt/frost-obelisk
+      - chatgpt/spellbooks-ritual-engine
 
 permissions:
   contents: read
