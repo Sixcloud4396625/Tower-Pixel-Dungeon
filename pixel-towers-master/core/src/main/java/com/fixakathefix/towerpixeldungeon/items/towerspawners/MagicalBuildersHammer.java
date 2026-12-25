@@ -170,6 +170,10 @@ public class MagicalBuildersHammer extends Item {
     }
 
     private void showTowerChoices() {
+        showTowerChoices(0);
+    }
+
+    private void showTowerChoices(final int page) {
         final ArrayList<Class<? extends Tower>> towerTypes = new ArrayList<>();
         for (Class<?> type : Bestiary.TOWERS.entities()) {
             if (Tower.class.isAssignableFrom(type) && !TowerCWall.class.isAssignableFrom(type)) {
@@ -178,17 +182,36 @@ public class MagicalBuildersHammer extends Item {
                 towerTypes.add(towerType);
             }
         }
-        String[] choices = new String[towerTypes.size() + 1];
-        for (int i = 0; i < towerTypes.size(); i++) {
-            choices[i] = Messages.get(towerTypes.get(i), "name");
+
+        final int pageSize = 7;
+        final int startIndex = page * pageSize;
+        final int endIndex = Math.min(startIndex + pageSize, towerTypes.size());
+        final boolean hasPrevious = page > 0;
+        final boolean hasNext = endIndex < towerTypes.size();
+        String[] choices = new String[(endIndex - startIndex)
+                + (hasPrevious ? 1 : 0) + (hasNext ? 1 : 0) + 1];
+        int choiceIndex = 0;
+        if (hasPrevious) choices[choiceIndex++] = "Previous Page";
+        for (int i = startIndex; i < endIndex; i++) {
+            choices[choiceIndex++] = Messages.get(towerTypes.get(i), "name");
         }
-        choices[towerTypes.size()] = hammerText("cancel");
-        GameScene.show(new WndOptions(new ItemSprite(this), "Tower Construction",
+        if (hasNext) choices[choiceIndex++] = "Next Page";
+        choices[choiceIndex] = hammerText("cancel");
+
+        final int previousIndex = hasPrevious ? 0 : -1;
+        final int nextIndex = hasNext ? choices.length - 2 : -1;
+        final int towerOffset = hasPrevious ? 1 : 0;
+        GameScene.show(new WndOptions(new ItemSprite(this),
+                "Tower Construction (" + (page + 1) + "/" + ((towerTypes.size() + pageSize - 1) / pageSize) + ")",
                 "Choose a tower to place.", choices) {
             @Override
             protected void onSelect(int index) {
-                if (index >= 0 && index < towerTypes.size()) {
-                    selectedTower = towerTypes.get(index);
+                if (hasPrevious && index == previousIndex) {
+                    showTowerChoices(page - 1);
+                } else if (hasNext && index == nextIndex) {
+                    showTowerChoices(page + 1);
+                } else if (index >= towerOffset && index < towerOffset + endIndex - startIndex) {
+                    selectedTower = towerTypes.get(startIndex + index - towerOffset);
                     GameScene.selectCell(towerSelector);
                 }
             }
