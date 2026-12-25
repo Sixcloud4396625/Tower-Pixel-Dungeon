@@ -90,6 +90,9 @@ import com.fixakathefix.towerpixeldungeon.items.rings.RingOfSharpshooting;
 import com.fixakathefix.towerpixeldungeon.items.rings.RingOfTenacity;
 import com.fixakathefix.towerpixeldungeon.items.rings.RingOfWealth;
 import com.fixakathefix.towerpixeldungeon.items.scrolls.Scroll;
+import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfFrost;
+import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfWarding;
+import com.fixakathefix.towerpixeldungeon.items.spellbooks.SpellBook;
 
 import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfAnimation;
 import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfDrowsiness;
@@ -258,6 +261,7 @@ public class Generator {
 		SCROLL2	( 8, 8, Scroll.class ),
 		SCROLLSUMMON	( 8, 8, Scroll.class ),
 		STONE   ( 1, 1, Runestone.class),
+		BOOK    ( 0, 0, SpellBook.class),
 		
 		GOLD	( 10, 10,   Gold.class ),
 
@@ -454,6 +458,12 @@ public class Generator {
 			};
 			SCROLLSUMMON.defaultProbs = new float[]{3,3,3,1,2,2,2,2,1};
 			
+			BOOK.classes = new Class<?>[]{
+					BookOfFrost.class,
+					BookOfWarding.class
+			};
+			BOOK.probs = new float[]{ 1, 1 };
+
 			STONE.classes = new Class<?>[]{
 					StoneOfEnchantment.class,   //1 is guaranteed to drop on floors 6-19
 					StoneOfIntuition.class,     //1 additional stone is also dropped on floors 1-3
