@@ -23,7 +23,6 @@ public class ObeliskFrost extends Obelisk {
 
     {
         HP = HT = 15;
-        // Frost has its own bright cyan crystal and rune-covered stone artwork.
         spriteClass = ObeliskFrostSprite.class;
         attackRange = 0;
         baseAttackDelay = 1f;
@@ -80,26 +79,30 @@ public class ObeliskFrost extends Obelisk {
     }
 
     private void summonIceWall() {
-        // Try the tile immediately above first, then immediately below.
-        // In the level grid, one row is exactly Dungeon.level.width() cells.
+        // Priority 1: vertical cells (above/below on the map), up to distance 2.
+        // Priority 2: diagonal cells. Priority 3: horizontal cells (left/right).
         int width = Dungeon.level.width();
-        int[] preferredCells = {pos - width, pos + width};
+        int originX = pos % width;
+        int originY = pos / width;
 
-        for (int cell : preferredCells) {
-            if (isValidWallCell(cell)) {
-                createOwnedWall(cell);
-                return;
+        for (int priority = 0; priority < 3; priority++) {
+            for (int offset : PathFinder.NEIGHBOURS25) {
+                int cell = pos + offset;
+                if (cell == pos || !Dungeon.level.insideMap(cell)
+                        || Dungeon.level.distance(pos, cell) > 2) continue;
+
+                int dx = Math.abs((cell % width) - originX);
+                int dy = Math.abs((cell / width) - originY);
+
+                boolean matches = priority == 0 ? dx == 0 && dy > 0
+                        : priority == 1 ? dx == dy && dx > 0
+                        : dy == 0 && dx > 0;
+
+                if (matches && isValidWallCell(cell)) {
+                    createOwnedWall(cell);
+                    return;
+                }
             }
-        }
-
-        // If both vertical tiles are blocked, search the surrounding area.
-        for (int offset : PathFinder.NEIGHBOURS25) {
-            int cell = pos + offset;
-            if (cell == pos || Dungeon.level.distance(pos, cell) > 2) continue;
-            if (!isValidWallCell(cell)) continue;
-
-            createOwnedWall(cell);
-            return;
         }
     }
 
