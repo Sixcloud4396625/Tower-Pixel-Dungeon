@@ -91,6 +91,8 @@ import com.fixakathefix.towerpixeldungeon.items.rings.RingOfTenacity;
 import com.fixakathefix.towerpixeldungeon.items.rings.RingOfWealth;
 import com.fixakathefix.towerpixeldungeon.items.scrolls.Scroll;
 import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfFrost;
+import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfFire;
+import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfCorrosion;
 import com.fixakathefix.towerpixeldungeon.items.spellbooks.BookOfWarding;
 import com.fixakathefix.towerpixeldungeon.items.spellbooks.SpellBook;
 
@@ -460,9 +462,11 @@ public class Generator {
 			
 			BOOK.classes = new Class<?>[]{
 					BookOfFrost.class,
+					BookOfFire.class,
+					BookOfCorrosion.class,
 					BookOfWarding.class
 			};
-			BOOK.probs = new float[]{ 1, 1 };
+			BOOK.probs = new float[]{ 1, 1, 1, 1 };
 
 			STONE.classes = new Class<?>[]{
 					StoneOfEnchantment.class,   //1 is guaranteed to drop on floors 6-19
