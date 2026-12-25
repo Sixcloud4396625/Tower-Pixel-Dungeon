@@ -138,13 +138,12 @@ public class MagicalBuildersHammer extends Item {
     public ArrayList<String> actions(Hero hero) {
         ArrayList<String> actions = super.actions(hero);
         actions.add("build");
-        actions.add("build_row");
         return actions;
     }
 
     @Override
     public String actionName(String action, Hero hero) {
-        if (action.equals("build")) return hammerText("ac_build");
+        if (action.equals("build")) return "OPEN BUILDER";
         if (action.equals("build_row")) return hammerText("ac_build_row");
         return super.actionName(action, hero);
     }
@@ -228,8 +227,15 @@ public class MagicalBuildersHammer extends Item {
                 "Choose a wall or barrier action.", choices) {
             @Override
             protected void onSelect(int index) {
-                if (index == 0) execute(hero, "build");
-                else if (index == 1) execute(hero, "build_row");
+                if (index == 0) {
+                    rowPlacement = false;
+                    rowStart = -1;
+                    showWallChoices();
+                } else if (index == 1) {
+                    rowPlacement = true;
+                    rowStart = -1;
+                    showWallChoices();
+                }
                 else if (index == 2) {
                     rowPlacement = false;
                     rowStart = -1;
@@ -283,9 +289,12 @@ public class MagicalBuildersHammer extends Item {
 
     @Override
     public void execute(Hero hero, String action) {
-        if (action.equals("build") || action.equals("build_row")) {
+        if (action.equals("build")) {
             GameScene.cancel();
-            rowPlacement = action.equals("build_row");
+            showMainMenu(hero);
+        } else if (action.equals("build_row")) {
+            GameScene.cancel();
+            rowPlacement = true;
             rowStart = -1;
             showWallChoices();
         } else {
