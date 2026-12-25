@@ -80,34 +80,44 @@ public class ObeliskFrost extends Obelisk {
     }
 
     private void summonIceWall() {
-        // Prefer the tiles directly in front of/behind the obelisk (same column).
-        // Side positions are only used when the preferred axis has no valid space.
+        // Try the tile immediately above first, then immediately below.
+        // In the level grid, one row is exactly Dungeon.level.width() cells.
         int width = Dungeon.level.width();
-        int obeliskColumn = pos % width;
+        int[] preferredCells = {pos - width, pos + width};
 
-        for (int pass = 0; pass < 2; pass++) {
-            for (int offset : PathFinder.NEIGHBOURS25) {
-                int cell = pos + offset;
-                if (cell == pos || Dungeon.level.distance(pos, cell) > 2) continue;
-
-                boolean sameColumn = cell % width == obeliskColumn;
-                if ((pass == 0) != sameColumn) continue;
-
-                if (!Dungeon.level.insideMap(cell) || !Dungeon.level.passable[cell]
-                        || Actor.findChar(cell) != null
-                        || Dungeon.level.heaps.get(cell) != null
-                        || Dungeon.level.plants.get(cell) != null
-                        || Dungeon.level.traps.get(cell) != null) continue;
-
-                IceWall wall = new IceWall();
-                wall.pos = cell;
-                wall.alignment = Char.Alignment.ALLY;
-                GameScene.add(wall);
-                Dungeon.level.occupyCell(wall);
-                Buff.affect(wall, FrostWallBond.class).ownerId = id();
+        for (int cell : preferredCells) {
+            if (isValidWallCell(cell)) {
+                createOwnedWall(cell);
                 return;
             }
         }
+
+        // If both vertical tiles are blocked, search the surrounding area.
+        for (int offset : PathFinder.NEIGHBOURS25) {
+            int cell = pos + offset;
+            if (cell == pos || Dungeon.level.distance(pos, cell) > 2) continue;
+            if (!isValidWallCell(cell)) continue;
+
+            createOwnedWall(cell);
+            return;
+        }
+    }
+
+    private boolean isValidWallCell(int cell) {
+        return Dungeon.level.insideMap(cell) && Dungeon.level.passable[cell]
+                && Actor.findChar(cell) == null
+                && Dungeon.level.heaps.get(cell) == null
+                && Dungeon.level.plants.get(cell) == null
+                && Dungeon.level.traps.get(cell) == null;
+    }
+
+    private void createOwnedWall(int cell) {
+        IceWall wall = new IceWall();
+        wall.pos = cell;
+        wall.alignment = Char.Alignment.ALLY;
+        GameScene.add(wall);
+        Dungeon.level.occupyCell(wall);
+        Buff.affect(wall, FrostWallBond.class).ownerId = id();
     }
 
     @Override
