@@ -17,6 +17,7 @@ on:
       - chatgpt/other-summoning-items-journal
       - chatgpt/map-builder-wave-control
       - chatgpt/obelisk-custom-skins
+      - chatgpt/frost-obelisk
 
 permissions:
   contents: read

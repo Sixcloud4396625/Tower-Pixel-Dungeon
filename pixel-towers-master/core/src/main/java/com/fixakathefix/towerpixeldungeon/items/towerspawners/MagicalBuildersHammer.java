@@ -15,6 +15,7 @@ import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskNecrotic;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskHealing;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskGuardian;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskStorm;
+import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.ObeliskFrost;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerCWall;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWall1;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.TowerWall2;
@@ -27,6 +28,7 @@ import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.DemonicWall;
 import com.fixakathefix.towerpixeldungeon.actors.mobs.towers.EnergyWall;
 import com.fixakathefix.towerpixeldungeon.actors.hero.Hero;
 import com.fixakathefix.towerpixeldungeon.items.Item;
+import com.fixakathefix.towerpixeldungeon.journal.Bestiary;
 import com.fixakathefix.towerpixeldungeon.levels.Level;
 import com.fixakathefix.towerpixeldungeon.levels.Arena;
 import com.fixakathefix.towerpixeldungeon.levels.Terrain;
@@ -52,6 +54,7 @@ public class MagicalBuildersHammer extends Item {
     private Class<? extends TowerCWall> selectedWall;
     private boolean selectedGate;
     private Class<? extends Obelisk> selectedObelisk;
+    private Class<? extends Tower> selectedTower;
     private boolean rowPlacement;
     private int rowStart = -1;
 
@@ -104,6 +107,7 @@ public class MagicalBuildersHammer extends Item {
             case "obelisk_healing": return "Summon Healing Obelisk";
             case "obelisk_guardian": return "Summon Guardian Obelisk";
             case "obelisk_storm": return "Summon Storm Obelisk";
+            case "obelisk_frost": return "Summon Frost Obelisk";
             case "obelisk_prompt": return "Choose an empty floor tile for the obelisk.";
             case "obelisk_built": return "Obelisk summoned.";
             default: return key;
@@ -134,13 +138,12 @@ public class MagicalBuildersHammer extends Item {
     public ArrayList<String> actions(Hero hero) {
         ArrayList<String> actions = super.actions(hero);
         actions.add("build");
-        actions.add("build_row");
         return actions;
     }
 
     @Override
     public String actionName(String action, Hero hero) {
-        if (action.equals("build")) return hammerText("ac_build");
+        if (action.equals("build")) return "OPEN BUILDER";
         if (action.equals("build_row")) return hammerText("ac_build_row");
         return super.actionName(action, hero);
     }
@@ -148,74 +151,150 @@ public class MagicalBuildersHammer extends Item {
     @Override
     public void execute(Hero hero) {
         GameScene.cancel();
-        String[] choices = new String[]{
-                hammerText("ac_build"),
-                hammerText("ac_build_row"),
-                hammerText("gate"),
-                hammerText("map_wall"),
-                hammerText("remove_map_wall"),
-                hammerText("waves"),
-                hammerText("barricade"),
-                hammerText("remove_barricade"),
-                hammerText("obelisk_bloodstone"),
-                hammerText("obelisk_permafrost"),
-                hammerText("obelisk_necrotic"),
-                hammerText("obelisk_healing"),
-                hammerText("obelisk_guardian"),
-                hammerText("obelisk_storm")
-        };
+        showMainMenu(hero);
+    }
+
+    private void showMainMenu(Hero hero) {
+        String[] choices = new String[]{"Towers", "Walls", "Obelisks", "Other Tools"};
         GameScene.show(new WndOptions(new ItemSprite(this), hammerText("title"),
-                hammerText("prompt"), choices) {
+                "Choose a construction category.", choices) {
+            @Override
+            protected void onSelect(int index) {
+                if (index == 0) showTowerChoices();
+                else if (index == 1) showWallMenu(hero);
+                else if (index == 2) showObeliskChoices();
+                else if (index == 3) showOtherTools();
+            }
+        });
+    }
+
+    private void showTowerChoices() {
+        showTowerChoices(0);
+    }
+
+    private void showTowerChoices(final int page) {
+        final ArrayList<Class<? extends Tower>> towerTypes = new ArrayList<>();
+        for (Class<?> type : Bestiary.TOWERS.entities()) {
+            if (Tower.class.isAssignableFrom(type) && !TowerCWall.class.isAssignableFrom(type)) {
+                @SuppressWarnings("unchecked")
+                Class<? extends Tower> towerType = (Class<? extends Tower>) type;
+                towerTypes.add(towerType);
+            }
+        }
+
+        final int pageSize = 7;
+        final int startIndex = page * pageSize;
+        final int endIndex = Math.min(startIndex + pageSize, towerTypes.size());
+        final boolean hasPrevious = page > 0;
+        final boolean hasNext = endIndex < towerTypes.size();
+        String[] choices = new String[(endIndex - startIndex)
+                + (hasPrevious ? 1 : 0) + (hasNext ? 1 : 0) + 1];
+        int choiceIndex = 0;
+        if (hasPrevious) choices[choiceIndex++] = "Previous Page";
+        for (int i = startIndex; i < endIndex; i++) {
+            choices[choiceIndex++] = Messages.get(towerTypes.get(i), "name");
+        }
+        if (hasNext) choices[choiceIndex++] = "Next Page";
+        choices[choiceIndex] = hammerText("cancel");
+
+        final int previousIndex = hasPrevious ? 0 : -1;
+        final int nextIndex = hasNext ? choices.length - 2 : -1;
+        final int towerOffset = hasPrevious ? 1 : 0;
+        GameScene.show(new WndOptions(new ItemSprite(this),
+                "Tower Construction (" + (page + 1) + "/" + ((towerTypes.size() + pageSize - 1) / pageSize) + ")",
+                "Choose a tower to place.", choices) {
+            @Override
+            protected void onSelect(int index) {
+                if (hasPrevious && index == previousIndex) {
+                    showTowerChoices(page - 1);
+                } else if (hasNext && index == nextIndex) {
+                    showTowerChoices(page + 1);
+                } else if (index >= towerOffset && index < towerOffset + endIndex - startIndex) {
+                    selectedTower = towerTypes.get(startIndex + index - towerOffset);
+                    GameScene.selectCell(towerSelector);
+                }
+            }
+        });
+    }
+
+    private void showWallMenu(Hero hero) {
+        String[] choices = new String[]{
+                hammerText("ac_build"), hammerText("ac_build_row"), hammerText("gate"),
+                hammerText("map_wall"), hammerText("remove_map_wall"),
+                hammerText("barricade"), hammerText("remove_barricade"), hammerText("cancel")
+        };
+        GameScene.show(new WndOptions(new ItemSprite(this), "Walls",
+                "Choose a wall or barrier action.", choices) {
             @Override
             protected void onSelect(int index) {
                 if (index == 0) {
-                    execute(hero, "build");
+                    rowPlacement = false;
+                    rowStart = -1;
+                    showWallChoices();
                 } else if (index == 1) {
-                    execute(hero, "build_row");
-                } else if (index == 2) {
+                    rowPlacement = true;
+                    rowStart = -1;
+                    showWallChoices();
+                }
+                else if (index == 2) {
                     rowPlacement = false;
                     rowStart = -1;
                     selectedWall = null;
                     selectedGate = true;
                     GameScene.selectCell(placeSelector);
-                } else if (index == 3) {
-                    GameScene.selectCell(mapWallSelector);
-                } else if (index == 4) {
-                    GameScene.selectCell(removeMapWallSelector);
-                } else if (index == 5) {
-                    toggleWaves();
-                } else if (index == 6) {
-                    GameScene.selectCell(barricadeSelector);
-                } else if (index == 7) {
-                    GameScene.selectCell(removeBarricadeSelector);
-                } else if (index == 8) {
-                    selectedObelisk = ObeliskBloodstone.class;
-                    GameScene.selectCell(obeliskSelector);
-                } else if (index == 9) {
-                    selectedObelisk = ObeliskPermafrost.class;
-                    GameScene.selectCell(obeliskSelector);
-                } else if (index == 10) {
-                    selectedObelisk = ObeliskNecrotic.class;
-                    GameScene.selectCell(obeliskSelector);
-                } else if (index == 11) {
-                    selectedObelisk = ObeliskHealing.class;
-                    GameScene.selectCell(obeliskSelector);
-                } else if (index == 12) {
-                    selectedObelisk = ObeliskGuardian.class;
-                    GameScene.selectCell(obeliskSelector);
-                } else if (index == 13) {
-                    selectedObelisk = ObeliskStorm.class;
-                    GameScene.selectCell(obeliskSelector);
+                } else if (index == 3) GameScene.selectCell(mapWallSelector);
+                else if (index == 4) GameScene.selectCell(removeMapWallSelector);
+                else if (index == 5) GameScene.selectCell(barricadeSelector);
+                else if (index == 6) GameScene.selectCell(removeBarricadeSelector);
+            }
+        });
+    }
+
+    private void showObeliskChoices() {
+        String[] choices = new String[]{
+                hammerText("obelisk_bloodstone"), hammerText("obelisk_permafrost"),
+                hammerText("obelisk_necrotic"), hammerText("obelisk_healing"),
+                hammerText("obelisk_guardian"), hammerText("obelisk_storm"),
+                hammerText("obelisk_frost"), hammerText("cancel")
+        };
+        GameScene.show(new WndOptions(new ItemSprite(this), "Obelisks",
+                "Choose an obelisk to summon.", choices) {
+            @Override
+            protected void onSelect(int index) {
+                switch (index) {
+                    case 0: selectedObelisk = ObeliskBloodstone.class; break;
+                    case 1: selectedObelisk = ObeliskPermafrost.class; break;
+                    case 2: selectedObelisk = ObeliskNecrotic.class; break;
+                    case 3: selectedObelisk = ObeliskHealing.class; break;
+                    case 4: selectedObelisk = ObeliskGuardian.class; break;
+                    case 5: selectedObelisk = ObeliskStorm.class; break;
+                    case 6: selectedObelisk = ObeliskFrost.class; break;
+                    default: return;
                 }
+                GameScene.selectCell(obeliskSelector);
+            }
+        });
+    }
+
+    private void showOtherTools() {
+        String[] choices = new String[]{hammerText("waves"), hammerText("cancel")};
+        GameScene.show(new WndOptions(new ItemSprite(this), "Other Tools",
+                "Choose a utility action.", choices) {
+            @Override
+            protected void onSelect(int index) {
+                if (index == 0) toggleWaves();
             }
         });
     }
 
     @Override
     public void execute(Hero hero, String action) {
-        if (action.equals("build") || action.equals("build_row")) {
+        if (action.equals("build")) {
             GameScene.cancel();
-            rowPlacement = action.equals("build_row");
+            showMainMenu(hero);
+        } else if (action.equals("build_row")) {
+            GameScene.cancel();
+            rowPlacement = true;
             rowStart = -1;
             showWallChoices();
         } else {
@@ -473,6 +552,33 @@ public class MagicalBuildersHammer extends Item {
     public int value() {
         return 200;
     }
+
+    private final CellSelector.Listener towerSelector = new CellSelector.Listener() {
+        @Override
+        public void onSelect(Integer cell) {
+            if (cell == null) return;
+            if (!validBuildTile(cell)) {
+                GLog.w(hammerText("invalid_tile"));
+                return;
+            }
+            Tower tower = Reflection.newInstance(selectedTower);
+            if (tower == null) {
+                GLog.w(hammerText("failed"));
+                return;
+            }
+            tower.pos = cell;
+            tower.alignment = Char.Alignment.ALLY;
+            GameScene.add(tower);
+            Dungeon.level.occupyCell(tower);
+            Statistics.towersbuilt++;
+            GLog.p("Tower placed.");
+        }
+
+        @Override
+        public String prompt() {
+            return "Choose an empty floor tile for the tower.";
+        }
+    };
 
     private final CellSelector.Listener obeliskSelector = new CellSelector.Listener() {
         @Override
