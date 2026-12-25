@@ -11,6 +11,7 @@ package com.fixakathefix.towerpixeldungeon.items.spellbooks;
 
 import com.fixakathefix.towerpixeldungeon.actors.hero.Hero;
 import com.fixakathefix.towerpixeldungeon.items.scrolls.ScrollOfMirrorImage;
+import com.fixakathefix.towerpixeldungeon.messages.Messages;
 import com.fixakathefix.towerpixeldungeon.sprites.ItemSpriteSheet;
 import com.fixakathefix.towerpixeldungeon.utils.GLog;
 
@@ -25,9 +26,9 @@ public class BookOfWarding extends SpellBook {
     protected void onRead(Hero hero) {
         int created = ScrollOfMirrorImage.spawnImages(hero, 2);
         if (created > 0) {
-            GLog.i("Two mirror guardians answer your call.".replace("Two", created == 2 ? "Two" : "A"));
+            GLog.i(Messages.get(this, "copies", created));
         } else {
-            GLog.w("There is no room for a mirror guardian.");
+            GLog.w(Messages.get(this, "no_copies"));
         }
     }
 
