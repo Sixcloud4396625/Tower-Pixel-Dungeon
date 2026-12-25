@@ -8,7 +8,7 @@ import com.fixakathefix.towerpixeldungeon.actors.buffs.Buff;
 import com.fixakathefix.towerpixeldungeon.effects.CellEmitter;
 import com.fixakathefix.towerpixeldungeon.effects.particles.custom.CPHeal;
 import com.fixakathefix.towerpixeldungeon.scenes.GameScene;
-import com.fixakathefix.towerpixeldungeon.sprites.ObeliskPermafrostSprite;
+import com.fixakathefix.towerpixeldungeon.sprites.ObeliskFrostSprite;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 
@@ -23,8 +23,8 @@ public class ObeliskFrost extends Obelisk {
 
     {
         HP = HT = 15;
-        // Reuses the existing permafrost artwork until a dedicated Frost skin is added.
-        spriteClass = ObeliskPermafrostSprite.class;
+        // Frost has its own bright cyan crystal and rune-covered stone artwork.
+        spriteClass = ObeliskFrostSprite.class;
         attackRange = 0;
         baseAttackDelay = 1f;
         cost = 0;
