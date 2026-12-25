@@ -58,7 +58,7 @@ public abstract class SpellBook extends Item {
         }
 
         if (hero.buff(AbilityCooldown.class) != null) {
-            GLog.w(Messages.get(AbilityCooldown.class, "cooldown"));
+            GLog.w(Messages.get(this, "cooldown"));
             return;
         }
 
