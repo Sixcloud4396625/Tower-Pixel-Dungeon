@@ -26,6 +26,8 @@ import java.util.ArrayList;
  */
 public abstract class SpellBook extends Item {
 
+    // Shared spellbook behavior and custom sprite selection.
+
     public static final String AC_READ = "READ";
 
     {
