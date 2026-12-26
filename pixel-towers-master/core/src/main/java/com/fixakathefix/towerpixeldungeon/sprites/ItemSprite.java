@@ -202,7 +202,16 @@ public class ItemSprite extends MovieClip {
 	}
 
 	public ItemSprite view( Item item ){
-		view(item.image(), item.glowing());
+		int image = item.image();
+		if (image >= ItemSpriteSheet.SPELLBOOK_BASE
+				&& image < ItemSpriteSheet.SPELLBOOK_BASE + 13) {
+			texture(Assets.Sprites.SPELLBOOKS);
+			frame(ItemSpriteSheet.spellbookFilm.get(image - ItemSpriteSheet.SPELLBOOK_BASE));
+			glow(item.glowing());
+		} else {
+			texture(Assets.Sprites.ITEMS);
+			view(image, item.glowing());
+		}
 		Emitter emitter = item.emitter();
 		if (emitter != null && parent != null) {
 			emitter.pos( this );

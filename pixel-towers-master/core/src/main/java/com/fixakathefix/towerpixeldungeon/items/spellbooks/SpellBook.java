@@ -33,6 +33,24 @@ public abstract class SpellBook extends Item {
         keptThoughLostInvent = true;
     }
 
+    @Override
+    public int image() {
+        if (this instanceof BookOfMagic) return ItemSpriteSheet.SPELLBOOK_MAGIC;
+        if (this instanceof BookOfThunderbolt) return ItemSpriteSheet.SPELLBOOK_THUNDERBOLT;
+        if (this instanceof BookOfDisintegration) return ItemSpriteSheet.SPELLBOOK_DISINTEGRATION;
+        if (this instanceof BookOfFire) return ItemSpriteSheet.SPELLBOOK_FIRE;
+        if (this instanceof BookOfCorrosion) return ItemSpriteSheet.SPELLBOOK_CORROSION;
+        if (this instanceof BookOfBlast) return ItemSpriteSheet.SPELLBOOK_BLAST;
+        if (this instanceof BookOfEarth) return ItemSpriteSheet.SPELLBOOK_EARTH;
+        if (this instanceof BookOfFrost) return ItemSpriteSheet.SPELLBOOK_FROST;
+        if (this instanceof BookOfLight) return ItemSpriteSheet.SPELLBOOK_LIGHT;
+        if (this instanceof BookOfWarding) return ItemSpriteSheet.SPELLBOOK_WARDING;
+        if (this instanceof BookOfTransfusion) return ItemSpriteSheet.SPELLBOOK_TRANSFUSION;
+        if (this instanceof BookOfCorruption) return ItemSpriteSheet.SPELLBOOK_CORRUPTION;
+        if (this instanceof BookOfRegrowth) return ItemSpriteSheet.SPELLBOOK_REGROWTH;
+        return super.image();
+    }
+
     protected int readCooldown() {
         return 100;
     }

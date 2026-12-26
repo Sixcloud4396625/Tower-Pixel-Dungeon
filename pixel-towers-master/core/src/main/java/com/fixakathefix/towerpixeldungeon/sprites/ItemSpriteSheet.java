@@ -34,6 +34,24 @@ public class ItemSpriteSheet {
 
 	public static TextureFilm film = new TextureFilm( Assets.Sprites.ITEMS, SIZE, SIZE );
 
+	// Dedicated 13-icon atlas for the custom spellbooks.
+	public static final int SPELLBOOK_BASE = 10000;
+	public static final int SPELLBOOK_MAGIC = SPELLBOOK_BASE + 0;
+	public static final int SPELLBOOK_THUNDERBOLT = SPELLBOOK_BASE + 1;
+	public static final int SPELLBOOK_DISINTEGRATION = SPELLBOOK_BASE + 2;
+	public static final int SPELLBOOK_FIRE = SPELLBOOK_BASE + 3;
+	public static final int SPELLBOOK_CORROSION = SPELLBOOK_BASE + 4;
+	public static final int SPELLBOOK_BLAST = SPELLBOOK_BASE + 5;
+	public static final int SPELLBOOK_EARTH = SPELLBOOK_BASE + 6;
+	public static final int SPELLBOOK_FROST = SPELLBOOK_BASE + 7;
+	public static final int SPELLBOOK_LIGHT = SPELLBOOK_BASE + 8;
+	public static final int SPELLBOOK_WARDING = SPELLBOOK_BASE + 9;
+	public static final int SPELLBOOK_TRANSFUSION = SPELLBOOK_BASE + 10;
+	public static final int SPELLBOOK_CORRUPTION = SPELLBOOK_BASE + 11;
+	public static final int SPELLBOOK_REGROWTH = SPELLBOOK_BASE + 12;
+
+	public static TextureFilm spellbookFilm = new TextureFilm( Assets.Sprites.SPELLBOOKS, SIZE, SIZE );
+
 	private static int xy(int x, int y){
 		x -= 1; y -= 1;
 		return x + WIDTH*y;
